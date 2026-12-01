@@ -1,0 +1,173 @@
+{
+ "_readme": "Add a demo: capture screenshots with build/shot-all.mjs (add it to build/demos.json first), then add an entry here. The Work, style and phone sections read this file on load. Run `node build/render.mjs` to repaint the screens inside the 3D walkthrough.",
+ "items": [
+  {
+   "slug": "alder-and-strop",
+   "title": "Alder & Strop",
+   "trade": "Barbers",
+   "type": "Barbershop concept",
+   "url": "https://alder-and-strop-concept.netlify.app",
+   "image": "assets/img/work/alder-and-strop.webp",
+   "mobile": "assets/img/work/alder-and-strop-mobile.webp",
+   "strip": "assets/img/work/alder-and-strop-strip.webp",
+   "style": "Dark cinematic",
+   "special": "Walk in off the street to the chair, then book a cut in four taps.",
+   "fonts": {
+    "display": "Big Shoulders Display",
+    "body": "Hanken Grotesk"
+   },
+   "palette": [
+    "#0f0d0b",
+    "#211c18",
+    "#f1e9dc",
+    "#9c907f",
+    "#ff4b2b"
+   ],
+   "specimen": "assets/img/work/alder-and-strop-type.webp"
+  },
+  {
+   "slug": "fenwright",
+   "title": "Fenwright",
+   "trade": "Builders",
+   "type": "Builders concept",
+   "url": "https://fenwright-builders-concept.netlify.app",
+   "image": "assets/img/work/fenwright.webp",
+   "mobile": "assets/img/work/fenwright-mobile.webp",
+   "strip": "assets/img/work/fenwright-strip.webp",
+   "style": "Bold industrial",
+   "special": "A house goes up as you scroll, from footings to handover, then a free-quote form.",
+   "fonts": {
+    "display": "Archivo Extra Bold",
+    "body": "Geist"
+   },
+   "palette": [
+    "#0c0d0e",
+    "#272b2f",
+    "#efebe4",
+    "#8f8b85",
+    "#ff6b1a"
+   ],
+   "specimen": "assets/img/work/fenwright-type.webp"
+  },
+  {
+   "slug": "marl-and-oak",
+   "title": "Marl & Oak",
+   "trade": "Bathrooms",
+   "type": "Bathroom design & fitting concept",
+   "url": "https://marl-and-oak-concept.netlify.app",
+   "image": "assets/img/work/marl-and-oak.webp",
+   "mobile": "assets/img/work/marl-and-oak-mobile.webp",
+   "strip": "assets/img/work/marl-and-oak-strip.webp",
+   "style": "Light editorial",
+   "special": "A bathroom sketched line by line until the lights come on, then book a design visit.",
+   "fonts": {
+    "display": "Instrument Serif",
+    "body": "Instrument Sans"
+   },
+   "palette": [
+    "#f3eee6",
+    "#e2d8c9",
+    "#221d18",
+    "#6f6458",
+    "#97462a"
+   ],
+   "specimen": "assets/img/work/marl-and-oak-type.webp"
+  },
+  {
+   "slug": "saltbright",
+   "title": "Saltbright",
+   "trade": "Cleaners",
+   "type": "Cleaning company concept",
+   "url": "https://saltbright-cleaning-concept.netlify.app",
+   "image": "assets/img/work/saltbright.webp",
+   "mobile": "assets/img/work/saltbright-mobile.webp",
+   "strip": "assets/img/work/saltbright-strip.webp",
+   "style": "Fresh & playful",
+   "special": "Foam-and-wipe intro, then a price in 30 seconds.",
+   "fonts": {
+    "display": "Bricolage Grotesque",
+    "body": "Figtree"
+   },
+   "palette": [
+    "#ffffff",
+    "#e8eefd",
+    "#0d1726",
+    "#1f4fe0",
+    "#157a52"
+   ],
+   "specimen": "assets/img/work/saltbright-type.webp"
+  },
+  {
+   "slug": "hollowmark",
+   "title": "Hollowmark",
+   "trade": "Tattoo studios",
+   "type": "Tattoo studio concept",
+   "url": "https://hollowmark-tattoo-concept.netlify.app",
+   "image": "assets/img/work/hollowmark.webp",
+   "mobile": "assets/img/work/hollowmark-mobile.webp",
+   "strip": "assets/img/work/hollowmark-strip.webp",
+   "style": "Ink & paper",
+   "special": "Flash sheets that feel hand-drawn, plus artists, aftercare and consult booking.",
+   "fonts": {
+    "display": "Archivo Heavy + IM Fell English",
+    "body": "Archivo"
+   },
+   "palette": [
+    "#0c0b0a",
+    "#1d1a17",
+    "#ece5d8",
+    "#b3aa9b",
+    "#e0362a"
+   ],
+   "specimen": "assets/img/work/hollowmark-type.webp"
+  },
+  {
+   "slug": "umbra",
+   "title": "Umbra",
+   "trade": "Car detailers",
+   "type": "Car detailing concept",
+   "url": "https://umbra-detailing-concept.netlify.app",
+   "image": "assets/img/work/umbra.webp",
+   "mobile": "assets/img/work/umbra-mobile.webp",
+   "strip": "assets/img/work/umbra-strip.webp",
+   "style": "High-contrast tech",
+   "special": "The car is revealed under studio lights, through wash, correction and coating, then you book the bay.",
+   "fonts": {
+    "display": "Archivo Expanded",
+    "body": "Archivo"
+   },
+   "palette": [
+    "#08090b",
+    "#171a1f",
+    "#eef1f4",
+    "#7f8893",
+    "#ffa51f"
+   ],
+   "specimen": "assets/img/work/umbra-type.webp"
+  },
+  {
+   "slug": "marram-and-fold",
+   "title": "Marram & Fold",
+   "trade": "Estate agents",
+   "type": "Estate agent concept",
+   "url": "https://marram-and-fold-concept.netlify.app",
+   "image": "assets/img/work/marram-and-fold.webp",
+   "mobile": "assets/img/work/marram-and-fold-mobile.webp",
+   "strip": "assets/img/work/marram-and-fold-strip.webp",
+   "style": "Quiet luxury",
+   "special": "Coast-and-country homes filmed at golden hour, with a ‘what’s my home worth?’ valuation.",
+   "fonts": {
+    "display": "Bodoni Moda",
+    "body": "Geist"
+   },
+   "palette": [
+    "#f0ebe1",
+    "#1f2d27",
+    "#16201b",
+    "#b9bcad",
+    "#e8774c"
+   ],
+   "specimen": "assets/img/work/marram-and-fold-type.webp"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "sets": {
+    "desktop": {
+      "count": 150,
+      "width": 1440,
+      "height": 810,
+      "path": "assets/frames/desktop/f_",
+      "pad": 3,
+      "ext": ".webp",
+      "bytes": 2992814
+    },
+    "mobile": {
+      "count": 150,
+      "width": 720,
+      "height": 1280,
+      "path": "assets/frames/mobile/f_",
+      "pad": 3,
+      "ext": ".webp",
+      "bytes": 2399280
+    }
+  }
+}
