@@ -25,8 +25,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/frames/desktop/f_001.webp" media="(min-width: 861px)">
-<link rel="preload" as="image" href="assets/frames/mobile/f_001.webp" media="(max-width: 860px)">
+<link rel="preload" as="image" type="image/webp" href="assets/frames/desktop/f_001.webp" media="(min-width: 861px)">
+<link rel="preload" as="image" type="image/webp" href="assets/frames/mobile/f_001.webp" media="(max-width: 860px)">
 <link rel="stylesheet" href="assets/css/site.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Wylie's Websites", "alternateName": "Wylie's Websites by Dylan Wylie", "url": "https://wylieswebsites.co.uk/", "telephone": "+447546978449", "email": "wylieswebsites@icloud.com", "founder": {"@type": "Person", "name": "Dylan Wylie"}, "address": {"@type": "PostalAddress", "addressLocality": "Brightlingsea", "addressRegion": "Essex", "addressCountry": "GB"}, "areaServed": ["Brightlingsea", "Colchester", "Clacton-on-Sea", "Essex"], "description": "Premium, mobile-first websites for Essex trades and local businesses. See a free preview of your new site before you pay."}</script>
 </head>
@@ -47,6 +47,12 @@
   <!-- ============ THE WALKTHROUGH (pre-rendered 3D, scrubbed by scroll) ============ -->
   <section class="journey" id="top" aria-label="Wylie's Websites: a walk through the gallery of work">
     <div class="journey__stick">
+      <picture class="poster" aria-hidden="true">
+        <source media="(max-width: 860px)" srcset="assets/frames/mobile/f_001.webp" type="image/webp">
+        <source media="(max-width: 860px)" srcset="assets/frames/mobile-jpg/f_001.jpg" type="image/jpeg">
+        <source srcset="assets/frames/desktop/f_001.webp" type="image/webp">
+        <img src="assets/frames/desktop-jpg/f_001.jpg" alt="" width="1440" height="810" fetchpriority="high">
+      </picture>
       <canvas id="seq" aria-hidden="true"></canvas>
       <div class="scrim scrim--base" aria-hidden="true"></div>
       <div class="scrim scrim--top" aria-hidden="true"></div>

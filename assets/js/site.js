@@ -44,39 +44,44 @@
   }
 
   /*
-   * Every frame is downloaded up front and kept compressed (Blobs, ~1.3 MB on phones).
-   * Only a small sliding window of decoded ImageBitmaps lives around the playhead
-   * (phones 12, desktop 12), decoded ahead in the scroll direction; frames that leave the
-   * window are closed. Phones decode straight to canvas size (crop + scale once, 1:1 blits)
-   * and only start scrubbing once every frame has downloaded. The canvas only ever draws a
-   * ready frame and is never cleared: if the exact frame isn't decoded yet, the nearest is.
+   * Every frame is downloaded up front and kept compressed (Blobs). A small sliding window of
+   * decoded frames lives around the playhead (12), decoded ahead in the scroll direction; frames
+   * that leave the window are released. Decoding uses createImageBitmap(blob) with NO options
+   * when the browser can do it, otherwise an <img> + decode() (Safari-safe). Cover-cropping is
+   * done in drawImage. A poster <img> sits under the canvas, and the canvas only shows once it
+   * has drawn a frame, so the stage is never empty. Nothing ever waits for "all loaded".
    */
-  var canBitmap = typeof window.createImageBitmap === 'function';
+  var decodeMode = typeof window.createImageBitmap === 'function' ? 'bitmap' : 'img';
   var seq = {
-    canvas: $('#seq'), ctx: null, set: null, mode: 'window', crop: false, count: 0, fw: 0, fh: 0,
+    canvas: $('#seq'), ctx: null, set: null, count: 0, fw: 0, fh: 0,
     blobs: [], cache: new Map(), decoding: 0, token: 0, nLoaded: 0, nReady: 0, ready: false,
-    cur: 0, want: 0, drawn: -1, dir: 1, rect: null, cap: 14, cw: 0, ch: 0
+    cur: 0, want: 0, drawn: -1, dir: 1, src: null, cap: 12, cw: 0, ch: 0, live: false
   };
   window.__seq = seq; // read-only handle for the verification scripts
 
   function sizeCanvas() {
     var c = seq.canvas;
     var dpr = mqMobile.matches ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
-    var w = Math.round(c.clientWidth * dpr), h = Math.round(c.clientHeight * dpr);
-    if (w === c.width && h === c.height && seq.rect) return false;
+    var w = Math.max(1, Math.round(c.clientWidth * dpr)), h = Math.max(1, Math.round(c.clientHeight * dpr));
+    if (w === c.width && h === c.height && seq.src) return false;
     c.width = w; c.height = h; seq.cw = w; seq.ch = h;
-    var s = Math.max(w / seq.fw, h / seq.fh), dw = Math.round(seq.fw * s), dh = Math.round(seq.fh * s);
+    // source rectangle of the frame that covers the canvas (object-fit: cover, done by hand)
+    var s = Math.max(w / seq.fw, h / seq.fh), sw = w / s, sh = h / s;
     var ax = seq.set === 'desktop' ? 0.62 : 0.5; // desktop frames are composed right of centre
-    seq.rect = [Math.round((w - dw) * ax), Math.round((h - dh) / 2), dw, dh];
+    seq.src = [(seq.fw - sw) * ax, (seq.fh - sh) / 2, sw, sh];
     seq.drawn = -1;
     return true;
   }
   function paint(i) {
-    var bm = seq.cache.get(i);
-    if (!bm) return;
-    if (bm.width === seq.cw && bm.height === seq.ch) seq.ctx.drawImage(bm, 0, 0);
-    else { var r = seq.rect; seq.ctx.drawImage(bm, r[0], r[1], r[2], r[3]); }
-    seq.drawn = i;
+    var im = seq.cache.get(i);
+    if (!im || !seq.ctx || !seq.src) return;
+    try {
+      var r = seq.src, nw = im.naturalWidth || im.width, nh = im.naturalHeight || im.height;
+      var kx = nw / seq.fw, ky = nh / seq.fh; // in case a frame decodes at another size
+      seq.ctx.drawImage(im, r[0] * kx, r[1] * ky, r[2] * kx, r[3] * ky, 0, 0, seq.cw, seq.ch);
+      seq.drawn = i;
+      if (!seq.live) { seq.live = true; seq.canvas.classList.add('is-live'); }
+    } catch (e) { seq.cache.delete(i); }
   }
   function nearestDecoded(i) {
     if (seq.cache.has(i)) return i;
@@ -86,45 +91,63 @@
     }
     return -1;
   }
+  function release(im) {
+    try {
+      if (im && im.close) im.close();
+      else if (im && im.tagName === 'IMG') { var u = im.src; im.src = ''; if (u && u.indexOf('blob:') === 0) URL.revokeObjectURL(u); }
+    } catch (e) {}
+  }
   function evict() {
     if (seq.cache.size <= seq.cap) return;
     var keys = Array.from(seq.cache.keys()).sort(function (a, b) { return Math.abs(b - seq.want) - Math.abs(a - seq.want); });
     while (seq.cache.size > seq.cap && keys.length) {
       var k = keys.shift();
       if (k === seq.drawn) continue; // never drop the frame on screen
-      var bm = seq.cache.get(k);
-      if (bm && bm.close) bm.close();
+      release(seq.cache.get(k));
       seq.cache.delete(k);
     }
   }
-  // decode one frame; on phones straight to canvas size (crop + scale once, then 1:1 blits)
-  function decodeBlob(blob) {
-    if (!canBitmap) {
-      var url = URL.createObjectURL(blob), img = new Image();
-      img.src = url;
-      return (img.decode ? img.decode() : new Promise(function (r) { img.onload = r; })).then(function () { return img; });
-    }
-    if (seq.crop && seq.rect) {
-      var r = seq.rect, sx = -r[0] * seq.fw / r[2], sy = -r[1] * seq.fh / r[3], sw = seq.cw * seq.fw / r[2], sh = seq.ch * seq.fh / r[3];
+  function decodeImg(blob) {
+    return new Promise(function (res, rej) {
       try {
-        return createImageBitmap(blob, Math.round(sx), Math.round(sy), Math.round(sw), Math.round(sh), { resizeWidth: seq.cw, resizeHeight: seq.ch, resizeQuality: 'high' })
-          .catch(function () { return createImageBitmap(blob); });
-      } catch (e) { return createImageBitmap(blob); }
+        var url = URL.createObjectURL(blob), img = new Image();
+        img.onload = function () {
+          if (img.decode) img.decode().then(function () { res(img); }, function () { res(img); });
+          else res(img);
+        };
+        img.onerror = function () { URL.revokeObjectURL(url); rej(new Error('img')); };
+        img.src = url;
+      } catch (e) { rej(e); }
+    });
+  }
+  function decodeBlob(blob) {
+    if (decodeMode === 'bitmap') {
+      var p;
+      try { p = window.createImageBitmap(blob); } catch (e) { p = Promise.reject(e); }
+      return Promise.resolve(p).then(function (bm) {
+        if (!bm || !bm.width) throw new Error('empty');
+        return bm;
+      }).catch(function () {
+        decodeMode = 'img'; // this browser can't make bitmaps from these frames: use <img> from now on
+        return decodeImg(blob);
+      });
     }
-    return createImageBitmap(blob);
+    return decodeImg(blob);
   }
   var inflight = new Set();
   function decode(i) {
     var token = seq.token, blob = seq.blobs[i];
+    if (!blob) return;
     inflight.add(i); seq.decoding++;
-    decodeBlob(blob).then(function (bm) { done(bm); }, function () { done(null); });
-    function done(bm) {
+    var finished = false;
+    function done(im) {
+      if (finished) return; finished = true;
       inflight.delete(i); seq.decoding--;
-      if (token !== seq.token) { if (bm && bm.close) bm.close(); return; }
-      if (bm) { seq.cache.set(i, bm); seq.nReady++; evict(); }
-      progress();
+      if (token !== seq.token) { release(im); return; }
+      if (im) { seq.cache.set(i, im); seq.nReady++; evict(); }
       pumpDecode();
     }
+    try { decodeBlob(blob).then(done, function () { done(null); }); } catch (e) { done(null); }
   }
   function pumpDecode() {
     if (!seq.count) return;
@@ -138,8 +161,10 @@
       if (b >= 0 && b < seq.count && seq.blobs[b] && !seq.cache.has(b) && !inflight.has(b)) decode(b);
     }
   }
-  function loadOrder(n) {
+  function loadOrder(n, from) {
+    // nearest-first around where the visitor is, then fill in coarse-to-fine
     var order = [], seen = new Uint8Array(n);
+    for (var d = 0; d < 6; d++) [from + d, from - d].forEach(function (i) { if (i >= 0 && i < n && !seen[i]) { seen[i] = 1; order.push(i); } });
     [16, 8, 4, 2, 1].forEach(function (step) { for (var i = 0; i < n; i += step) if (!seen[i]) { seen[i] = 1; order.push(i); } });
     if (!seen[n - 1]) order.push(n - 1);
     return order;
@@ -147,28 +172,44 @@
   var loaderEl = $('.loader'), loaderPct = $('.loader b'), lastPct = -1;
   function progress() {
     var pct = Math.min(100, Math.round(seq.nLoaded / seq.count * 100));
-    if (seq.nLoaded >= seq.count && !seq.ready) { seq.ready = true; pumpDecode(); }
+    if (seq.nLoaded >= seq.count) seq.ready = true;
     if (pct === lastPct || !loaderEl) return;
     lastPct = pct;
     loaderEl.style.setProperty('--p', String(pct / 100));
     if (loaderPct) loaderPct.textContent = pct + '%';
     if (pct >= 100) loaderEl.classList.add('is-done');
   }
+  // older Safari (before macOS 11) can't decode WebP at all: use the JPEG frames there
+  var frameExt = null;
+  function detectWebp() {
+    return new Promise(function (res) {
+      var im = new Image();
+      im.onload = function () { res(im.width > 0); };
+      im.onerror = function () { res(false); };
+      im.src = 'data:image/webp;base64,UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA';
+    }).then(function (ok) {
+      frameExt = ok ? 'webp' : 'jpg';
+      if (!ok) Object.keys(manifest.sets).forEach(function (k) {
+        var s = manifest.sets[k];
+        s.path = s.path.replace('/' + k + '/', '/' + k + '-jpg/'); s.ext = '.jpg';
+      });
+      return ok;
+    });
+  }
   function startSequence() {
     var set = setName();
     if (seq.set === set) return;
     seq.set = set; seq.token++;
     var token = seq.token, s = manifest.sets[set];
-    seq.cache.forEach(function (bm) { if (bm && bm.close) bm.close(); });
+    seq.cache.forEach(release);
     seq.cache.clear(); inflight.clear();
-    seq.mode = 'window'; seq.crop = set === 'mobile';
     seq.count = s.count; seq.fw = s.width || (set === 'mobile' ? 720 : 1440); seq.fh = s.height || (set === 'mobile' ? 1280 : 810);
     seq.blobs = new Array(seq.count); seq.nLoaded = 0; seq.nReady = 0; seq.ready = false; seq.drawn = -1; seq.decoding = 0;
-    seq.cap = 12;
-    seq.rect = null; sizeCanvas();
+    seq.src = null; sizeCanvas();
     lastPct = -1;
     if (loaderEl) loaderEl.classList.remove('is-done');
-    var order = loadOrder(seq.count), next = 0, active = 0, MAX = 6;
+    var startAt = Math.max(0, Math.min(seq.count - 1, Math.round(seq.want)));
+    var order = loadOrder(seq.count, startAt), next = 0, active = 0, MAX = 6;
     function got(i, blob) {
       if (token !== seq.token) return;
       active--;
@@ -181,7 +222,9 @@
       while (active < MAX && next < order.length) {
         (function (i) {
           active++;
-          fetch(frameUrl(set, i)).then(function (r) { return r.ok ? r.blob() : null; }).then(function (b) { got(i, b); }, function () { got(i, null); });
+          try {
+            fetch(frameUrl(set, i)).then(function (r) { return r.ok ? r.blob() : null; }).then(function (b) { got(i, b); }, function () { got(i, null); });
+          } catch (e) { got(i, null); }
         })(order[next++]);
       }
     }
@@ -231,10 +274,6 @@
     }
     var idx = Math.round(seq.cur);
     if (idx !== seq.want) { seq.dir = idx > seq.want ? 1 : -1; seq.want = idx; pumpDecode(); }
-    if (seq.crop && !seq.ready) {
-      if (seq.drawn < 0 && seq.cache.has(0)) paint(0); // first frame under the loading overlay
-      return;
-    }
     if (seq.drawn !== idx) {
       var j = nearestDecoded(idx);
       if (j >= 0 && j !== seq.drawn) paint(j); // otherwise keep the last good frame on screen
@@ -254,9 +293,9 @@
     }
     gsap.ticker.lagSmoothing(0);
 
-    seq.ctx = seq.canvas.getContext('2d', { alpha: false });
+    try { seq.ctx = seq.canvas.getContext('2d', { alpha: false }); } catch (e) { seq.ctx = seq.canvas.getContext('2d'); }
     measureJourney();
-    startSequence();
+    detectWebp().then(startSequence, startSequence);
 
     walk.stages = $$('.stage');
     walk.rails = [];
@@ -308,14 +347,13 @@
       rT = setTimeout(function () {
         ScrollTrigger.refresh();
         measureJourney();
-        if (seq.crop) { seq.set = null; startSequence(); } // re-decode at the new canvas size
-        else if (sizeCanvas()) { var j = nearestDecoded(seq.want); if (j >= 0) paint(j); }
+        if (sizeCanvas()) { var j = nearestDecoded(seq.want); if (j >= 0) paint(j); }
       }, 160);
     }
     window.addEventListener('resize', onWidth);
     window.addEventListener('orientationchange', onWidth);
     window.addEventListener('load', measureJourney);
-    if (mqMobile.addEventListener) mqMobile.addEventListener('change', function () { measureJourney(); startSequence(); });
+    if (mqMobile.addEventListener) mqMobile.addEventListener('change', function () { measureJourney(); if (frameExt) startSequence(); });
   }
 
   /* ================================================================== */
@@ -504,7 +542,7 @@
       var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 1); };
       window.addEventListener('load', function () { setTimeout(function () { idle(loadDemoFonts, { timeout: 2500 }); }, 900); });
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
-      if (reduced) { paintStaticStages(); }
+      if (reduced) { detectWebp().then(paintStaticStages, paintStaticStages); }
       else initMotion();
       initWins(); initCompare(); initForm();
     });

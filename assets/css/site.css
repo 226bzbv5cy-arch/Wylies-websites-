@@ -63,7 +63,11 @@ html { scrollbar-color: #3a3027 var(--ink); }
 /* ================= walkthrough ================= */
 .journey { position: relative; height: 1150vh; height: 1150lvh; background: #0b0806; overflow-x: clip; }
 .journey__stick { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: visible; }
-#seq { position: absolute; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; background: #0b0806 url('../frames/desktop/f_001.webp') 62% 50% / cover no-repeat; will-change: transform; }
+.poster, #seq { position: absolute; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; }
+.poster { display: block; }
+.poster img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
+#seq { opacity: 0; will-change: transform; }
+#seq.is-live { opacity: 1; }
 .scrim { position: absolute; pointer-events: none; left: 0; right: 0; }
 .scrim--base { bottom: 0; height: 55%; background: linear-gradient(0deg, rgba(10, 7, 5, .86) 0%, rgba(10, 7, 5, .5) 45%, rgba(10, 7, 5, 0) 100%); }
 .scrim--top { top: 0; height: 30%; background: linear-gradient(180deg, rgba(10, 7, 5, .55), rgba(10, 7, 5, 0)); }
@@ -431,17 +435,18 @@ b.ghost { width: 45%; height: 3.6cqw; }
 }
 
 /* ================= phones: what fits the thumb ================= */
+@media (max-width: 860px) { .poster img { object-position: 50% 50%; } }
 @media (max-width: 999px) {
   .dock .dock__link--wide, .dock .dock__call span { display: none; }
   .dock__call { width: 42px; justify-content: center; padding: 0 !important; }
-  #seq { background-image: url('../frames/mobile/f_001.webp'); background-position: 50% 50%; }
+
 }
 @media (max-width: 420px) { .dock a { padding: 0 11px; font-size: 13.5px; } .dock__home, .dock__call { width: 40px !important; } }
 
 /* ================= no JS / reduced motion ================= */
 html:not(.js) .journey, .rm .journey { height: auto; }
 html:not(.js) .journey__stick, .rm .journey__stick { position: relative; height: auto; }
-html:not(.js) #seq, .rm #seq, .rm .loader, html:not(.js) .loader, .rm .scrim, html:not(.js) .scrim { display: none; }
+html:not(.js) #seq, .rm #seq, .rm .poster, html:not(.js) .poster, .rm .loader, html:not(.js) .loader, .rm .scrim, html:not(.js) .scrim { display: none; }
 html:not(.js) .stage, .rm .stage { position: relative; min-height: 100vh; min-height: 100svh; background: #0b0806 center / cover no-repeat; pointer-events: auto; }
 html:not(.js) .stage::before, .rm .stage::before { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10, 7, 5, .92) 0%, rgba(10, 7, 5, .4) 55%, rgba(10, 7, 5, .2) 100%); }
 html:not(.js) .stage > *, .rm .stage > * { z-index: 1; }
