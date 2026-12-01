@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Mills &amp; Kirby | Builders &amp; Property Developers, Colchester</title>
+<meta name="description" content="Mills & Kirby Ltd — Colchester builders and property developers. Extensions, house builds, refurbishments, roofing, patios, plumbing & heating, insurance and maintenance work across Essex.">
+<meta name="theme-color" content="#131517">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23131517'/%3E%3Ctext x='32' y='42' font-family='Arial Black,Arial' font-weight='900' font-size='26' text-anchor='middle' fill='%23E9692C'%3EM%26amp;K%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/garden-room-frame.webp" imagesrcset="img/garden-room-frame-1200.webp 1200w, img/garden-room-frame.webp 2000w" imagesizes="(max-width:900px) min(640px, calc(100vw - 36px)), 46vw" fetchpriority="high">
+<style>
+:root{
+  --ink:#131517; --ink-2:#1b1e21; --ink-3:#25292d; --line-d:rgba(255,255,255,.12);
+  --stone:#efeae1; --stone-2:#e4ddd0; --paper:#f8f5ef; --line-l:rgba(19,21,23,.14);
+  --text-d:#f3efe8; --muted-d:#b7b1a7; --text-l:#16191c; --muted-l:#55504a;
+  --brick:#e9692c; --brick-deep:#b84a17; --brick-ink:#1a0d05;
+  --r:14px; --max:1200px; --gut:clamp(18px,4vw,40px);
+  --display:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --label:"Archivo",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+::selection{background:var(--brick);color:var(--brick-ink)}
+html{scrollbar-color:#5b5650 var(--ink);accent-color:var(--brick)}
+input,textarea{caret-color:var(--brick)}
+.phones a,.big{font-variant-numeric:tabular-nums}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{margin:0;font-family:var(--display);font-stretch:100%;font-size:17px;line-height:1.6;color:var(--text-l);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block;height:auto}
+a{color:inherit}
+h1,h2,h3{font-stretch:75%;font-weight:850;line-height:.98;letter-spacing:-.01em;margin:0;text-transform:uppercase}
+p{margin:0 0 1em}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--brick);color:var(--brick-ink);padding:10px 16px;border-radius:8px;z-index:100;font-weight:700}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--brick);outline-offset:3px;border-radius:6px}
+.btn{--h:54px;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:var(--h);padding:0 24px;border-radius:999px;font-weight:750;font-size:16px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .25s var(--ease),background .25s,color .25s,border-color .25s;white-space:nowrap;font-family:inherit}
+.btn svg{width:18px;height:18px;flex:none}
+.btn:active{transform:scale(.97)!important;transition-duration:.1s}
+.btn-primary{background:var(--brick);color:var(--brick-ink)}
+.btn-primary:hover{background:#ff7a3a;transform:translateY(-2px)}
+.btn-ghost{border-color:rgba(255,255,255,.35);color:var(--text-d)}
+.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.06);transform:translateY(-2px)}
+.btn-dark{background:var(--ink);color:var(--text-d)}
+.btn-dark:hover{background:#000;transform:translateY(-2px)}
+
+/* Header */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(19,21,23,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line-d);color:var(--text-d)}
+.hdr .wrap{display:flex;align-items:center;gap:24px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.brand-mark{width:40px;height:40px;border-radius:10px;background:var(--brick);color:var(--brick-ink);display:grid;place-items:center;font-weight:900;font-stretch:70%;font-size:17px;letter-spacing:-.02em}
+.brand-name{display:flex;flex-direction:column;line-height:1}
+.brand-name b{font-stretch:78%;font-weight:850;font-size:21px;text-transform:uppercase;letter-spacing:.005em}
+.brand-name small{font-family:var(--label);font-weight:650;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-d);margin-top:5px}
+.nav{display:flex;gap:26px}
+.nav a{text-decoration:none;font-size:15px;font-weight:600;color:var(--muted-d);transition:color .2s;padding:6px 0;position:relative}
+.nav a:hover{color:#fff}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--brick);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.nav a:hover::after{transform:scaleX(1)}
+.hdr-call{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:750;font-size:16px}
+.hdr-call .ic{width:40px;height:40px;border-radius:50%;background:rgba(233,105,44,.16);display:grid;place-items:center;color:var(--brick)}
+.hdr-call .ic svg{width:18px;height:18px}
+.hdr-call span small{display:block;font-family:var(--label);font-weight:650;font-size:10.5px;letter-spacing:.12em;color:var(--muted-d);font-weight:500;text-transform:uppercase}
+.hdr .btn{--h:44px;padding:0 18px;font-size:15px}
+@media (max-width:1060px){.nav{display:none}}
+@media (max-width:720px){
+  .hdr .wrap{height:64px;gap:12px}
+  .hdr .btn{display:none}
+  .hdr-call span{display:none}
+  .hdr-call .ic{width:44px;height:44px;background:var(--brick);color:var(--brick-ink)}
+  .brand-name b{font-size:19px}
+}
+
+/* Hero — copy beside a large framed photo (photos are only shown at sizes they stay sharp at) */
+.hero{position:relative;background:var(--ink);color:var(--text-d);overflow:hidden;isolation:isolate;min-height:calc(100svh - 72px);display:flex;align-items:center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;opacity:.07;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero-word{position:absolute;z-index:-1;right:-2vw;top:7%;font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(120px,22vw,340px);line-height:.8;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1.5px rgba(243,239,232,.12);white-space:nowrap;pointer-events:none;will-change:transform}
+.hero-inner{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(32px,4.5vw,64px);align-items:center;padding-top:clamp(48px,8vh,104px);padding-bottom:clamp(56px,9vh,112px)}
+.hero-visual{position:relative;padding:0 0 clamp(28px,4vw,48px) clamp(28px,4vw,48px)}
+.hero-frame{position:relative;margin:0;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:var(--ink-3);box-shadow:0 50px 90px -40px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.08);will-change:transform}
+.hero-frame img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.hero-frame::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);background:linear-gradient(180deg,transparent 60%,rgba(19,21,23,.35));pointer-events:none}
+.hero-visual::before{content:"";position:absolute;left:0;bottom:0;width:62%;height:62%;border:1.5px solid rgba(233,105,44,.55);border-radius:18px;z-index:-1}
+.hf{position:absolute;margin:0;border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -22px rgba(0,0,0,.8),0 0 0 4px var(--ink);will-change:transform;aspect-ratio:279/258}
+.hf img{width:100%;height:100%;object-fit:cover}
+.hf-1{width:clamp(120px,11vw,168px);right:-18px;top:-52px}
+.hf-2{width:clamp(110px,10vw,150px);left:0;bottom:0}
+.hero h1{font-size:clamp(50px,6.6vw,88px);margin:0 0 22px;font-stretch:66%}
+.hero h1 .line{display:block;overflow:hidden;padding-bottom:.04em;margin-bottom:-.04em}
+.hero h1 .line>span{display:block;will-change:transform}
+.hero h1 em{font-style:normal;color:var(--brick)}
+.hero .lede{font-size:clamp(17px,1.5vw,19px);color:#ddd7cd;max-width:620px;margin-bottom:28px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.rating{display:flex;align-items:center;gap:14px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line-d);flex-wrap:wrap;max-width:560px}
+.rating .stars{display:flex;gap:2px;color:#f5b400}
+.rating .stars svg{width:18px;height:18px}
+.rating strong{font-size:22px;font-stretch:80%;font-weight:850}
+.rating span{color:var(--muted-d);font-size:15px}
+.cue{position:absolute;right:var(--gut);bottom:clamp(24px,4vh,48px);display:flex;flex-direction:column;align-items:center;gap:12px;font-size:12px;font-weight:650;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-d);writing-mode:vertical-rl;text-decoration:none}
+.cue::after{content:"";width:1.5px;height:48px;background:linear-gradient(var(--brick),transparent);animation:cue 2.4s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+html.anim .hero h1 .line>span{transform:translateY(105%)}
+html.anim .hero .fade-in{opacity:0}
+@media (max-width:1100px){.cue{display:none}}
+@media (max-width:900px){.hero{align-items:flex-start}.hero-inner{grid-template-columns:1fr;gap:28px}.hero-visual{order:-1;padding:0;max-width:640px}.hero-visual::before,.hf{display:none}.hero-frame{aspect-ratio:16/10}.hero-word{top:auto;bottom:4%;font-size:34vw}}
+@media (max-width:720px){.hero{min-height:0}.hero-inner{padding-top:16px;padding-bottom:36px;gap:22px}.hero-frame{border-radius:12px}.hero h1{font-size:clamp(42px,12.4vw,56px);margin-bottom:16px}.hero .lede{font-size:16.5px;line-height:1.55;margin-bottom:22px}.hero .cta-row .btn{flex:1 1 auto}.rating{margin-top:22px;padding-top:16px}}
+
+/* Ticker */
+.ticker{background:var(--brick);color:var(--brick-ink);overflow:hidden;border-block:1px solid #000}
+.ticker-track{display:flex;justify-content:center}
+.ticker ul{display:flex;flex-wrap:wrap;justify-content:center;list-style:none;margin:0;padding:14px var(--gut);gap:4px 0}
+.ticker li{font-stretch:75%;font-weight:850;text-transform:uppercase;font-size:clamp(16px,1.6vw,21px);letter-spacing:.01em;display:flex;align-items:center;white-space:nowrap}
+.ticker li:not(:last-child)::after{content:"";width:7px;height:7px;background:var(--brick-ink);margin:0 18px;transform:rotate(45deg)}
+
+/* Sections */
+section{position:relative}
+.sec{padding:clamp(72px,10vw,128px) 0}
+.sec-head{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:clamp(36px,5vw,60px)}
+.sec-head h2{font-size:clamp(40px,6vw,76px);text-wrap:balance}
+.sec-head p{color:var(--muted-l);max-width:520px;margin:0;font-size:18px}
+@media (max-width:800px){.sec-head{grid-template-columns:1fr}}
+
+/* Services — editorial rows */
+.svc-list{list-style:none;margin:0;padding:0;border-top:2px solid var(--text-l)}
+.svc{border-bottom:1px solid var(--line-l)}
+.svc a{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 200px 44px;gap:28px;align-items:center;padding:28px 0;text-decoration:none;transition:background .3s var(--ease),padding .3s var(--ease)}
+.svc h3{font-size:clamp(32px,3.6vw,48px);transition:color .25s}
+.svc p{margin:0;color:var(--muted-l);font-size:17px;line-height:1.5}
+.svc p b{display:block;color:var(--text-l);font-weight:650;margin-bottom:4px}
+.svc-img{border-radius:10px;overflow:hidden;aspect-ratio:279/200;background:var(--stone-2)}
+.svc-img img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.svc .go{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line-l);display:grid;place-items:center;transition:background .25s,border-color .25s,color .25s,transform .35s var(--ease)}
+.svc .go svg{width:18px;height:18px}
+@media (hover:hover){
+  .svc a:hover{background:var(--stone);padding-inline:20px}
+  .svc a:hover h3{color:var(--brick-deep)}
+  .svc a:hover .svc-img img{transform:scale(1.05)}
+  .svc a:hover .go{background:var(--brick);border-color:var(--brick);color:var(--brick-ink);transform:rotate(-45deg)}
+}
+.svc a:focus-visible{outline-offset:-3px}
+.svc-note{margin-top:36px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
+.svc-note p{margin:0;font-size:19px;max-width:640px;color:var(--muted-l)}
+.svc-note p b{color:var(--text-l)}
+@media (max-width:900px){.svc a{grid-template-columns:1fr 150px;gap:10px 20px}.svc h3{grid-column:1}.svc p{grid-column:1}.svc-img{grid-column:2;grid-row:1/span 2}.svc .go{display:none}}
+@media (max-width:520px){.svc a{grid-template-columns:1fr 104px;padding:22px 0}.svc p{font-size:15.5px}}
+
+/* Work / gallery — tidy grid with one featured tile; photos never shown bigger than their real detail allows */
+.work{background:var(--paper)}
+.stage{background:var(--ink);color:var(--text-d);padding:clamp(72px,10vw,128px) 0;will-change:clip-path}
+html.anim .stage{clip-path:inset(0 4% 0 4% round 28px)}
+.gal img{will-change:transform}
+.work .sec-head p{color:var(--muted-d)}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:1200px}
+.gal button{all:unset;cursor:zoom-in;position:relative;border-radius:10px;overflow:hidden;aspect-ratio:279/258;background:var(--ink-3);box-shadow:0 0 0 1px rgba(255,255,255,.06)}
+.gal button.feat{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.gal button:focus-visible{outline:3px solid var(--brick);outline-offset:3px}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease),filter .4s}
+.gal button:hover img{transform:scale(1.05)}
+.gal-cta{display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:clamp(16px,2vw,24px);border-radius:10px;background:var(--brick);color:var(--brick-ink);text-decoration:none;transition:background .25s}
+.gal-cta:hover{background:#ff7a3a}
+.gal-cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.gal-cta-h{font-stretch:72%;font-weight:850;text-transform:uppercase;font-size:clamp(26px,2.6vw,36px);line-height:.95}
+.gal-cta-go{display:flex;align-items:center;gap:8px;font-weight:750}
+.gal-note{margin-top:22px;color:var(--muted-d);font-size:14.5px;font-family:var(--label);font-weight:650;letter-spacing:.02em}
+@media (max-width:900px){.gal{grid-template-columns:repeat(3,minmax(0,1fr))}.gal-cta{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center}}
+@media (max-width:560px){.gal{grid-template-columns:1fr 1fr;gap:8px}.gal button.feat{grid-row:span 1;aspect-ratio:279/258}.gal-cta{grid-column:auto;flex-direction:column;align-items:flex-start}}
+dialog.lb{border:0;padding:0;background:transparent;max-width:min(92vw,640px);width:100%;color:#fff}
+dialog.lb.is-letter{max-width:min(92vw,480px)}
+dialog.lb::backdrop{background:rgba(10,11,12,.92)}
+.lb figure{margin:0}
+.lb img{width:100%;height:auto;max-height:calc(100svh - 120px);object-fit:contain;border-radius:10px}
+.lb figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;font-family:var(--label);font-weight:650;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+.lb-btns{display:flex;gap:8px}
+.lb-btns button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#fff;font-size:20px;cursor:pointer;display:grid;place-items:center}
+.lb-btns button:hover{background:rgba(255,255,255,.16)}
+
+/* Why */
+.why{background:var(--brick);color:var(--brick-ink)}
+.why ::selection{background:var(--ink);color:#fff}
+.why-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(36px,6vw,88px);align-items:start}
+.why-big{position:sticky;top:110px}
+.why :focus-visible{outline-color:var(--ink)}
+.why-big h2{font-size:clamp(44px,6.4vw,84px);margin:0 0 22px;text-wrap:balance}
+.why-big h2 span{color:#fff}
+.why-big p{color:rgba(26,13,5,.82);font-size:18px;max-width:460px}
+.why-list{list-style:none;margin:0;padding:0;counter-reset:w}
+.why-list li{padding:28px 0;border-top:1.5px solid rgba(26,13,5,.28)}
+.why-list li:last-child{border-bottom:1.5px solid rgba(26,13,5,.28)}
+.why-list h3{font-size:clamp(26px,2.6vw,34px)}
+.why-list p{margin:6px 0 0;color:rgba(26,13,5,.82)}
+.why-list q{quotes:"\201C" "\201D";font-weight:700;color:var(--brick-ink)}
+@media (max-width:860px){.why-grid{grid-template-columns:1fr}.why-big{position:static}}
+
+/* Testimonials */
+.reviews{background:var(--stone)}
+.rev-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.rev{background:#fff;border:1px solid var(--line-l);border-radius:var(--r);padding:clamp(26px,3.4vw,40px);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start}
+.rev blockquote{margin:0}
+.rev blockquote p{font-size:clamp(19px,1.8vw,22px);line-height:1.45;font-weight:500;margin:0 0 20px;text-wrap:pretty}
+.rev blockquote p::before{content:"\201C";display:block;font-size:72px;line-height:.6;font-weight:900;color:var(--brick);margin-bottom:10px;font-stretch:100%}
+.rev footer{font-family:var(--label);font-weight:650;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-l)}
+.rev footer b{color:var(--text-l);font-weight:500}
+.letter{all:unset;cursor:zoom-in;width:110px;border-radius:6px;overflow:hidden;box-shadow:0 10px 24px -10px rgba(0,0,0,.4);transform:rotate(3deg);transition:transform .35s var(--ease);display:block}
+.letter:hover{transform:rotate(0) scale(1.04)}
+.letter:focus-visible{outline:3px solid var(--brick);outline-offset:4px}
+.letter small{display:block;background:var(--ink);color:#fff;font-family:var(--label);font-weight:650;font-size:9.5px;letter-spacing:.1em;text-align:center;padding:5px 0;text-transform:uppercase}
+.g-card{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px 28px;background:var(--ink);color:var(--text-d);border-radius:var(--r);padding:26px clamp(24px,3.4vw,40px)}
+.g-card .g-score{display:flex;align-items:center;gap:18px}
+.g-card .big{font-size:64px;font-weight:900;font-stretch:70%;line-height:1}
+.g-card .stars{display:flex;gap:3px;color:#f5b400}
+.g-card .stars svg{width:20px;height:20px}
+.g-card small{display:block;color:var(--muted-d);font-size:15px;margin-top:4px}
+@media (max-width:860px){.rev-grid{grid-template-columns:1fr}}
+@media (max-width:480px){.rev{grid-template-columns:1fr}.letter{width:96px}}
+
+/* Areas */
+.areas{background:var(--ink-2);color:var(--text-d);overflow:hidden}
+.areas .sec-head p{color:var(--muted-d)}
+.area-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);align-items:center}
+.area-list{list-style:none;margin:0;padding:0}
+.area-list li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line-d)}
+.area-list li:first-child{border-top:1px solid var(--line-d)}
+.area-list b{font-size:clamp(34px,4.6vw,58px);font-stretch:70%;font-weight:850;text-transform:uppercase;line-height:1}
+.area-list span{font-family:var(--label);font-weight:650;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-d);text-align:right}
+.area-list li.home b{color:var(--brick)}
+.area-map{position:relative;border:1px solid var(--line-d);border-radius:var(--r);background:radial-gradient(circle at 62% 52%,rgba(233,105,44,.18),transparent 55%),var(--ink)}
+.area-map svg{width:100%;height:auto;display:block}
+.area-map .cap{position:absolute;left:16px;bottom:14px;font-family:var(--label);font-weight:650;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-d)}
+.pulse{transform-origin:center;transform-box:fill-box;animation:pulse 3.2s var(--ease) 4}
+.pulse.d2{animation-delay:1.6s}
+@keyframes pulse{0%{transform:scale(.3);opacity:.9}100%{transform:scale(3.2);opacity:0}}
+@media (max-width:860px){.area-grid{grid-template-columns:1fr}}
+
+/* Contact */
+.contact{background:var(--paper)}
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,4vw,56px);align-items:start}
+.info{display:grid;gap:14px}
+.info-card{background:#fff;border:1px solid var(--line-l);border-radius:var(--r);padding:22px 24px}
+.info-card h3{font-size:14px;font-family:var(--label);font-weight:650;font-weight:500;letter-spacing:.12em;color:var(--muted-l);font-stretch:100%;margin-bottom:12px}
+.info-card address{font-style:normal;font-size:18px;line-height:1.5;font-weight:600}
+.phones{list-style:none;margin:0;padding:0}
+.phones li{border-top:1px solid var(--line-l)}
+.phones li:first-child{border-top:0}
+.phones a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;text-decoration:none;font-size:clamp(19px,2vw,22px);font-weight:750;font-stretch:90%}
+.phones a span{font-family:var(--label);font-weight:650;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-l);font-weight:500;font-stretch:100%}
+.phones a:hover{color:var(--brick-deep)}
+.mail{font-size:clamp(16px,1.8vw,19px);font-weight:700;word-break:break-all;color:var(--brick-deep)}
+.map{border-radius:var(--r);overflow:hidden;border:1px solid var(--line-l);background:var(--stone-2);aspect-ratio:16/11}
+.map iframe{width:100%;height:100%;border:0;display:block;filter:grayscale(.35) contrast(1.05)}
+.form-card{background:var(--ink);color:var(--text-d);border-radius:calc(var(--r) + 4px);padding:clamp(24px,3.6vw,44px)}
+.form-card h3{font-size:clamp(32px,3.6vw,46px)}
+.form-card > p{color:var(--muted-d);margin:12px 0 26px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f{display:flex;flex-direction:column;gap:7px}
+.f.full{grid-column:1/-1}
+.f label{font-size:14px;font-weight:650;color:#e8e2d8}
+.f label i{font-style:normal;color:var(--brick)}
+.f input,.f select,.f textarea{font:inherit;font-size:16px;color:var(--text-d);background:var(--ink-3);border:1.5px solid rgba(255,255,255,.14);border-radius:10px;padding:13px 14px;min-height:50px;width:100%;transition:border-color .2s,background .2s;appearance:none;-webkit-appearance:none}
+.f select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23e9692c' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px}
+.f textarea{min-height:130px;resize:vertical}
+.f input::placeholder,.f textarea::placeholder{color:#8d877e}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--brick);background:#2c3135}
+.f .err{display:none;color:#ff9b6b;font-size:13.5px}
+.f.invalid input,.f.invalid select,.f.invalid textarea{border-color:#ff7a3a}
+.f.invalid .err{display:block}
+.form-foot{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-top:22px}
+.form-foot small{color:var(--muted-d);font-size:13.5px;max-width:320px}
+.form-ok{display:none;margin-top:20px;background:rgba(233,105,44,.12);border:1px solid rgba(233,105,44,.5);border-radius:12px;padding:18px 20px;font-size:17px}
+.form-ok.show{display:flex;gap:14px;align-items:flex-start;animation:pop .5s var(--ease)}
+.form-ok svg{flex:none;width:24px;height:24px;color:var(--brick);margin-top:2px}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+@media (max-width:960px){.contact-grid{grid-template-columns:1fr}.contact-grid .info{order:2}}
+@media (max-width:560px){.fgrid{grid-template-columns:1fr}}
+
+/* Footer */
+.ftr{background:#0c0d0e;color:var(--muted-d);padding:64px 0 40px;font-size:15px}
+.ftr-top{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px;padding-bottom:40px;border-bottom:1px solid var(--line-d)}
+.ftr .logo-card{background:#fff;border-radius:12px;padding:12px 16px;display:inline-block;margin-bottom:16px}
+.ftr .logo-card img{width:190px}
+.ftr h4{font-family:var(--label);font-weight:650;font-weight:500;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin:0 0 14px}
+.ftr ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ftr a{text-decoration:none;color:#d8d2c8}
+.ftr a:hover{color:var(--brick)}
+.ftr-bottom{padding-top:28px;display:grid;gap:8px;font-size:14px}
+.ftr-bottom .preview{color:#fff}
+.ftr-bottom .preview a{color:var(--brick);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:800px){.ftr-top{grid-template-columns:1fr}}
+
+/* Lenis */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+/* Split-text masks */
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em;margin-bottom:-.06em}
+.split .w>span{display:inline-block;will-change:transform}
+/* Custom cursor (fine pointers only) */
+.cursor{display:none}
+@media (hover:hover) and (pointer:fine){
+  .cursor{display:grid;place-items:center;position:fixed;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:1.5px solid var(--brick);pointer-events:none;z-index:90;transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background .3s,border-color .3s,opacity .3s;opacity:0}
+  .cursor span{font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:var(--brick-ink);opacity:0;transition:opacity .2s}
+  .cursor.on{opacity:1}
+  .cursor.link{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(233,105,44,.14)}
+  .cursor.view{width:88px;height:88px;margin:-44px 0 0 -44px;background:var(--brick);border-color:var(--brick)}
+  .cursor.view span{opacity:1}
+  .cursor.on-brick{border-color:var(--ink)}
+  .cursor.on-brick.link{background:rgba(19,21,23,.12)}
+}
+
+/* Mobile action bar */
+.mbar{display:none}
+@media (max-width:720px){
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(19,21,23,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line-d);transform:translateY(0);transition:transform .35s var(--ease)}
+  .mbar .btn{--h:52px;padding:0 12px;font-size:16px}
+  .mbar .btn-ghost{background:rgba(255,255,255,.06)}
+}
+
+/* Reveal motion */
+@media (prefers-reduced-motion:reduce){
+  html.anim .stage{clip-path:none}
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html.anim .hero h1 .line>span{transform:none}
+  html.anim .hero .fade-in{opacity:1}
+}
+</style>
+<script>
+(function(d){d.documentElement.classList.add('js');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.documentElement.classList.add('anim');
+setTimeout(function(){if(!window.gsap)d.documentElement.classList.remove('anim')},2500);}})(document);
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Mills &amp; Kirby — home">
+      <span class="brand-mark" aria-hidden="true">M&amp;K</span>
+      <span class="brand-name"><b>Mills &amp; Kirby</b><small>Builders &amp; Developers</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#work">Our work</a>
+      <a href="#why">Why us</a>
+      <a href="#reviews">Testimonials</a>
+      <a href="#areas">Areas</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="hdr-call" href="tel:+441206577994" aria-label="Call the office on 01206 577994">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></span>
+      <span><small>Call the office</small>01206 577994</span>
+    </a>
+    <a class="btn btn-primary" href="#contact">Get a free quote</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top" aria-labelledby="hero-h">
+  <div class="hero-word" aria-hidden="true">Mills&amp;Kirby</div>
+  <div class="wrap hero-inner">
+   <div class="hero-copy">
+    <h1 id="hero-h"><span class="line"><span>From first</span></span><span class="line"><span>plans to the</span></span><span class="line"><span><em>final brick.</em></span></span></h1>
+    <p class="lede fade-in">Extensions, house builds, full refurbishments, roofing, patios, plumbing &amp; heating, insurance and maintenance work. Mills &amp; Kirby take your project from planning to completion — across Essex, including Chelmsford, Ipswich and Braintree.</p>
+    <div class="cta-row fade-in">
+        <a class="btn btn-primary" href="#contact">Get a free quote
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="tel:+441206577994">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
+          Call 01206 577994</a>
+      </div>
+      <div class="rating fade-in">
+        <strong>5.0</strong>
+        <span class="stars" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg>
+        </span>
+        <span>Rated 5.0 from 9 Google reviews</span>
+      </div>
+   </div>
+   <div class="hero-visual">
+    <figure class="hero-frame"><img src="img/garden-room-frame.webp" srcset="img/garden-room-frame-1200.webp 1200w, img/garden-room-frame.webp 2000w" sizes="(max-width:900px) min(640px, calc(100vw - 36px)), 46vw" width="2000" height="1500" alt="Building work in progress: a steel frame and new brick walls going up at the back of a house" fetchpriority="high"></figure>
+    <figure class="hf hf-1"><img src="img/rear-extension-garden-640.webp" width="640" height="591" alt="Mills &amp; Kirby rear extension with bi-fold doors opening onto a garden path"></figure>
+    <figure class="hf hf-2"><img src="img/lantern-roof-living-640.webp" width="640" height="591" alt="Open-plan living space under a roof lantern, built by Mills &amp; Kirby"></figure>
+   </div>
+  </div>
+  <a class="cue" href="#services">Scroll</a>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <ul><li>Extensions</li><li>Loft conversions</li><li>New houses built</li><li>Full refurbishments</li><li>Roofing</li><li>Plumbing &amp; heating</li><li>Plastering</li><li>Electricals</li><li>Patios &amp; driveways</li><li>Insurance work</li><li>Maintenance work</li></ul>
+  </div>
+</div>
+
+
+<section class="sec" id="services" aria-labelledby="svc-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><h2 id="svc-h" class="split">All aspects of building work</h2></div>
+      <p>From maintenance work to extensions and new builds — whether it’s insurance work or a new patio, it’s all handled by one experienced local team.</p>
+    </div>
+    <ul class="svc-list">
+      <li class="svc"><a href="#contact" data-service="Extension">
+        <h3>Extensions &amp; house builds</h3>
+        <p><b>House extensions · Loft conversions · New houses built</b>More room, or a whole new home.</p>
+        <div class="svc-img"><img src="img/brick-extension.webp" srcset="img/brick-extension-640.webp 640w, img/brick-extension.webp 1108w" sizes="(max-width:520px) 104px, (max-width:900px) 150px, 200px" width="1108" height="1024" loading="lazy" alt="Brick-built single-storey extension with French doors"></div>
+        <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a></li>
+      <li class="svc"><a href="#contact" data-service="Patio / driveway">
+        <h3>Patios, driveways, roofing &amp; heating</h3>
+        <p><b>Patios · Driveways · Roofing · Plumbing &amp; heating</b>Outside and the essentials.</p>
+        <div class="svc-img"><img src="img/raised-patio.webp" srcset="img/raised-patio-640.webp 640w, img/raised-patio.webp 1108w" sizes="(max-width:520px) 104px, (max-width:900px) 150px, 200px" width="1108" height="1024" loading="lazy" alt="Raised paved patio with steps behind a brick house"></div>
+        <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a></li>
+      <li class="svc"><a href="#contact" data-service="Full refurbishment">
+        <h3>Refurbs, insurance &amp; maintenance</h3>
+        <p><b>Full refurbishments · Insurance work · Maintenance work · Plastering · Electricals</b>Putting things right, inside and out.</p>
+        <div class="svc-img"><img src="img/kitchen-extension.webp" srcset="img/kitchen-extension-640.webp 640w, img/kitchen-extension.webp 1108w" sizes="(max-width:520px) 104px, (max-width:900px) 150px, 200px" width="1108" height="1024" loading="lazy" alt="Finished kitchen with tiled floor and French doors"></div>
+        <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a></li>
+    </ul>
+    <div class="svc-note">
+      <p>Not sure what you need? <b>We undertake a project from planning to completion</b> — tell us what you have in mind and we’ll take it from there.</p>
+      <a class="btn btn-dark" href="#contact">Get a free quote</a>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="work" aria-labelledby="work-h">
+  <div class="stage">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><h2 id="work-h" class="split">Built by Mills &amp; Kirby</h2></div>
+      <p>Extensions, orangeries, kitchens, porches, patios and driveways — a selection of projects from across Essex. Tap a photo to see it larger.</p>
+    </div>
+    <div class="gal" id="gal">
+      <button class="feat"><img src="img/gable-glazed-extension.webp" srcset="img/gable-glazed-extension-640.webp 640w, img/gable-glazed-extension.webp 1108w" sizes="(max-width:900px) 100vw, 580px" width="1108" height="1024" loading="lazy" alt="Rendered extension with a full-height glazed gable end"></button>
+      <button><img src="img/brick-extension.webp" srcset="img/brick-extension-640.webp 640w, img/brick-extension.webp 1108w" sizes="(max-width:560px) 50vw, (max-width:900px) 33vw, 290px" width="1108" height="1024" loading="lazy" alt="Red brick single-storey extension with French doors and wall lights"></button>
+      <button><img src="img/orangery-pool.webp" srcset="img/orangery-pool-640.webp 640w, img/orangery-pool.webp 1108w" sizes="(max-width:560px) 50vw, (max-width:900px) 33vw, 290px" width="1108" height="1024" loading="lazy" alt="Large orangery with white glazed roof overlooking a swimming pool"></button>
+      <button><img src="img/rear-extension-garden.webp" srcset="img/rear-extension-garden-640.webp 640w, img/rear-extension-garden.webp 1108w" sizes="(max-width:560px) 50vw, (max-width:900px) 33vw, 290px" width="1108" height="1024" loading="lazy" alt="Rear extension with bi-fold doors opening onto a garden path"></button>
+      <button><img src="img/single-storey-extension.webp" srcset="img/single-storey-extension-640.webp 640w, img/single-storey-extension.webp 1108w" sizes="(max-width:560px) 50vw, (max-width:900px) 33vw, 290px" width="1108" height="1024" loading="lazy" alt="Single-storey extension with rows of tall windows and a roof lantern"></button>
+      <button><img src="img/lantern-roof-build.webp" srcset="img/lantern-roof-build-640.webp 640w, img/lantern-roof-build.webp 1108w" sizes="(max-width:560px) 50vw, (max-width:900px) 33vw, 290px" width="1108" height="1024" loading="lazy" alt="Interior of an extension under construction, with a large roof lantern fitted"></button>
+      <button><img src="img/lantern-roof-living.webp" srcset="img/lantern-roof-living-640.webp 640w, img/lantern-roof-living.webp 1108w" sizes="(max-width:560px) 50vw, (max-width:900px) 33vw, 290px" width="1108" height="1024" loading="lazy" alt="Finished open-plan living and dining room under a roof lantern"></button>
+      <button><img src="img/kitchen-extension.webp" srcset="img/kitchen-extension-640.webp 640w, img/kitchen-extension.webp 1108w" sizes="(max-width:560px) 50vw, (max-width:900px) 33vw, 290px" width="1108" height="1024" loading="lazy" alt="Kitchen with wooden units, dark worktops and tiled floor"></button>
+      <button><img src="img/front-porch.webp" srcset="img/front-porch-640.webp 640w, img/front-porch.webp 1068w" sizes="(max-width:560px) 50vw, (max-width:900px) 33vw, 290px" width="1068" height="984" loading="lazy" alt="Brick front porch with a gabled roof and composite front door"></button>
+      <button><img src="img/block-paved-driveway.webp" srcset="img/block-paved-driveway-640.webp 640w, img/block-paved-driveway.webp 1108w" sizes="(max-width:560px) 50vw, (max-width:900px) 33vw, 290px" width="1108" height="1024" loading="lazy" alt="New herringbone block-paved driveway in front of a house"></button>
+      <button><img src="img/raised-patio.webp" srcset="img/raised-patio-640.webp 640w, img/raised-patio.webp 1108w" sizes="(max-width:560px) 50vw, (max-width:900px) 33vw, 290px" width="1108" height="1024" loading="lazy" alt="Raised grey paved patio with brick retaining walls and steps"></button>
+      <button><img src="img/sandstone-patio.webp" srcset="img/sandstone-patio-640.webp 640w, img/sandstone-patio.webp 1068w" sizes="(max-width:560px) 50vw, (max-width:900px) 33vw, 290px" width="1068" height="984" loading="lazy" alt="Freshly laid sandstone paving next to a house"></button>
+      <a class="gal-cta" href="#contact"><span class="gal-cta-h">Your project next?</span><span class="gal-cta-go">Get a free quote <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+  </div>
+  </div>
+  <dialog class="lb" id="lb" aria-label="Photo viewer">
+    <figure>
+      <img id="lb-img" src="" alt="">
+      <figcaption><span id="lb-cap"></span>
+        <span class="lb-btns"><button type="button" id="lb-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" id="lb-next" aria-label="Next photo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" id="lb-close" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>
+      </figcaption>
+    </figure>
+  </dialog>
+</section>
+
+<section class="sec why" id="why" aria-labelledby="why-h">
+  <div class="wrap why-grid">
+    <div class="why-big">
+      
+      <h2 id="why-h" class="split">A quality build. <span>Every time.</span></h2>
+      <p>Experienced builders and property developers, based in Colchester. The proof is simple: clients come back to us time and time again.</p>
+      <a class="btn btn-dark" href="#contact">Talk to us about your project</a>
+    </div>
+    <ol class="why-list">
+      <li><h3>Nearly 30 years established</h3><p>Based in Colchester and established for nearly 30 years, now covering all areas of Essex.</p></li>
+      <li><h3>Planning to completion</h3><p>We undertake a project from planning to completion, so you’re not left managing a string of different trades.</p></li>
+      <li><h3>Maintenance to new build</h3><p>A quality build whether it’s maintenance work or a brand-new house — the same standards on every job.</p></li>
+      <li><h3>Clients who come back</h3><p>In our customers’ words: <q>polite, helpful and tidy</q>, with <q>professionalism, hard work, promptness and quality</q>.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec reviews" id="reviews" aria-labelledby="rev-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><h2 id="rev-h" class="split">In their own words</h2></div>
+      <p>Letters our customers sent after their work was finished — tap a letter to read the original.</p>
+    </div>
+    <div class="rev-grid">
+      <figure class="rev" style="margin:0">
+        <blockquote>
+          <p>Your lads did a fantastic job, especially considering the adverse weather! They were polite, helpful and tidy. Just need to get some more tea-bags in!!</p>
+          <footer><b>Colchester Letter</b> · Handwritten customer letter</footer>
+        </blockquote>
+        <button class="letter" data-full="img/letter-colchester-large.webp" data-cap="Colchester Letter" aria-label="View the original Colchester Letter">
+          <img src="img/letter-colchester.webp" width="241" height="281" loading="lazy" alt="Photo of the handwritten Colchester customer letter">
+          <small>Original</small>
+        </button>
+      </figure>
+      <figure class="rev" style="margin:0">
+        <blockquote>
+          <p>Can I take this opportunity of saying how impressed I have been with the professionalism, hard work, promptness and quality of the people who have worked here. I have no hesitation in recommending your company for any building work they might need.</p>
+          <footer><b>Straight Road Letter</b> · Typed customer letter</footer>
+        </blockquote>
+        <button class="letter" data-full="img/letter-straight-road-large.webp" data-cap="Straight Road Letter" aria-label="View the original Straight Road Letter">
+          <img src="img/letter-straight-road.webp" width="240" height="320" loading="lazy" alt="Photo of the typed Straight Road customer letter">
+          <small>Original</small>
+        </button>
+      </figure>
+      <div class="g-card">
+        <div class="g-score">
+          <span class="big">5.0</span>
+          <div>
+            <span class="stars" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg></span>
+            <small>Rated 5.0 from 9 Google reviews</small>
+          </div>
+        </div>
+        <a class="btn btn-ghost" href="https://www.google.com/search?q=Mills+%26+Kirby+Ltd+Colchester" target="_blank" rel="noopener">Read the reviews on Google <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec areas" id="areas" aria-labelledby="areas-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><h2 id="areas-h" class="split">Colchester-based. All of Essex covered.</h2></div>
+      <p>Our yard is at Gosbecks Business Park in Colchester, and we cover all areas of Essex — including Chelmsford, Ipswich and Braintree.</p>
+    </div>
+    <div class="area-grid">
+      <ul class="area-list">
+        <li class="home"><b>Colchester</b><span>Home base</span></li>
+        <li><b>Chelmsford</b><span>Covered</span></li>
+        <li><b>Braintree</b><span>Covered</span></li>
+        <li><b>Ipswich</b><span>Covered</span></li>
+        <li><b>All of Essex</b><span>Ask us</span></li>
+      </ul>
+      <div class="area-map" role="img" aria-label="Diagram showing Colchester at the centre with Chelmsford, Braintree and Ipswich around it">
+        <svg viewBox="0 0 520 420" aria-hidden="true">
+          <g stroke="rgba(255,255,255,.07)" stroke-width="1">
+            <path d="M0 60H520M0 120H520M0 180H520M0 240H520M0 300H520M0 360H520M60 0V420M120 0V420M180 0V420M240 0V420M300 0V420M360 0V420M420 0V420M480 0V420"/>
+          </g>
+          <g stroke="rgba(233,105,44,.45)" stroke-width="1.5" stroke-dasharray="4 6" fill="none">
+            <path d="M318 228L118 318"/><path d="M318 228L170 222"/><path d="M318 228L430 120"/>
+          </g>
+          <circle cx="318" cy="228" r="150" fill="none" stroke="rgba(255,255,255,.08)"/>
+          <circle cx="318" cy="228" r="90" fill="none" stroke="rgba(255,255,255,.08)"/>
+          <circle class="pulse" cx="318" cy="228" r="18" fill="rgba(233,105,44,.35)"/>
+          <circle class="pulse d2" cx="318" cy="228" r="18" fill="rgba(233,105,44,.35)"/>
+          <circle cx="318" cy="228" r="9" fill="#e9692c"/>
+          <g fill="#f3efe8"><circle cx="118" cy="318" r="6"/><circle cx="170" cy="222" r="6"/><circle cx="430" cy="120" r="6"/></g>
+          <g font-family="Archivo, sans-serif" font-weight="650" font-size="13" letter-spacing="1.5" fill="#d8d2c8">
+            <text x="336" y="256" fill="#e9692c" font-size="15">COLCHESTER</text>
+            <text x="78" y="346">CHELMSFORD</text>
+            <text x="120" y="204">BRAINTREE</text>
+            <text x="400" y="102">IPSWICH</text>
+          </g>
+        </svg>
+        <span class="cap">Not to scale</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec contact" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><h2 id="contact-h" class="split">Let’s talk about your project</h2></div>
+      <p>Fill in the form for a free quote, or if you’d rather not use email, give us a call — the office, Gary or Clive.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="info">
+        <div class="info-card">
+          <h3>CALL US</h3>
+          <ul class="phones">
+            <li><a href="tel:+441206577994">01206 577994 <span>Office</span></a></li>
+            <li><a href="tel:+447802740689">07802 740689 <span>Gary</span></a></li>
+            <li><a href="tel:+447912194753">07912 194753 <span>Clive</span></a></li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h3>EMAIL</h3>
+          <a class="mail" href="mailto:millsandkirby@btconnect.com">millsandkirby@btconnect.com</a>
+        </div>
+        <div class="info-card">
+          <h3>FIND US</h3>
+          <address>Mills &amp; Kirby Ltd<br>Unit 6 &amp; 7, Gosbecks Business Park<br>Gosbecks Road, Colchester<br>CO2 9JT</address>
+        </div>
+        <div class="map">
+          <iframe title="Map showing Mills &amp; Kirby at Gosbecks Business Park, Colchester CO2 9JT" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?output=embed&amp;q=Gosbecks+Business+Park,+Gosbecks+Road,+Colchester+CO2+9JT"></iframe>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h3>Get a free quote</h3>
+        <p>Tell us a little about the job and we’ll be in touch.</p>
+        <form id="quote" novalidate>
+          <div class="fgrid">
+            <div class="f"><label for="q-name">Your name <i>*</i></label><input id="q-name" name="name" autocomplete="name" required><span class="err">Please tell us your name.</span></div>
+            <div class="f"><label for="q-phone">Phone <i>*</i></label><input id="q-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required><span class="err">Please enter a valid UK phone number.</span></div>
+            <div class="f"><label for="q-email">Email <i>*</i></label><input id="q-email" name="email" type="email" autocomplete="email" required><span class="err">Please enter a valid email address.</span></div>
+            <div class="f"><label for="q-loc">Town or postcode <i>*</i></label><input id="q-loc" name="location" autocomplete="postal-code" placeholder="e.g. Colchester or CO2" required><span class="err">Where is the work?</span></div>
+            <div class="f"><label for="q-type">Type of work <i>*</i></label>
+              <select id="q-type" name="type" required>
+                <option value="">Choose one…</option>
+                <option>Extension</option><option>Loft conversion</option><option>New house build</option><option>Full refurbishment</option><option>Roofing</option><option>Plumbing &amp; heating</option><option>Plastering</option><option>Electricals</option><option>Patio / driveway</option><option>Insurance work</option><option>Maintenance work</option><option>Something else</option>
+              </select><span class="err">Please choose the type of work.</span></div>
+            <div class="f"><label for="q-when">When would you like to start?</label>
+              <select id="q-when" name="when">
+                <option value="">Choose one…</option><option>As soon as possible</option><option>Within 3 months</option><option>3–6 months</option><option>6+ months / just planning</option>
+              </select></div>
+            <div class="f full"><label for="q-msg">Tell us about the project <i>*</i></label><textarea id="q-msg" name="message" placeholder="What would you like done? Any plans or planning permission yet?" required></textarea><span class="err">A few words about the job helps us quote accurately (at least 10 characters).</span></div>
+            <div class="f full"><label for="q-hear">How did you hear about us?</label>
+              <select id="q-hear" name="hear"><option value="">Choose one…</option><option>Search engine</option><option>Word of mouth</option><option>External website</option><option>Other</option></select></div>
+          </div>
+          <div class="form-foot">
+            <small>Prefer to talk? Call the office on <a href="tel:+441206577994">01206 577994</a>.</small>
+            <button class="btn btn-primary" type="submit">Send my enquiry
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+          <div class="form-ok" id="form-ok" role="status" aria-live="polite" tabindex="-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>
+            <span>This is a preview — on your live site, enquiries like this land straight in your inbox.</span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-top">
+      <div>
+        <span class="logo-card"><img src="img/logo.png" width="314" height="131" loading="lazy" alt="Mills &amp; Kirby Ltd — Builders &amp; Property Developers"></span>
+        <p>Experienced builders and property developers, based in Colchester and covering all areas of Essex.</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+441206577994">Office 01206 577994</a></li>
+          <li><a href="tel:+447802740689">Gary 07802 740689</a></li>
+          <li><a href="tel:+447912194753">Clive 07912 194753</a></li>
+          <li><a href="mailto:millsandkirby@btconnect.com">millsandkirby@btconnect.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Address</h4>
+        <p>Unit 6 &amp; 7, Gosbecks Business Park<br>Gosbecks Road, Colchester<br>CO2 9JT</p>
+      </div>
+    </div>
+    <div class="ftr-bottom">
+      <p class="preview">Preview design made for Mills &amp; Kirby by Dylan Wylie · <a href="tel:+447546978449">07546 978449</a></p>
+      <p>This is a preview, not the official Mills &amp; Kirby website.</p>
+      <p>© Mills &amp; Kirby Limited · Company no. 03827690</p>
+    </div>
+  </div>
+</footer>
+
+<div class="cursor" aria-hidden="true"><span>View</span></div>
+<nav class="mbar" aria-label="Quick actions">
+  <a class="btn btn-ghost" href="tel:+441206577994"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Call now</a>
+  <a class="btn btn-primary" href="#contact">Free quote</a>
+</nav>
+
+<script>
+/* Motion layer: Lenis + GSAP/ScrollTrigger. Desktop gets smooth scroll + cursor; phones keep native scrolling.
+   Everything is skipped under prefers-reduced-motion or if the libraries fail to load. */
+document.addEventListener('DOMContentLoaded',function(){
+  var root=document.documentElement;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+  // Split section headings into masked words (harmless if motion is off)
+  document.querySelectorAll('.split').forEach(function(h){
+    var walk=function(node){
+      [].slice.call(node.childNodes).forEach(function(n){
+        if(n.nodeType===3){
+          var frag=document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function(part){
+            if(!part)return;
+            if(/^\s+$/.test(part)){frag.appendChild(document.createTextNode(part));return}
+            var w=document.createElement('span');w.className='w';var i=document.createElement('span');i.textContent=part;w.appendChild(i);frag.appendChild(w);
+          });
+          n.parentNode.replaceChild(frag,n);
+        } else if(n.nodeType===1) walk(n);
+      });
+    };
+    h.setAttribute('aria-label',h.textContent.trim());
+    walk(h);
+    [].slice.call(h.querySelectorAll('.w')).forEach(function(w){w.setAttribute('aria-hidden','true')});
+  });
+
+  if(reduce||!window.gsap||!window.ScrollTrigger){root.classList.remove('anim');return}
+  gsap.registerPlugin(ScrollTrigger);
+  var ease='expo.out';
+
+  // Smooth scroll on desktop only — touch devices keep native iOS/Android scrolling
+  var lenis=null;
+  if(fine&&window.Lenis){
+    lenis=new Lenis({duration:1.25,easing:function(t){return Math.min(1,1.001-Math.pow(2,-10*t))},smoothWheel:true});
+    window.__lenis=lenis;
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(function(t){lenis.raf(t*1000)});
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){
+      var id=a.getAttribute('href');if(id.length<2)return;var t=document.querySelector(id);if(!t)return;
+      e.preventDefault();lenis.scrollTo(t,{offset:id==='#top'?-200:-72,duration:1.6});
+      history.replaceState(null,'',id);
+    })});
+  }
+
+  // Hero entrance: masked lines, then copy and CTAs
+  var tl=gsap.timeline({defaults:{ease:ease}});
+  gsap.set('.hero h1 .line>span',{y:0,yPercent:105});gsap.set('.hero .fade-in',{opacity:0,y:24});
+  tl.to('.hero h1 .line>span',{yPercent:0,duration:1.4,stagger:.12})
+    .to('.hero .fade-in',{opacity:1,y:0,duration:1.2,stagger:.1},'-=1.0')
+    .fromTo('.hf',{opacity:0,y:60},{opacity:1,y:0,duration:1.6,stagger:.15},'-=1.3')
+    .fromTo('.hero-frame',{opacity:0,y:40},{opacity:1,y:0,duration:1.6},0.15)
+    .fromTo('.hero-frame img',{scale:1.08},{scale:1,duration:2.4,ease:'power3.out'},0.15);
+  root.classList.remove('anim'); // GSAP now owns the initial states
+
+  // Layered parallax depth — each layer moves at its own rate
+  var hs={trigger:'.hero',start:'top top',end:'bottom top',scrub:true};
+  gsap.to('.hero-frame',{y:-40,ease:'none',scrollTrigger:hs});
+  gsap.to('.hero-word',{xPercent:-14,yPercent:30,ease:'none',scrollTrigger:hs});
+  gsap.to('.hf-1',{y:-90,ease:'none',scrollTrigger:hs});
+  gsap.to('.hf-2',{y:-20,ease:'none',scrollTrigger:hs});
+  gsap.to('.hero-inner',{y:-60,opacity:.15,ease:'none',scrollTrigger:{trigger:'.hero',start:'center top',end:'bottom top',scrub:true}});
+
+  // Word-mask reveals on section headings
+  gsap.utils.toArray('.split').forEach(function(h){
+    gsap.from(h.querySelectorAll('.w>span'),{yPercent:110,duration:1.3,ease:ease,stagger:.06,
+      scrollTrigger:{trigger:h,start:'top 88%',once:true}});
+  });
+
+  // Gallery panel grows from an inset card to full-bleed as it scrolls in
+  gsap.fromTo('.stage',{clipPath:'inset(0% 4% 0% 4% round 28px)'},{clipPath:'inset(0% 0% 0% 0% round 0px)',ease:'none',
+    scrollTrigger:{trigger:'.stage',start:'top 95%',end:'top 20%',scrub:.6}});
+  gsap.utils.toArray('.gal img').forEach(function(img,i){
+    gsap.fromTo(img,{scale:1.08},{scale:1,ease:'none',scrollTrigger:{trigger:img,start:'top bottom',end:'bottom 60%',scrub:true}});
+  });
+
+  // Gentle parallax on service thumbnails
+  gsap.utils.toArray('.svc-img img').forEach(function(img){
+    gsap.fromTo(img,{yPercent:-6,scale:1.12},{yPercent:6,scale:1.12,ease:'none',scrollTrigger:{trigger:img,start:'top bottom',end:'bottom top',scrub:true}});
+  });
+
+  // Testimonial letters settle in
+  gsap.utils.toArray('.letter').forEach(function(l,i){
+    gsap.fromTo(l,{rotate:12,y:40},{rotate:i?-3:3,y:0,duration:1.6,ease:ease,scrollTrigger:{trigger:l,start:'top 90%',once:true}});
+  });
+
+  // Custom cursor — desktop only, native cursor stays visible
+  if(fine){
+    var c=document.querySelector('.cursor'),xTo=gsap.quickTo(c,'x',{duration:.45,ease:'power3'}),yTo=gsap.quickTo(c,'y',{duration:.45,ease:'power3'});
+    addEventListener('pointermove',function(e){xTo(e.clientX);yTo(e.clientY);c.classList.add('on')},{passive:true});
+    document.addEventListener('pointerleave',function(){c.classList.remove('on')});
+    document.addEventListener('pointerover',function(e){
+      var t=e.target;
+      c.classList.toggle('view',!!t.closest('.gal button,.letter'));
+      c.classList.toggle('link',!t.closest('.gal button,.letter')&&!!t.closest('a,button,select,input,textarea,label'));
+      c.classList.toggle('on-brick',!!t.closest('.why,.ticker'));
+    });
+  }
+});
+</script>
+<script>
+(function(){
+  // Lightbox
+  var lb=document.getElementById('lb'),img=document.getElementById('lb-img'),cap=document.getElementById('lb-cap');
+  var items=[].slice.call(document.querySelectorAll('#gal button, .letter')),cur=0,opener=null;
+  function show(i){cur=(i+items.length)%items.length;var b=items[cur],im=b.querySelector('img');lb.classList.toggle('is-letter',b.classList.contains('letter'));img.src=b.dataset.full||im.src;img.alt=im.alt;var g=document.querySelectorAll('#gal button');cap.textContent=b.dataset.cap||(([].indexOf.call(g,b)+1)+' of '+g.length);}
+  items.forEach(function(b,i){b.addEventListener('click',function(){opener=b;show(i);if(window.__lenis)__lenis.stop();if(lb.showModal)lb.showModal();else lb.setAttribute('open','')})});
+  document.getElementById('lb-prev').onclick=function(){show(cur-1)};
+  document.getElementById('lb-next').onclick=function(){show(cur+1)};
+  document.getElementById('lb-close').onclick=function(){lb.close()};
+  lb.addEventListener('click',function(e){if(e.target===lb)lb.close()});
+  lb.addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+  lb.addEventListener('close',function(){if(window.__lenis)__lenis.start();if(opener)opener.focus({preventScroll:true})});
+
+  // Service links prefill the form
+  document.querySelectorAll('[data-service]').forEach(function(a){a.addEventListener('click',function(){var s=document.getElementById('q-type');for(var i=0;i<s.options.length;i++){if(s.options[i].text===a.dataset.service){s.selectedIndex=i}}})});
+
+  // Form validation (no network submission — preview only)
+  var f=document.getElementById('quote'),ok=document.getElementById('form-ok');
+  var rules={
+    name:function(v){return v.trim().length>1},
+    phone:function(v){var d=v.replace(/[^\d+]/g,'').replace(/^\+44/,'0');return /^0\d{9,10}$/.test(d)},
+    email:function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())},
+    location:function(v){return v.trim().length>1},
+    type:function(v){return v!==''},
+    message:function(v){return v.trim().length>=10}
+  };
+  function check(el){var r=rules[el.name];if(!r)return true;var good=r(el.value);el.closest('.f').classList.toggle('invalid',!good);el.setAttribute('aria-invalid',!good);return good}
+  Object.keys(rules).forEach(function(n){var el=f.elements[n];el.addEventListener('blur',function(){if(el.value)check(el)});el.addEventListener('input',function(){if(el.closest('.f').classList.contains('invalid'))check(el)})});
+  f.addEventListener('submit',function(e){
+    e.preventDefault();var first=null;
+    Object.keys(rules).forEach(function(n){var el=f.elements[n];if(!check(el)&&!first)first=el});
+    if(first){first.focus();ok.classList.remove('show');return}
+    ok.classList.add('show');ok.focus();f.querySelector('button[type=submit]').textContent='Enquiry sent';
+  });
+})();
+</script>
+</body>
+</html>
