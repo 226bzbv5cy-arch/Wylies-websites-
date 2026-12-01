@@ -8,7 +8,7 @@
    "path": "assets/frames/desktop/f_",
    "pad": 3,
    "ext": ".webp",
-   "bytes": 3910750
+   "bytes": 4138686
   },
   "mobile": {
    "count": 114,
@@ -17,7 +17,7 @@
    "path": "assets/frames/mobile/f_",
    "pad": 3,
    "ext": ".webp",
-   "bytes": 3044738
+   "bytes": 3253448
   }
  },
  "chapters": [

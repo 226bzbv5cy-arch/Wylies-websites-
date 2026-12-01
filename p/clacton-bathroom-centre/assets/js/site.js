@@ -84,6 +84,7 @@
     var tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.fit', start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: function (s) {
       var p = s.progress; seq.target = p;
       var idx = -1; for (var r = 0; r < railAt.length; r++) if (p >= railAt[r] - .001) idx = r;
+      $('.fit__rail').classList.toggle('is-live', idx >= 0);
       rails.forEach(function (li, r) { li.classList.toggle('is-on', r === idx); li.classList.toggle('is-done', r < idx); });
       fws.forEach(function (f, i) { f.style.pointerEvents = (p >= W[i][0] && p <= W[i][3]) ? 'auto' : 'none'; });
     } } });
@@ -93,11 +94,9 @@
       var w = W[i], lines = $$('.ln > span', f), rest = $$('p, .fw__act', f);
       if (i > 0) {
         var d = w[1] - w[0];
-        tl.fromTo(f, { autoAlpha: 0 }, { autoAlpha: 1, duration: d * .4 }, w[0]);
-        tl.fromTo(lines, { yPercent: 110 }, { yPercent: 0, duration: d * .8, stagger: d * .12, ease: 'power3.out' }, w[0]);
-        tl.fromTo(rest, { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: d * .6, stagger: d * .1 }, w[0] + d * .3);
+        tl.fromTo(f, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: d, ease: 'power2.out' }, w[0]);
       }
-      if (w[2] < 1) tl.to(f, { autoAlpha: 0, y: -30, duration: w[3] - w[2], ease: 'power1.in' }, w[2]);
+      if (w[2] < 1) tl.to(f, { autoAlpha: 0, y: -16, duration: w[3] - w[2], ease: 'power1.in' }, w[2]);
     });
     gsap.from($$('.fw[data-c="0"] .ln > span'), { yPercent: 110, duration: 1.4, stagger: .09, ease: 'expo.out', delay: .15 });
     if (!mqMobile.matches) gsap.from('.fit__frame', { clipPath: 'polygon(50% 100%,100% 100%,100% 100%,0 100%,0 100%)', duration: 1.6, ease: 'expo.out' });
