@@ -1,0 +1,30 @@
+{
+ "version": 1,
+ "sets": {
+  "desktop": {
+   "count": 122,
+   "width": 1600,
+   "height": 900,
+   "path": "assets/frames/desktop/f_",
+   "pad": 3,
+   "ext": ".webp",
+   "bytes": 10706900
+  },
+  "mobile": {
+   "count": 122,
+   "width": 720,
+   "height": 1280,
+   "path": "assets/frames/mobile/f_",
+   "pad": 3,
+   "ext": ".webp",
+   "bytes": 5241798
+  }
+ },
+ "chapters": [
+  0.0,
+  0.3636,
+  0.5041,
+  0.6446,
+  0.8017
+ ]
+}
