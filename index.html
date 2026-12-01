@@ -25,8 +25,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" type="image/webp" href="assets/frames/desktop/f_001.webp" media="(min-width: 861px)">
-<link rel="preload" as="image" type="image/webp" href="assets/frames/mobile/f_001.webp" media="(max-width: 860px)">
+<link rel="preload" as="image" type="image/webp" href="assets/video/poster-desktop.webp" media="(min-width: 861px)">
+<link rel="preload" as="image" type="image/webp" href="assets/video/poster-mobile.webp" media="(max-width: 860px)">
 <link rel="stylesheet" href="assets/css/site.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Wylie's Websites", "alternateName": "Wylie's Websites by Dylan Wylie", "url": "https://wylieswebsites.co.uk/", "telephone": "+447546978449", "email": "dylan@wylieswebsites.co.uk", "founder": {"@type": "Person", "name": "Dylan Wylie"}, "address": {"@type": "PostalAddress", "addressLocality": "Brightlingsea", "addressRegion": "Essex", "addressCountry": "GB"}, "areaServed": ["Brightlingsea", "Colchester", "Clacton-on-Sea", "Essex"], "description": "Premium, mobile-first websites for Essex trades and local businesses. See a free preview of your new site before you pay."}</script>
 </head>
@@ -44,61 +44,94 @@
 </nav>
 
 <main id="main">
-  <!-- ============ THE WALKTHROUGH (pre-rendered 3D, scrubbed by scroll) ============ -->
-  <section class="journey" id="top" aria-label="Wylie's Websites: a walk through the gallery of work">
-    <div class="journey__stick">
-      <picture class="poster" aria-hidden="true">
-        <source media="(max-width: 860px)" srcset="assets/frames/mobile/f_001.webp" type="image/webp">
-        <source media="(max-width: 860px)" srcset="assets/frames/mobile-jpg/f_001.jpg" type="image/jpeg">
-        <source srcset="assets/frames/desktop/f_001.webp" type="image/webp">
-        <img src="assets/frames/desktop-jpg/f_001.jpg" alt="" width="1440" height="810" fetchpriority="high">
+  <!-- ============ HERO: the walkthrough as a looping film, the wordmark over it ============ -->
+  <section class="hero" id="top" aria-label="Wylie's Websites">
+    <div class="hero__media" aria-hidden="true">
+      <picture class="hero__poster">
+        <source media="(max-width: 860px)" srcset="assets/video/poster-mobile.webp" type="image/webp">
+        <source media="(max-width: 860px)" srcset="assets/video/poster-mobile.jpg" type="image/jpeg">
+        <source srcset="assets/video/poster-desktop.webp" type="image/webp">
+        <img src="assets/video/poster-desktop.jpg" alt="" width="1440" height="810" fetchpriority="high">
       </picture>
-      <canvas id="seq" aria-hidden="true"></canvas>
-      <div class="scrim scrim--base" aria-hidden="true"></div>
-      <div class="scrim scrim--top" aria-hidden="true"></div>
-      <div class="loader" aria-hidden="true"><i></i><span>Loading the walk-through <b>0%</b></span></div>
+      <video class="hero__video" id="hero-video" muted playsinline loop autoplay preload="auto" width="1440" height="810" disableremoteplayback>
+        <source src="assets/video/walk-mobile.mp4" type="video/mp4" media="(max-width: 860px)">
+        <source src="assets/video/walk-mobile.webm" type="video/webm" media="(max-width: 860px)">
+        <source src="assets/video/walk-desktop.mp4" type="video/mp4">
+        <source src="assets/video/walk-desktop.webm" type="video/webm">
+      </video>
+    </div>
+    <div class="scrim scrim--base" aria-hidden="true"></div>
+    <div class="scrim scrim--top" aria-hidden="true"></div>
 
-      <!-- Stop 0: the hero. Monumental wordmark, a phone breaking through it -->
-      <div class="stage stage--hero" data-stage="0" data-p="0">
-        <img class="hero__logo" src="brand/logo.svg" alt="Wylie's Websites" width="375" height="72">
-        <p class="hero__where"><svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="9"><path d="M22 114 V56 A38 38 0 0 1 98 56 V114"/><path d="M31.5 50 L46 101 L60 68 L74 101 L88.5 50" stroke-width="10"/></g></svg>By Dylan Wylie · Brightlingsea, Essex</p>
-        <div class="hero__mark" aria-hidden="true">
-          <span class="word word--back">WYLIE&rsquo;S</span>
-          <figure class="hero__phone">
-            <span class="phone"><span class="phone__screen"><img src="assets/img/work/alder-and-strop-mobile.webp" alt="" width="450" height="974"></span></span>
-            <span class="hero__shadow"></span>
-          </figure>
-          <span class="word word--front">WYLIE&rsquo;S</span>
-        </div>
-        <div class="hero__copy">
-          <h1 class="hero__h1">You do premium work. Your website should look like&nbsp;it.</h1>
-          <p class="hero__lede">I build cinematic, mobile-first websites for local trades, and show you a working preview of yours before you pay anything.</p>
-          <div class="hero__actions">
-            <a class="btn btn--amber" href="#contact">Get a free preview</a>
-            <a class="btn btn--line" href="#work">See seven live demos</a>
-          </div>
-        </div>
-        <p class="hero__scroll" aria-hidden="true">Scroll to walk in</p>
-      </div>
-
-      <div class="stage stage--stop" data-stage="1" data-p="0.36">
-        <div class="stop"><h2 class="stop__h">A different look for every&nbsp;trade.</h2><p class="stop__p">Seven concept sites hang on this wall. Seven styles, each built around how that trade wins work.</p></div>
-      </div>
-      <div class="stage stage--stop" data-stage="2" data-p="0.52">
-        <div class="stop"><h2 class="stop__h">Websites that win the&nbsp;job.</h2><p class="stop__p">A price in thirty seconds. A call button on every screen. Booking that still works at 11pm on a Sunday.</p></div>
-      </div>
-      <div class="stage stage--stop" data-stage="3" data-p="0.66">
-        <div class="stop"><h2 class="stop__h">Built to move&nbsp;people.</h2><p class="stop__p">Scroll-led scenes and motion with a purpose, so customers remember your name, not the one listed above you.</p></div>
-      </div>
-      <div class="stage stage--stop" data-stage="4" data-p="0.815">
-        <div class="stop"><h2 class="stop__h">Made for their&nbsp;pocket.</h2><p class="stop__p">Most customers meet you on a phone. Every site is designed thumb-first, quick on 4G, one tap from a call.</p></div>
-      </div>
-      <div class="stage stage--stop" data-stage="5" data-p="1">
-        <div class="stop stop--end"><h2 class="stop__h">Let&rsquo;s build yours.</h2><p class="stop__p">Tell me about your business. I&rsquo;ll build a preview of your new site for free. You only pay if you love it.</p>
-          <div class="hero__actions"><a class="btn btn--amber" href="#contact">Get a free preview</a><a class="btn btn--line" href="tel:+447546978449">Call Dylan</a></div></div>
+    <p class="hero__where"><svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="9"><path d="M22 114 V56 A38 38 0 0 1 98 56 V114"/><path d="M31.5 50 L46 101 L60 68 L74 101 L88.5 50" stroke-width="10"/></g></svg>Websites for Essex businesses</p>
+    <div class="hero__mark" aria-hidden="true">
+      <span class="word word--back">WYLIE&rsquo;S</span>
+      <figure class="hero__phone">
+        <span class="phone"><span class="phone__screen"><img src="assets/img/work/alder-and-strop-mobile.webp" alt="" width="450" height="974"></span></span>
+        <span class="hero__shadow"></span>
+      </figure>
+      <span class="word word--front">WYLIE&rsquo;S</span>
+    </div>
+    <div class="hero__copy">
+      <h1 class="hero__h1">You do premium work. Your website should look like&nbsp;it.</h1>
+      <p class="hero__lede">I build cinematic, mobile-first websites for local trades, and show you a working preview of yours before you pay anything.</p>
+      <div class="hero__actions">
+        <a class="btn btn--amber" href="#contact">Get a free preview</a>
+        <a class="btn btn--line" href="#work">See seven live demos</a>
       </div>
     </div>
+    <p class="hero__scroll" aria-hidden="true">Scroll</p>
   </section>
+
+  <!-- ============ FIVE STOPS FROM THE WALKTHROUGH, as stills ============ -->
+  <div class="stops">
+    <section class="stopsec" aria-labelledby="stop-1">
+      <picture class="stopsec__img">
+        <source media="(max-width: 860px)" srcset="assets/img/stills/stop-1-m.webp" type="image/webp">
+        <source media="(max-width: 860px)" srcset="assets/img/stills/stop-1-m.jpg" type="image/jpeg">
+        <source srcset="assets/img/stills/stop-1-d.webp" type="image/webp">
+        <img src="assets/img/stills/stop-1-d.jpg" alt="A gallery wall of website demos for local trades, each under a brass picture light" width="1440" height="810" loading="lazy" decoding="async">
+      </picture>
+      <div class="stop"><h2 class="stop__h" id="stop-1">A different look for every&nbsp;trade.</h2><p class="stop__p">Seven concept sites, seven styles, each built around how that trade wins work.</p></div>
+    </section>
+    <section class="stopsec" aria-labelledby="stop-2">
+      <picture class="stopsec__img">
+        <source media="(max-width: 860px)" srcset="assets/img/stills/stop-2-m.webp" type="image/webp">
+        <source media="(max-width: 860px)" srcset="assets/img/stills/stop-2-m.jpg" type="image/jpeg">
+        <source srcset="assets/img/stills/stop-2-d.webp" type="image/webp">
+        <img src="assets/img/stills/stop-2-d.jpg" alt="A cleaning company's site on a framed screen: a price in 30 seconds" width="1440" height="810" loading="lazy" decoding="async">
+      </picture>
+      <div class="stop"><h2 class="stop__h" id="stop-2">Websites that win the&nbsp;job.</h2><p class="stop__p">A price in thirty seconds. A call button on every screen. Booking that still works at 11pm on a Sunday.</p></div>
+    </section>
+    <section class="stopsec" aria-labelledby="stop-3">
+      <picture class="stopsec__img">
+        <source media="(max-width: 860px)" srcset="assets/img/stills/stop-3-m.webp" type="image/webp">
+        <source media="(max-width: 860px)" srcset="assets/img/stills/stop-3-m.jpg" type="image/jpeg">
+        <source srcset="assets/img/stills/stop-3-d.webp" type="image/webp">
+        <img src="assets/img/stills/stop-3-d.jpg" alt="A laptop on a dark desk wrapped in trails of amber light" width="1440" height="810" loading="lazy" decoding="async">
+      </picture>
+      <div class="stop"><h2 class="stop__h" id="stop-3">Built to move&nbsp;people.</h2><p class="stop__p">Scroll-led scenes and motion with a purpose, so customers remember your name, not the one listed above you.</p></div>
+    </section>
+    <section class="stopsec" aria-labelledby="stop-4">
+      <picture class="stopsec__img">
+        <source media="(max-width: 860px)" srcset="assets/img/stills/stop-4-m.webp" type="image/webp">
+        <source media="(max-width: 860px)" srcset="assets/img/stills/stop-4-m.jpg" type="image/jpeg">
+        <source srcset="assets/img/stills/stop-4-d.webp" type="image/webp">
+        <img src="assets/img/stills/stop-4-d.jpg" alt="Three phones on lit plinths, each showing a different demo site" width="1440" height="810" loading="lazy" decoding="async">
+      </picture>
+      <div class="stop"><h2 class="stop__h" id="stop-4">Made for their&nbsp;pocket.</h2><p class="stop__p">Most customers meet you on a phone. Every site is designed thumb-first, quick on 4G, one tap from a call.</p></div>
+    </section>
+    <section class="stopsec" aria-labelledby="stop-5">
+      <picture class="stopsec__img">
+        <source media="(max-width: 860px)" srcset="assets/img/stills/stop-5-m.webp" type="image/webp">
+        <source media="(max-width: 860px)" srcset="assets/img/stills/stop-5-m.jpg" type="image/jpeg">
+        <source srcset="assets/img/stills/stop-5-d.webp" type="image/webp">
+        <img src="assets/img/stills/stop-5-d.jpg" alt="An empty frame on the gallery's far wall, waiting for your website" width="1440" height="810" loading="lazy" decoding="async">
+      </picture>
+      <div class="stop stop--end"><h2 class="stop__h" id="stop-5">Let&rsquo;s build yours.</h2><p class="stop__p">Tell me about your business. I&rsquo;ll build a preview of your new site for free. You only pay if you love it.</p>
+        <div class="hero__actions"><a class="btn btn--amber" href="#contact">Get a free preview</a><a class="btn btn--line" href="tel:+447546978449">Call Dylan</a></div></div>
+    </section>
+  </div>
 
   <!-- ============ WORK: each demo takes over the screen in its own colours and type ============ -->
   <section class="work" id="work" aria-labelledby="work-h">
@@ -348,15 +381,12 @@
 
 <footer class="footer">
   <div class="wrap footer__in">
-    <img src="brand/logo.svg" alt="Wylie's Websites" width="190" height="36" loading="lazy">
+    <img src="brand/logo.svg" alt="Wylie's Websites" width="190" height="36" loading="lazy" decoding="async">
     <p>&copy; 2026 Wylie&rsquo;s Websites by Dylan Wylie, Brightlingsea, Essex.</p>
     <p class="footer__links"><a href="tel:+447546978449">07546 978449</a><a href="mailto:dylan@wylieswebsites.co.uk">dylan@wylieswebsites.co.uk</a></p>
   </div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
 <script src="assets/js/site.js" defer></script>
 </body>
 </html>
