@@ -259,9 +259,9 @@
     startSequence();
 
     walk.stages = $$('.stage');
-    walk.rails = $$('[data-rail]');
-    walk.cue = $('.scroll-cue');
-    var inners = walk.stages.map(function (s) { return $('.stage__inner', s); });
+    walk.rails = [];
+    walk.cue = $('.hero__scroll');
+    var inners = walk.stages.map(function (s, i) { return i === 0 ? null : s.firstElementChild; });
     walk.stages.forEach(function (st, i) { if (i > 0) gsap.set(inners[i], { autoAlpha: 0 }); });
 
     // text timeline: positions are walk progress; driven by tick(), transform + opacity only
@@ -269,33 +269,24 @@
     tl.to({}, { duration: 1 }, 0);
     walk.stages.forEach(function (st, i) {
       var w = W[i], inner = inners[i];
-      var lines = $$('.ln > span', st);
-      var rest = $$('.lede, .chips, .stage__actions', st);
-      if (i > 0) {
-        var d = w[1] - w[0];
-        tl.fromTo(inner, { autoAlpha: 0 }, { autoAlpha: 1, duration: d * 0.4 }, w[0]);
-        tl.fromTo(lines, { yPercent: 110 }, { yPercent: 0, duration: d * 0.8, stagger: d * 0.12, ease: 'power3.out' }, w[0]);
-        tl.fromTo(rest, { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: d * 0.6, stagger: d * 0.1, ease: 'power2.out' }, w[0] + d * 0.3);
+      if (i === 0) {
+        tl.to($('.hero__mark'), { y: -90, autoAlpha: 0, duration: w[3] - w[2], ease: 'power1.in' }, w[2]);
+        tl.to($$('.hero__copy, .hero__where, .hero__scroll'), { y: -30, autoAlpha: 0, duration: (w[3] - w[2]) * 0.8, ease: 'power1.in' }, w[2]);
+        return;
       }
+      var d = w[1] - w[0];
+      tl.fromTo(inner, { autoAlpha: 0 }, { autoAlpha: 1, duration: d * 0.4 }, w[0]);
+      tl.fromTo($('.stop__h', st), { y: 44 }, { y: 0, duration: d * 0.8, ease: 'power3.out' }, w[0]);
+      tl.fromTo($$('.stop__p, .hero__actions', st), { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: d * 0.6, stagger: d * 0.1, ease: 'power2.out' }, w[0] + d * 0.3);
       if (w[2] < 1) tl.to(inner, { autoAlpha: 0, y: -36, duration: w[3] - w[2], ease: 'power1.in' }, w[2]);
     });
     walk.tl = tl;
     gsap.ticker.add(function (time, deltaTime) { tick(time, deltaTime); });
 
-    gsap.from($$('.stage[data-stage="0"] .ln > span'), { yPercent: 110, duration: 1.3, ease: 'expo.out', stagger: 0.09, delay: 0.2 });
-    gsap.from($$('.stage[data-stage="0"] .lede, .stage[data-stage="0"] .stage__actions, .scroll-cue, .rail'), { autoAlpha: 0, y: 16, duration: 1, ease: 'expo.out', stagger: 0.08, delay: 0.6 });
-
-    ScrollTrigger.create({ trigger: '.journey', start: 'bottom 72px', end: 'max', onToggle: function (self) { $('.site-header').classList.toggle('is-solid', self.isActive); } });
-    ScrollTrigger.create({ trigger: '#contact', start: 'top 80%', end: 'bottom 20%', onToggle: function (self) { var b = $('.mbar'); if (b) b.classList.toggle('is-hidden', self.isActive); } });
-
-    $$('[data-lines]').forEach(function (h) {
-      var spans = $$('.ln > span', h);
-      gsap.set(spans, { yPercent: 110 });
-      ScrollTrigger.create({ trigger: h, start: 'top 88%', once: true, onEnter: function () { gsap.to(spans, { yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: 0.08 }); } });
-    });
-
-    var tlEl = $('#timeline');
-    if (tlEl) ScrollTrigger.create({ trigger: tlEl, start: 'top 70%', end: 'bottom 60%', scrub: true, onUpdate: function (self) { tlEl.style.setProperty('--tl', self.progress.toFixed(3)); } });
+    // the hero arrives once, on load
+    gsap.from('.word', { yPercent: 24, autoAlpha: 0, duration: 1.4, ease: 'expo.out' });
+    gsap.from('.hero__phone .phone', { y: 70, autoAlpha: 0, duration: 1.6, ease: 'expo.out', delay: 0.15 });
+    gsap.from($$('.hero__copy > *, .hero__where'), { y: 16, autoAlpha: 0, duration: 1, ease: 'expo.out', stagger: 0.08, delay: 0.5 });
 
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href^="#"]');
@@ -328,150 +319,141 @@
   }
 
   /* ================================================================== */
-  /* Work, styles and phones from work.json                              */
+  /* The work: every demo takes over the screen in its own look           */
   /* ================================================================== */
   var ITEMS = [];
+  // each demo's real type and colours (from its live CSS); unknown demos fall back to work.json
+  var LOOKS = {
+    'alder-and-strop': { font: "'Big Shoulders Display'", weight: 800, cs: 'uppercase', track: '-0.01em', bg: '#0f0d0b', fg: '#f1e9dc', mute: '#9c907f', accent: '#ff4b2b', ink: '#1a0a06', radius: '999px', img: 'linear-gradient(160deg,#7a3b28,#1c1410)' },
+    'fenwright': { font: "'Archivo'", weight: 800, cs: 'uppercase', stretch: '72%', track: '-0.02em', bg: '#0c0d0e', fg: '#efebe4', mute: '#8f8b85', accent: '#ff6b1a', ink: '#1d0b02', radius: '4px', img: 'linear-gradient(160deg,#5b5f63,#1b1e21)' },
+    'marl-and-oak': { font: "'Instrument Serif'", weight: 400, cs: 'none', track: '-0.02em', bg: '#f3eee6', fg: '#221d18', mute: '#6f6458', accent: '#97462a', ink: '#fbf5ee', radius: '999px', img: 'linear-gradient(160deg,#d9cbb6,#a88f74)' },
+    'saltbright': { font: "'Bricolage Grotesque'", weight: 800, cs: 'none', track: '-0.045em', bg: '#f6f8fb', fg: '#0d1726', mute: '#4a5566', accent: '#1f4fe0', ink: '#ffffff', radius: '14px', img: 'linear-gradient(160deg,#cfdcfa,#8fa9ee)' },
+    'hollowmark': { font: "'Archivo'", weight: 850, cs: 'uppercase', stretch: '80%', track: '-0.02em', bg: '#0c0b0a', fg: '#ece5d8', mute: '#b3aa9b', accent: '#e0362a', ink: '#ffffff', radius: '2px', img: 'linear-gradient(160deg,#4b443a,#16130f)' },
+    'umbra': { font: "'Archivo'", weight: 800, cs: 'uppercase', stretch: '125%', track: '-0.01em', bg: '#08090b', fg: '#eef1f4', mute: '#7f8893', accent: '#ffa51f', ink: '#1c1000', radius: '0px', img: 'linear-gradient(160deg,#2a2f36,#08090b)' },
+    'marram-and-fold': { font: "'Bodoni Moda'", weight: 400, cs: 'none', track: '-0.02em', bg: '#f0ebe1', fg: '#16201b', mute: '#4b554e', accent: '#e8774c', ink: '#16201b', radius: '999px', img: 'linear-gradient(160deg,#9fae9a,#3d5247)' }
+  };
+  function lookOf(it) {
+    var l = LOOKS[it.slug];
+    if (l) return l;
+    var p = it.palette || ['#111', '#222', '#eee', '#999', '#f0a43a'];
+    return { font: 'var(--display)', weight: 800, cs: 'uppercase', track: '-0.03em', bg: p[0], fg: p[2], mute: p[3], accent: p[4], ink: '#111', radius: '999px', img: 'linear-gradient(160deg,' + p[1] + ',' + p[0] + ')' };
+  }
+  var DEMO_FONTS = 'https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Archivo:wdth,wght@62..125,700..900&family=Instrument+Serif&family=Bricolage+Grotesque:wght@800&family=Bodoni+Moda:wght@400&display=swap';
+  var fontsAsked = false;
+  function loadDemoFonts() {
+    if (fontsAsked) return; fontsAsked = true;
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = DEMO_FONTS;
+    l.onload = function () {
+      // ask for every demo face now so they're decoded before anyone scrolls down, then fit once
+      var faces = ['800 40px "Big Shoulders Display"', '800 40px Archivo', '40px "Instrument Serif"', '800 40px "Bricolage Grotesque"', '40px "Bodoni Moda"'];
+      if (document.fonts && document.fonts.load) Promise.all(faces.map(function (f) { return document.fonts.load(f, 'Aa&'); })).then(fitAll, fitAll);
+      else fitAll();
+    };
+    document.head.appendChild(l);
+  }
   function host(u) { try { return new URL(u).host; } catch (e) { return u; } }
-  function swatches(p, n) { return '<span class="swatches" aria-hidden="true">' + (p || []).slice(0, n || 4).map(function (c) { return '<i style="background:' + esc(c) + '"></i>'; }).join('') + '</span>'; }
+  var ARROW_UR = '<svg aria-hidden="true" viewBox="0 0 16 16"><path d="M5 11L11 5M6 5h5v5"/></svg>';
 
-  function renderWork() {
-    var grid = $('#work-grid'), filters = $('#work-filters');
-    if (!grid || !ITEMS.length) return;
-    var html = ITEMS.map(function (it) {
-      return '<article class="wcard" data-trade="' + esc(it.trade) + '" data-slug="' + esc(it.slug) + '">' +
-        '<a class="device" href="' + esc(it.url) + '" target="_blank" rel="noopener" data-cursor="Open" aria-label="Open the ' + esc(it.title) + ' live demo (new tab)">' +
-          '<span class="device__bar" aria-hidden="true"><span class="device__dots"><i></i><i></i><i></i></span><span class="device__url">' + esc(host(it.url)) + '</span></span>' +
-          '<span class="device__view"><img src="' + esc(it.strip || it.image) + '" alt="' + esc(it.title) + ', ' + esc((it.type || '').toLowerCase()) + ': a scrolling preview of the site" width="640" height="2400" loading="lazy" decoding="async"></span>' +
-          '<span class="device__hint" aria-hidden="true">Scrolling preview &middot; click to open</span>' +
-        '</a>' +
-        '<div class="wcard__meta">' +
-          '<div><h3 class="wcard__title">' + esc(it.title) + '</h3>' +
-          '<p class="wcard__tags"><span>' + esc(it.trade) + '</span><span class="style-tag">' + swatches(it.palette, 4) + esc(it.style) + '</span></p></div>' +
-          '<a class="btn btn--ghost btn--sm wcard__open" href="' + esc(it.url) + '" target="_blank" rel="noopener">Open the live demo' + ARROW + '</a>' +
-          '<p class="wcard__special">' + esc(it.special) + '</p>' +
-        '</div></article>';
-    });
-    html.push('<article class="wcard wcard--next" data-trade="*">' +
-      '<a class="device" href="#contact" data-cursor="Free"><span class="device__bar" aria-hidden="true"><span class="device__dots"><i></i><i></i><i></i></span><span class="device__url">yourbusiness.co.uk</span></span>' +
-      '<span class="device__view"><span class="next-art">' + MARK + '<p>Your business,<br><em>next.</em></p></span></span></a>' +
-      '<div class="wcard__meta"><div><h3 class="wcard__title">Yours</h3><p class="wcard__tags"><span>Any trade</span><span class="style-tag">Made for you</span></p></div>' +
-      '<a class="btn btn--primary btn--sm wcard__open" href="#contact">Get a free preview</a>' +
-      '<p class="wcard__special">Tell me about your business and I&rsquo;ll build a preview of yours, free.</p></div></article>');
-    grid.innerHTML = html.join('');
-
-    var trades = [];
-    ITEMS.forEach(function (it) { if (trades.indexOf(it.trade) < 0) trades.push(it.trade); });
-    filters.insertAdjacentHTML('beforeend', trades.map(function (t) { return '<button type="button" class="filter" aria-pressed="false" data-filter="' + esc(t) + '">' + esc(t) + '</button>'; }).join(''));
-    filters.addEventListener('click', function (e) {
-      var b = e.target.closest('.filter'); if (!b) return;
-      setFilter(b.getAttribute('data-filter'));
-    });
-
-    // scrolling previews: hover on desktop, in-view autoplay on touch (transform only)
-    var devices = $$('.wcard:not(.wcard--next) .device', grid);
-    if (reduced) return;
-    if (finePointer) {
-      devices.forEach(function (d) {
-        d.addEventListener('mouseenter', function () { d.classList.add('is-playing'); });
-        d.addEventListener('mouseleave', function () { d.classList.remove('is-playing'); });
-        d.addEventListener('focus', function () { d.classList.add('is-playing'); });
-        d.addEventListener('blur', function () { d.classList.remove('is-playing'); });
-      });
-    } else if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { e.target.classList.toggle('is-playing', e.isIntersecting); });
-      }, { rootMargin: '-35% 0px -35% 0px' });
-      devices.forEach(function (d) { io.observe(d); });
-    }
-  }
-  function setFilter(f) {
-    $$('#work-filters .filter').forEach(function (b) {
-      var on = b.getAttribute('data-filter') === f;
-      b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-    $$('#work-grid .wcard').forEach(function (c) {
-      var t = c.getAttribute('data-trade');
-      c.hidden = !(f === 'all' || t === f || t === '*');
-    });
-    if (window.ScrollTrigger) window.ScrollTrigger.refresh();
-  }
-
-  function renderStyles() {
-    var ribbon = $('#ribbon'), panel = $('#style-panel');
-    if (!ribbon || !ITEMS.length) return;
-    ribbon.innerHTML = ITEMS.map(function (it, i) {
-      return '<button type="button" class="ribbon__item" role="tab" id="style-tab-' + i + '" aria-selected="false" aria-controls="style-panel" data-i="' + i + '" tabindex="-1">' +
-        '<span class="ribbon__bands" aria-hidden="true">' + (it.palette || []).map(function (c) { return '<i style="background:' + esc(c) + '"></i>'; }).join('') + '</span>' +
-        '<span class="ribbon__label">' + esc(it.style) + '</span></button>';
-    }).join('');
-    var tabs = $$('.ribbon__item', ribbon), cur = -1;
-    function show(i, focus, quiet) {
-      if (i === cur) return;
-      cur = i;
-      tabs.forEach(function (t, k) { var on = k === i; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; });
-      if (focus) tabs[i].focus();
-      var it = ITEMS[i];
-      var words = String(it.style).split(' '), last = words.pop();
-      var html =
-        '<div class="sp__info">' +
-          '<h3 class="sp__name">' + esc(words.join(' ')) + (words.length ? ' ' : '') + '<em>' + esc(last) + '</em></h3>' +
-          '<p class="sp__for">Worn by <b>' + esc(it.title) + '</b>, a ' + esc((it.type || '').toLowerCase()) + '.</p>' +
-          '<div class="sp__block"><p class="sp__label">Palette</p><div class="sp__pal">' + (it.palette || []).map(function (c) { return '<div><i style="background:' + esc(c) + '"></i><code>' + esc(c.toUpperCase()) + '</code></div>'; }).join('') + '</div></div>' +
-          '<div class="sp__block"><p class="sp__label">Type pairing</p><div class="sp__fonts"><span><b>Headlines</b> &nbsp;' + esc(it.fonts && it.fonts.display) + '</span><span><b>Text</b> &nbsp;' + esc(it.fonts && it.fonts.body) + '</span></div></div>' +
-          '<div class="sp__actions"><a class="btn btn--primary btn--sm" href="' + esc(it.url) + '" target="_blank" rel="noopener">Open the live demo' + ARROW + '</a>' +
-          '<button type="button" class="btn btn--ghost btn--sm" data-find="' + esc(it.trade) + '">Find it in the work</button></div>' +
+  function renderShowcase() {
+    var box = $('#showcase'); if (!box || !ITEMS.length) return;
+    box.innerHTML = ITEMS.map(function (it) {
+      var L = lookOf(it);
+      var vars = '--p-bg:' + L.bg + ';--p-fg:' + L.fg + ';--p-accent:' + L.accent + ';--p-accent-ink:' + L.ink + ';--p-font:' + L.font + ';--p-weight:' + L.weight + ';--p-case:' + L.cs + ';--p-track:' + L.track + ';font-stretch:' + (L.stretch || 'normal');
+      return '<article class="panel" style="' + esc(vars) + '" data-slug="' + esc(it.slug) + '">' +
+        '<h3 class="panel__name" data-fit style="font-stretch:' + esc(L.stretch || 'normal') + '">' + esc(it.title) + '</h3>' +
+        '<div class="panel__stage">' +
+          '<a class="browser" href="' + esc(it.url) + '" target="_blank" rel="noopener" aria-label="Open the ' + esc(it.title) + ' live demo (new tab)">' +
+            '<span class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>' + esc(host(it.url)) + '</span></span>' +
+            '<span class="browser__view"><img src="' + esc(it.strip || it.image) + '" alt="' + esc(it.title) + ', ' + esc((it.type || '').toLowerCase()) + ': scrolling through the site" width="640" height="2400" loading="lazy" decoding="async"></span></a>' +
+          '<a class="phone panel__phone" href="' + esc(it.url) + '" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="phone__screen"><img src="' + esc(it.mobile) + '" alt="" width="450" height="974" loading="lazy" decoding="async"></span></a>' +
         '</div>' +
-        '<div class="sp__visual">' +
-          '<div class="sp__type"><img src="' + esc(it.specimen) + '" alt="' + esc(it.title) + ' type specimen in ' + esc(it.fonts && it.fonts.display) + '" width="800" height="440" loading="lazy"></div>' +
-          '<a class="phone sp__phone" href="' + esc(it.url) + '" target="_blank" rel="noopener" data-cursor="Open" aria-label="Open the ' + esc(it.title) + ' live demo (new tab)"><span class="phone__screen"><img src="' + esc(it.mobile) + '" alt="' + esc(it.title) + ' on a phone" width="450" height="974" loading="lazy"></span></a>' +
-        '</div>';
-      panel.setAttribute('aria-labelledby', 'style-tab-' + i);
-      if (reduced || !panel.innerHTML) { panel.innerHTML = html; }
-      else {
-        panel.classList.add('is-swapping');
-        setTimeout(function () { panel.innerHTML = html; requestAnimationFrame(function () { panel.classList.remove('is-swapping'); }); }, 200);
-      }
-      if (!quiet) $$('#work-grid .wcard').forEach(function (c) { c.classList.toggle('is-match', c.getAttribute('data-slug') === it.slug); });
+        '<div class="panel__foot">' +
+          '<p class="panel__meta"><b>' + esc(it.trade) + '</b><span>' + esc(it.style) + '</span><span class="panel__sw" aria-hidden="true">' + (it.palette || []).map(function (c) { return '<i style="background:' + esc(c) + '"></i>'; }).join('') + '</span></p>' +
+          '<p class="panel__line">' + esc(it.special) + '</p>' +
+          '<a class="panel__open" href="' + esc(it.url) + '" target="_blank" rel="noopener">Open live demo' + ARROW_UR + '</a>' +
+        '</div></article>';
+    }).join('');
+    // one living moment per screen: the site scrolls inside its browser while its panel is in view
+    if (!reduced && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('is-playing', e.isIntersecting); }); }, { threshold: 0.6 });
+      $$('.panel', box).forEach(function (p) { io.observe(p); });
     }
-    ribbon.addEventListener('click', function (e) { var b = e.target.closest('.ribbon__item'); if (b) show(+b.getAttribute('data-i')); });
-    ribbon.addEventListener('keydown', function (e) {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      e.preventDefault();
-      show((cur + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length, true);
-    });
-    panel.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-find]'); if (!b) return;
-      setFilter(b.getAttribute('data-find'));
-      var w = $('#work');
-      if (lenis) lenis.scrollTo(w); else w.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
-    });
-    show(0, false, true);
   }
 
-  function renderPhones() {
-    var row = $('#phone-row'); if (!row || !ITEMS.length) return;
-    var slugs = (row.getAttribute('data-slugs') || '').split(',');
-    var pick = slugs.map(function (s) { return ITEMS.filter(function (i) { return i.slug === s; })[0]; }).filter(Boolean);
-    if (pick.length < 3) pick = ITEMS.slice(0, 3);
-    row.innerHTML = pick.map(function (it) {
-      return '<a class="phone-card" href="' + esc(it.url) + '" target="_blank" rel="noopener" data-cursor="Open">' +
-        '<span class="phone"><span class="phone__screen"><img src="' + esc(it.mobile) + '" alt="' + esc(it.title) + ' on a phone" width="450" height="974" loading="lazy" decoding="async"></span></span>' +
-        '<span class="phone-card__label"><b>' + esc(it.title) + '</b>' + esc(it.trade) + ' &middot; ' + esc(it.style) + '</span></a>';
+  // set big single-line type to exactly fill its box
+  function fit(el) {
+    var span = el.firstElementChild;
+    if (!span || span.tagName !== 'SPAN') { el.innerHTML = '<span style="display:inline-block">' + el.innerHTML + '</span>'; span = el.firstElementChild; }
+    el.style.fontSize = '100px';
+    var avail = el.clientWidth, w = span.getBoundingClientRect().width;
+    if (w > 0 && avail > 0) el.style.fontSize = Math.floor(100 * avail / w * 0.985) + 'px';
+  }
+  function fitHero() {
+    var mark = $('.hero__mark'), back = $('.word--back'), front = $('.word--front');
+    if (!mark || !back) return;
+    var avail = mark.clientWidth - parseFloat(getComputedStyle(mark).paddingLeft) * 2;
+    back.style.fontSize = '100px';
+    var r = document.createRange(); r.selectNodeContents(back);
+    var w = r.getBoundingClientRect().width;
+    back.style.fontSize = '';
+    if (w > 0 && avail > 0) mark.style.setProperty('--wsize', Math.floor(100 * avail / w * 0.99) + 'px');
+  }
+  function fitAll() { fitHero(); $$('[data-fit]').forEach(fit); }
+
+  /* ================================================================== */
+  /* Try it on: re-skin a sample site live                               */
+  /* ================================================================== */
+  function renderPicker() {
+    var picker = $('#picker'), sample = $('#sample');
+    if (!picker || !sample || !ITEMS.length) return;
+    picker.innerHTML = ITEMS.map(function (it, i) {
+      return '<button type="button" class="pick" role="radio" aria-checked="' + (i === 0 ? 'true' : 'false') + '" data-i="' + i + '" tabindex="' + (i === 0 ? 0 : -1) + '">' +
+        '<span class="pick__sw" aria-hidden="true">' + [0, 2, 4].map(function (k) { return '<i style="background:' + esc((it.palette || [])[k] || '#333') + '"></i>'; }).join('') + '</span>' +
+        '<span class="pick__t"><b>' + esc(it.style) + '</b><small>like ' + esc(it.title) + '</small></span></button>';
     }).join('');
+    var btns = $$('.pick', picker), cur = 0;
+    function apply(i, focus) {
+      cur = i;
+      var it = ITEMS[i], L = lookOf(it), s = sample.style;
+      s.setProperty('--s-bg', L.bg); s.setProperty('--s-fg', L.fg); s.setProperty('--s-mute', L.mute);
+      s.setProperty('--s-accent', L.accent); s.setProperty('--s-accent-ink', L.ink); s.setProperty('--s-font', L.font);
+      s.setProperty('--s-weight', L.weight); s.setProperty('--s-case', L.cs); s.setProperty('--s-track', L.track);
+      s.setProperty('--s-radius', L.radius); s.setProperty('--s-img', L.img);
+      $$('.sample__h, .sample__brand', sample).forEach(function (el) { el.style.fontStretch = L.stretch || 'normal'; });
+      btns.forEach(function (b, k) { var on = k === i; b.setAttribute('aria-checked', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
+      if (focus) btns[i].focus();
+    }
+    picker.addEventListener('click', function (e) { var b = e.target.closest('.pick'); if (b) { loadDemoFonts(); apply(+b.getAttribute('data-i')); } });
+    picker.addEventListener('keydown', function (e) {
+      if (['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp'].indexOf(e.key) < 0) return;
+      e.preventDefault();
+      var dir = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : -1;
+      apply((cur + dir + btns.length) % btns.length, true);
+    });
+    apply(0);
   }
 
   /* ================================================================== */
   /* Small pieces                                                        */
   /* ================================================================== */
   function initWins() {
-    var wins = $$('.win');
-    if (reduced || !('IntersectionObserver' in window)) return;
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('is-live', e.isIntersecting); }); }, { threshold: 0.25 });
-    wins.forEach(function (w) { io.observe(w); });
+    var ui = $('#ui'), feats = $$('.feat');
+    if (!ui || !feats.length) return;
+    feats[0].classList.add('is-on');
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var n = e.target.getAttribute('data-screen');
+        ui.setAttribute('data-screen', n);
+        feats.forEach(function (f) { f.classList.toggle('is-on', f === e.target); });
+      });
+    }, { rootMargin: '-48% 0px -48% 0px' });
+    feats.forEach(function (f) { io.observe(f); });
   }
   function initCompare() {
     var c = $('#compare'), r = $('#compare-range'); if (!c || !r) return;
-    if (mqMobile.matches) { r.value = 24; c.style.setProperty('--pos', '24%'); }
+    if (mqMobile.matches) { r.value = 28; c.style.setProperty('--pos', '28%'); }
     var raf = 0;
     r.addEventListener('input', function () {
       if (raf) return;
@@ -497,38 +479,17 @@
       e.preventDefault();
       var bad = req.filter(function (r) { return !check(r[0]); });
       if (bad.length) { document.getElementById(bad[0][0]).focus(); return; }
-      var done = $('.form__done', f);
-      done.hidden = false; f.classList.add('is-done');
-      if (lenis) lenis.scrollTo(f, { offset: -100 }); else f.scrollIntoView({ block: 'center' });
+      $('.form__done', f).hidden = false; f.classList.add('is-done');
+      if (lenis) lenis.scrollTo(f, { offset: -140 }); else f.scrollIntoView({ block: 'center' });
       f.reset();
     });
   }
-  function initCursor() {
-    if (reduced || !finePointer) return;
-    var el = $('.cursor'), dot = $('span', el);
-    root.classList.add('has-cursor');
-    var x = -100, y = -100, cx = -100, cy = -100;
-    window.gsap.ticker.add(function () {
-      if (Math.abs(x - cx) < 0.1 && Math.abs(y - cy) < 0.1) return;
-      cx += (x - cx) * 0.22; cy += (y - cy) * 0.22;
-      el.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
+  function onWidthFit() {
+    var lw = window.innerWidth, t = 0;
+    window.addEventListener('resize', function () {
+      if (window.innerWidth === lw) return;
+      lw = window.innerWidth; clearTimeout(t); t = setTimeout(fitAll, 150);
     });
-    window.addEventListener('pointermove', function (e) { x = e.clientX; y = e.clientY; }, { passive: true });
-    document.addEventListener('pointerover', function (e) {
-      var t = e.target.closest && e.target.closest('[data-cursor], a, button, summary, input, textarea');
-      el.classList.remove('is-big', 'is-text');
-      dot.textContent = '';
-      if (!t) return;
-      if (t.matches('input:not([type=range]), textarea')) { el.classList.add('is-text'); return; }
-      if (t.matches('.compare__range')) { el.classList.add('is-big'); dot.textContent = 'Drag'; return; }
-      el.classList.add('is-big');
-      dot.textContent = t.getAttribute('data-cursor') || '';
-    });
-  }
-  function reducedHeader() {
-    var hdr = $('.site-header'), j = $('.journey');
-    var onS = function () { hdr.classList.toggle('is-solid', j.getBoundingClientRect().bottom < 72); };
-    window.addEventListener('scroll', onS, { passive: true }); onS();
   }
 
   /* ================================================================== */
@@ -536,10 +497,16 @@
     var workP = fetch('work.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
     Promise.all([loadManifest(), workP]).then(function (res) {
       ITEMS = (res[1] && res[1].items) || [];
-      renderWork(); renderStyles(); renderPhones();
-      if (reduced) { paintStaticStages(); reducedHeader(); }
+      renderShowcase(); renderPicker();
+      fitAll(); onWidthFit();
+      // demo fonts load in idle time just after the opening has painted, never mid-scroll;
+      // re-fitting the big type runs once when they arrive, while the visitor is still at the top
+      var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 1); };
+      window.addEventListener('load', function () { setTimeout(function () { idle(loadDemoFonts, { timeout: 2500 }); }, 900); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+      if (reduced) { paintStaticStages(); }
       else initMotion();
-      initWins(); initCompare(); initForm(); initCursor();
+      initWins(); initCompare(); initForm();
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
