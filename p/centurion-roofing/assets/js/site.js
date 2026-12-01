@@ -77,13 +77,12 @@
 
     /* intro: the name sits behind their chimney; on scroll the layers separate */
     gsap.from('.intro__word', { yPercent: 40, opacity: 0, duration: 1.6, ease: 'expo.out', delay: .1 });
-    gsap.from('.intro__fg img', { scale: 1.08, duration: 2, ease: 'expo.out' });
+    gsap.from('.intro__bg img, .intro__fg img', { scale: 1.06, duration: 2.2, ease: 'expo.out' });
     gsap.from('.intro__copy > *', { y: 30, opacity: 0, duration: 1.2, stagger: .1, ease: 'expo.out', delay: .5 });
     var it = gsap.timeline({ scrollTrigger: { trigger: '.intro', start: 'top top', end: 'bottom bottom', scrub: true } });
-    it.to('.intro__word', { yPercent: -55, scale: 1.12, ease: 'none' }, 0)
-      .to('.intro__fg', { yPercent: 12, scale: 1.08, ease: 'none' }, 0)
-      .to('.intro__bg', { yPercent: 6, ease: 'none' }, 0)
-      .to('.intro__copy', { opacity: 0, y: -40, ease: 'none', duration: .35 }, .1)
+    it.to('.intro__word', { yPercent: -40, ease: 'none' }, 0)
+      .to('.intro__fg, .intro__bg', { yPercent: 8, ease: 'none' }, 0)
+      .to('.intro__copy', { opacity: 0, y: 30, ease: 'none', duration: .3 }, 0)
       .to('.intro__stick', { opacity: 0, ease: 'none', duration: .15 }, .85);
 
     /* climb: frames */
@@ -183,6 +182,22 @@
     });
   }
 
+
+  /* intro: fit the name to the width and stand it on the roof ridge (ridge = 49.25% down the photo) */
+  function placeName() {
+    var st = $('.intro__stick'), w = $('.intro__word'), inner = $('.intro__word > span[aria-hidden]');
+    if (!st || !w) return;
+    var W = st.clientWidth, H = st.clientHeight, mob = mqMobile.matches;
+    w.style.fontSize = '100px';
+    var fs = Math.min(100 * (W * (mob ? .92 : .9)) / inner.offsetWidth, H * .42);
+    w.style.fontSize = fs + 'px';
+    var sc = Math.max(W / 1400, H / 1857), dh = 1857 * sc, oy = (H - dh) * (mob ? .2 : .3);
+    var ridge = oy + .4925 * dh, wh = w.offsetHeight;
+    w.style.top = Math.max(76, ridge - wh * 1.08) + 'px';
+  }
+  placeName();
+  window.addEventListener('resize', placeName);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeName);
   initForm(); initReviews();
   loadManifest().then(function () {
     if (reduced) { paintStatic(); if (mqMobile.addEventListener) mqMobile.addEventListener('change', paintStatic); }

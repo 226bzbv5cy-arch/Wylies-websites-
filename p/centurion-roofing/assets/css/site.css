@@ -50,8 +50,9 @@ p{margin:0}
 .intro__bg img,.intro__fg img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .intro__fg{z-index:2;will-change:transform}
 .intro__bg{will-change:transform}
-.intro__word{position:absolute;left:0;right:0;top:15vh;z-index:1;text-align:center;font-size:clamp(90px,24vw,420px);line-height:.8;color:#fff;letter-spacing:-.01em;will-change:transform;text-shadow:0 20px 60px rgba(20,40,70,.25)}
-.intro__shade{position:absolute;inset:0;z-index:3;background:linear-gradient(0deg,rgba(18,20,22,.92) 0%,rgba(18,20,22,.45) 26%,rgba(18,20,22,0) 48%);pointer-events:none}
+.intro__word{position:absolute;left:0;right:0;top:18vh;z-index:1;text-align:center;font-size:22vw;line-height:.8;color:#fff;letter-spacing:-.01em;white-space:nowrap;will-change:transform;text-shadow:0 18px 50px rgba(20,40,70,.35)}
+.intro__word>span[aria-hidden]{display:inline-block}
+.intro__shade{position:absolute;inset:0;z-index:3;background:linear-gradient(0deg,rgba(18,20,22,.97) 0%,rgba(18,20,22,.94) 24%,rgba(18,20,22,.55) 34%,rgba(18,20,22,0) 42%);pointer-events:none}
 .intro__copy{position:absolute;left:var(--g);right:var(--g);bottom:clamp(96px,13vh,130px);z-index:4;display:grid;grid-template-columns:1fr 1fr;gap:20px 60px;align-items:end;max-width:1400px;margin:0 auto}
 .intro__tag{font:700 clamp(30px,3.6vw,56px)/.95 var(--d);text-transform:uppercase;max-width:14ch}
 .intro__sub{font-size:clamp(16px,1.3vw,19px);color:#dcd8d0;max-width:46ch;justify-self:end}
@@ -60,9 +61,11 @@ p{margin:0}
 @keyframes cue{0%{transform:scaleX(0)}60%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
 @media (max-width:860px){
   .intro{height:150vh}
-  .intro__word{top:auto;bottom:60%;font-size:clamp(70px,21.5vw,180px)}
   .intro__bg img,.intro__fg img{object-position:50% 20%}
-  .intro__copy{grid-template-columns:1fr;bottom:calc(104px + env(safe-area-inset-bottom))}
+  .intro__copy{grid-template-columns:1fr;gap:12px;bottom:calc(96px + env(safe-area-inset-bottom))}
+  .intro__shade{background:linear-gradient(0deg,rgba(18,20,22,.97) 0%,rgba(18,20,22,.95) 24%,rgba(18,20,22,.6) 33%,rgba(18,20,22,0) 41%)}
+  .intro__sub{display:none}
+  .intro__tag{font-size:clamp(30px,8.4vw,40px)}
   .intro__sub{justify-self:start;font-size:15.5px}
   .intro__cue{display:none}
 }
