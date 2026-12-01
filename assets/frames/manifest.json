@@ -11,13 +11,13 @@
       "bytes": 2992814
     },
     "mobile": {
-      "count": 150,
+      "count": 90,
       "width": 720,
       "height": 1280,
       "path": "assets/frames/mobile/f_",
       "pad": 3,
       "ext": ".webp",
-      "bytes": 2399280
+      "bytes": 1339390
     }
   }
 }

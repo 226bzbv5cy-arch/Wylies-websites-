@@ -6,6 +6,7 @@
   var reduced = root.classList.contains('rm');
   var mqMobile = window.matchMedia('(max-width: 860px)');
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var touch = !finePointer;
   var hasGsap = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
   if (!hasGsap) { reduced = true; root.classList.add('rm'); }
 
@@ -20,7 +21,7 @@
   /* ================================================================== */
   var manifest = { sets: {
     desktop: { count: 150, width: 1440, height: 810, path: 'assets/frames/desktop/f_', pad: 3, ext: '.webp' },
-    mobile: { count: 150, width: 720, height: 1280, path: 'assets/frames/mobile/f_', pad: 3, ext: '.webp' }
+    mobile: { count: 90, width: 720, height: 1280, path: 'assets/frames/mobile/f_', pad: 3, ext: '.webp' }
   } };
   function setName() { return mqMobile.matches ? 'mobile' : 'desktop'; }
   function frameUrl(set, i) {
@@ -37,42 +38,44 @@
   function paintStaticStages() {
     var set = setName(), count = manifest.sets[set].count;
     $$('.stage').forEach(function (st) {
-      var f = Math.min(count - 1, parseInt(st.getAttribute('data-frame'), 10) || 0);
-      st.style.backgroundImage = 'url("' + frameUrl(set, f) + '")';
+      var p = parseFloat(st.getAttribute('data-p')) || 0;
+      st.style.backgroundImage = 'url("' + frameUrl(set, Math.round(p * (count - 1))) + '")';
     });
   }
 
   /*
-   * The sequence keeps every frame as a compressed Blob (a few MB) and only a small window of
-   * decoded ImageBitmaps around the playhead (decoded off the main thread, old ones closed).
-   * The canvas is redrawn only when the frame index actually changes.
+   * Every frame is downloaded up front and kept compressed (Blobs, ~1.3 MB on phones).
+   * Only a small sliding window of decoded ImageBitmaps lives around the playhead
+   * (phones 12, desktop 12), decoded ahead in the scroll direction; frames that leave the
+   * window are closed. Phones decode straight to canvas size (crop + scale once, 1:1 blits)
+   * and only start scrubbing once every frame has downloaded. The canvas only ever draws a
+   * ready frame and is never cleared: if the exact frame isn't decoded yet, the nearest is.
    */
   var canBitmap = typeof window.createImageBitmap === 'function';
   var seq = {
-    canvas: $('#seq'), ctx: null, set: null, count: 0, fw: 0, fh: 0,
-    blobs: [], cache: new Map(), decoding: 0, token: 0, nLoaded: 0,
-    target: 0, cur: 0, want: 0, drawn: -1, dir: 1, rect: null, cap: 14, active: true
+    canvas: $('#seq'), ctx: null, set: null, mode: 'window', crop: false, count: 0, fw: 0, fh: 0,
+    blobs: [], cache: new Map(), decoding: 0, token: 0, nLoaded: 0, nReady: 0, ready: false,
+    cur: 0, want: 0, drawn: -1, dir: 1, rect: null, cap: 14, cw: 0, ch: 0
   };
-  window.__seq = seq; // read-only handle for the verification script
+  window.__seq = seq; // read-only handle for the verification scripts
 
   function sizeCanvas() {
     var c = seq.canvas;
     var dpr = mqMobile.matches ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
-    var cw = c.clientWidth, ch = c.clientHeight;
-    var w = Math.round(cw * dpr), h = Math.round(ch * dpr);
-    if (w !== c.width || h !== c.height) { c.width = w; c.height = h; }
-    if (seq.fw) {
-      var s = Math.max(w / seq.fw, h / seq.fh), dw = Math.round(seq.fw * s), dh = Math.round(seq.fh * s);
-      var ax = seq.set === 'desktop' ? 0.62 : 0.5; // desktop frames are composed right of centre
-      seq.rect = [Math.round((w - dw) * ax), Math.round((h - dh) / 2), dw, dh];
-    }
+    var w = Math.round(c.clientWidth * dpr), h = Math.round(c.clientHeight * dpr);
+    if (w === c.width && h === c.height && seq.rect) return false;
+    c.width = w; c.height = h; seq.cw = w; seq.ch = h;
+    var s = Math.max(w / seq.fw, h / seq.fh), dw = Math.round(seq.fw * s), dh = Math.round(seq.fh * s);
+    var ax = seq.set === 'desktop' ? 0.62 : 0.5; // desktop frames are composed right of centre
+    seq.rect = [Math.round((w - dw) * ax), Math.round((h - dh) / 2), dw, dh];
     seq.drawn = -1;
+    return true;
   }
   function paint(i) {
     var bm = seq.cache.get(i);
-    if (!bm || !seq.rect) return;
-    var r = seq.rect;
-    seq.ctx.drawImage(bm, r[0], r[1], r[2], r[3]);
+    if (!bm) return;
+    if (bm.width === seq.cw && bm.height === seq.ch) seq.ctx.drawImage(bm, 0, 0);
+    else { var r = seq.rect; seq.ctx.drawImage(bm, r[0], r[1], r[2], r[3]); }
     seq.drawn = i;
   }
   function nearestDecoded(i) {
@@ -87,46 +90,54 @@
     if (seq.cache.size <= seq.cap) return;
     var keys = Array.from(seq.cache.keys()).sort(function (a, b) { return Math.abs(b - seq.want) - Math.abs(a - seq.want); });
     while (seq.cache.size > seq.cap && keys.length) {
-      var k = keys.shift(), bm = seq.cache.get(k);
+      var k = keys.shift();
+      if (k === seq.drawn) continue; // never drop the frame on screen
+      var bm = seq.cache.get(k);
       if (bm && bm.close) bm.close();
       seq.cache.delete(k);
     }
   }
-  function decode(i) {
-    var token = seq.token, blob = seq.blobs[i];
-    seq.decoding++;
-    var done = function (bm) {
-      seq.decoding--;
-      if (token !== seq.token) { if (bm && bm.close) bm.close(); return; }
-      if (bm) { seq.cache.set(i, bm); evict(); }
-      pumpDecode();
-    };
-    if (canBitmap) {
-      createImageBitmap(blob).then(done, function () { done(null); });
-    } else {
+  // decode one frame; on phones straight to canvas size (crop + scale once, then 1:1 blits)
+  function decodeBlob(blob) {
+    if (!canBitmap) {
       var url = URL.createObjectURL(blob), img = new Image();
       img.src = url;
-      (img.decode ? img.decode() : new Promise(function (r) { img.onload = r; })).then(function () { done(img); }, function () { done(null); });
+      return (img.decode ? img.decode() : new Promise(function (r) { img.onload = r; })).then(function () { return img; });
+    }
+    if (seq.crop && seq.rect) {
+      var r = seq.rect, sx = -r[0] * seq.fw / r[2], sy = -r[1] * seq.fh / r[3], sw = seq.cw * seq.fw / r[2], sh = seq.ch * seq.fh / r[3];
+      try {
+        return createImageBitmap(blob, Math.round(sx), Math.round(sy), Math.round(sw), Math.round(sh), { resizeWidth: seq.cw, resizeHeight: seq.ch, resizeQuality: 'high' })
+          .catch(function () { return createImageBitmap(blob); });
+      } catch (e) { return createImageBitmap(blob); }
+    }
+    return createImageBitmap(blob);
+  }
+  var inflight = new Set();
+  function decode(i) {
+    var token = seq.token, blob = seq.blobs[i];
+    inflight.add(i); seq.decoding++;
+    decodeBlob(blob).then(function (bm) { done(bm); }, function () { done(null); });
+    function done(bm) {
+      inflight.delete(i); seq.decoding--;
+      if (token !== seq.token) { if (bm && bm.close) bm.close(); return; }
+      if (bm) { seq.cache.set(i, bm); seq.nReady++; evict(); }
+      progress();
+      pumpDecode();
     }
   }
-  // decode outward from the playhead, a little further in the direction of travel
   function pumpDecode() {
     if (!seq.count) return;
-    var c = seq.want, reach = Math.floor(seq.cap / 2);
-    for (var d = 0; d <= reach && seq.decoding < 2; d++) {
-      var a = c + seq.dir * d, b = c - seq.dir * Math.max(0, d - 2);
-      if (a >= 0 && a < seq.count && seq.blobs[a] && !seq.cache.has(a) && !seq.pending(a)) { seq.mark(a); decode(a); }
-      if (seq.decoding >= 2) break;
-      if (b >= 0 && b < seq.count && seq.blobs[b] && !seq.cache.has(b) && !seq.pending(b)) { seq.mark(b); decode(b); }
+    var limit = 2;
+    // window: the current frame, ~8 ahead in the scroll direction, ~3 behind
+    var c = seq.want, ahead = seq.cap - 4;
+    for (var d = 0; d <= ahead && seq.decoding < limit; d++) {
+      var a = c + seq.dir * d, b = d >= 1 && d <= 3 ? c - seq.dir * d : -1;
+      if (a >= 0 && a < seq.count && seq.blobs[a] && !seq.cache.has(a) && !inflight.has(a)) decode(a);
+      if (seq.decoding >= limit) break;
+      if (b >= 0 && b < seq.count && seq.blobs[b] && !seq.cache.has(b) && !inflight.has(b)) decode(b);
     }
   }
-  // tiny in-flight registry so a frame is never decoded twice at once
-  (function () {
-    var inflight = new Set();
-    seq.pending = function (i) { return inflight.has(i); };
-    seq.mark = function (i) { inflight.add(i); setTimeout(function () { inflight.delete(i); }, 1500); };
-  })();
-
   function loadOrder(n) {
     var order = [], seen = new Uint8Array(n);
     [16, 8, 4, 2, 1].forEach(function (step) { for (var i = 0; i < n; i += step) if (!seen[i]) { seen[i] = 1; order.push(i); } });
@@ -134,33 +145,36 @@
     return order;
   }
   var loaderEl = $('.loader'), loaderPct = $('.loader b'), lastPct = -1;
+  function progress() {
+    var pct = Math.min(100, Math.round(seq.nLoaded / seq.count * 100));
+    if (seq.nLoaded >= seq.count && !seq.ready) { seq.ready = true; pumpDecode(); }
+    if (pct === lastPct || !loaderEl) return;
+    lastPct = pct;
+    loaderEl.style.setProperty('--p', String(pct / 100));
+    if (loaderPct) loaderPct.textContent = pct + '%';
+    if (pct >= 100) loaderEl.classList.add('is-done');
+  }
   function startSequence() {
     var set = setName();
     if (seq.set === set) return;
     seq.set = set; seq.token++;
     var token = seq.token, s = manifest.sets[set];
     seq.cache.forEach(function (bm) { if (bm && bm.close) bm.close(); });
-    seq.cache.clear();
+    seq.cache.clear(); inflight.clear();
+    seq.mode = 'window'; seq.crop = set === 'mobile';
     seq.count = s.count; seq.fw = s.width || (set === 'mobile' ? 720 : 1440); seq.fh = s.height || (set === 'mobile' ? 1280 : 810);
-    seq.blobs = new Array(seq.count); seq.nLoaded = 0; seq.drawn = -1;
-    seq.cap = set === 'mobile' ? 12 : 14;
-    sizeCanvas();
+    seq.blobs = new Array(seq.count); seq.nLoaded = 0; seq.nReady = 0; seq.ready = false; seq.drawn = -1; seq.decoding = 0;
+    seq.cap = 12;
+    seq.rect = null; sizeCanvas();
+    lastPct = -1;
     if (loaderEl) loaderEl.classList.remove('is-done');
     var order = loadOrder(seq.count), next = 0, active = 0, MAX = 6;
     function got(i, blob) {
       if (token !== seq.token) return;
       active--;
-      if (blob) {
-        seq.blobs[i] = blob; seq.nLoaded++;
-        if (seq.drawn < 0 || Math.abs(i - seq.want) < 3) pumpDecode();
-      }
-      var pct = Math.round(seq.nLoaded / seq.count * 100);
-      if (pct !== lastPct && loaderEl) {
-        lastPct = pct;
-        loaderEl.style.setProperty('--p', String(pct / 100));
-        if (loaderPct) loaderPct.textContent = pct + '%';
-        if (seq.nLoaded >= seq.count) loaderEl.classList.add('is-done');
-      }
+      if (blob) { seq.blobs[i] = blob; seq.nLoaded++; }
+      progress();
+      if (blob && (seq.drawn < 0 || Math.abs(i - seq.want) <= seq.cap)) pumpDecode();
       pump();
     }
     function pump() {
@@ -175,39 +189,64 @@
   }
 
   /* ================================================================== */
-  /* Walkthrough: one ticker loop                                        */
+  /* Walkthrough: one rAF loop reads the scroll position and drives      */
+  /* both the frames and the text. No pinning, no ScrollTrigger here.     */
   /* ================================================================== */
   var lenis = null;
-  var jTop = 0, jSpan = 1;
+  var jTop = 0, jSpan = 1, journeyEl = $('.journey'), stickEl = $('.journey__stick');
   function measureJourney() {
-    var j = $('.journey');
-    jTop = j.getBoundingClientRect().top + window.scrollY;
-    jSpan = Math.max(1, j.offsetHeight - window.innerHeight);
+    jTop = journeyEl.getBoundingClientRect().top + window.scrollY;
+    // stick is 100svh: a constant on iOS whether the URL bar shows or not
+    jSpan = Math.max(1, journeyEl.offsetHeight - stickEl.offsetHeight);
+  }
+
+  var walk = { tl: null, p: -1, stages: [], rails: [], railIdx: -1, mask: '', cue: null, inWalk: null };
+  var W = [[0, 0, 0.07, 0.115], [0.315, 0.35, 0.405, 0.435], [0.475, 0.51, 0.56, 0.59], [0.615, 0.65, 0.70, 0.73], [0.77, 0.805, 0.86, 0.89], [0.935, 0.97, 2, 2]];
+  var railAt = [0, 0.25, 0.45, 0.6, 0.745, 0.91, 1.0001];
+
+  function updateWalkUI(p) {
+    if (walk.tl) walk.tl.progress(p);
+    var idx = 0;
+    for (var r = 0; r < 6; r++) if (p >= railAt[r]) idx = r;
+    if (idx !== walk.railIdx) { walk.railIdx = idx; walk.rails.forEach(function (li) { li.classList.toggle('is-on', +li.getAttribute('data-rail') === idx); }); }
+    var mask = '';
+    for (var i = 0; i < walk.stages.length; i++) mask += (p >= W[i][0] && p <= W[i][3]) ? '1' : '0';
+    if (mask !== walk.mask) { walk.mask = mask; walk.stages.forEach(function (st, i) { st.classList.toggle('is-active', mask[i] === '1'); }); }
+    if (walk.cue) walk.cue.style.opacity = String(Math.max(0, 1 - p * 30));
   }
 
   function tick(time, dt) {
-    if (!seq.count) return;
-    var p = (window.scrollY - jTop) / jSpan;
-    p = p < 0 ? 0 : p > 1 ? 1 : p;
-    seq.target = p * (seq.count - 1);
-    var diff = seq.target - seq.cur;
-    if (Math.abs(diff) > 0.01) {
-      var k = 1 - Math.pow(1 - 0.18, (dt || 16.7) / 16.7);
-      seq.cur += diff * k;
-    } else seq.cur = seq.target;
+    var y = window.scrollY;
+    var raw = (y - jTop) / jSpan;
+    var p = raw < 0 ? 0 : raw > 1 ? 1 : raw;
+    var inWalk = raw < 1.02;
+    if (inWalk !== walk.inWalk) { walk.inWalk = inWalk; root.classList.toggle('in-walk', inWalk); }
+    if (Math.abs(p - walk.p) > 0.00005) { walk.p = p; updateWalkUI(p); }
+    if (!seq.count || !inWalk) return;
+    var target = p * (seq.count - 1);
+    if (touch) seq.cur = target; // phones: the frame follows the finger exactly
+    else {
+      var diff = target - seq.cur;
+      seq.cur = Math.abs(diff) < 0.01 ? target : seq.cur + diff * (1 - Math.pow(1 - 0.18, (dt || 16.7) / 16.7));
+    }
     var idx = Math.round(seq.cur);
     if (idx !== seq.want) { seq.dir = idx > seq.want ? 1 : -1; seq.want = idx; pumpDecode(); }
+    if (seq.crop && !seq.ready) {
+      if (seq.drawn < 0 && seq.cache.has(0)) paint(0); // first frame under the loading overlay
+      return;
+    }
     if (seq.drawn !== idx) {
       var j = nearestDecoded(idx);
-      if (j >= 0 && j !== seq.drawn) paint(j);
+      if (j >= 0 && j !== seq.drawn) paint(j); // otherwise keep the last good frame on screen
     }
   }
 
   function initMotion() {
     var gsap = window.gsap, ScrollTrigger = window.ScrollTrigger;
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
 
-    // smooth wheel scrolling on desktop only; touch devices keep native scrolling
+    // smooth wheel scrolling on mouse/trackpad only; touch devices keep native scrolling
     if (finePointer && typeof window.Lenis === 'function') {
       lenis = new window.Lenis({ lerp: 0.12, smoothWheel: true, syncTouch: false });
       lenis.on('scroll', ScrollTrigger.update);
@@ -215,40 +254,20 @@
     }
     gsap.ticker.lagSmoothing(0);
 
-    seq.ctx = seq.canvas.getContext('2d', { alpha: false, desynchronized: true });
+    seq.ctx = seq.canvas.getContext('2d', { alpha: false });
     measureJourney();
     startSequence();
-    gsap.ticker.add(function (time, deltaTime) { tick(time, deltaTime); });
 
-    var stages = $$('.stage');
-    var inners = stages.map(function (s) { return $('.stage__inner', s); });
-    var rails = $$('[data-rail]');
-    var cue = $('.scroll-cue');
-    // [in-start, in-end, out-start, out-end] as progress of the walk; frames stop at 0, .36, .52, .66, .815, 1
-    var W = [[0, 0, 0.07, 0.115], [0.315, 0.35, 0.405, 0.435], [0.475, 0.51, 0.56, 0.59], [0.615, 0.65, 0.70, 0.73], [0.77, 0.805, 0.86, 0.89], [0.935, 0.97, 2, 2]];
-    var railAt = [0, 0.25, 0.45, 0.6, 0.745, 0.91, 1.0001];
-    var railIdx = -1, activeMask = '';
+    walk.stages = $$('.stage');
+    walk.rails = $$('[data-rail]');
+    walk.cue = $('.scroll-cue');
+    var inners = walk.stages.map(function (s) { return $('.stage__inner', s); });
+    walk.stages.forEach(function (st, i) { if (i > 0) gsap.set(inners[i], { autoAlpha: 0 }); });
 
-    stages.forEach(function (st, i) { if (i > 0) gsap.set(inners[i], { autoAlpha: 0 }); });
-
-    var tl = gsap.timeline({
-      defaults: { ease: 'none' },
-      scrollTrigger: {
-        trigger: '.journey', start: 'top top', end: 'bottom bottom', scrub: true,
-        onUpdate: function (self) {
-          var p = self.progress, idx = 0;
-          for (var r = 0; r < 6; r++) if (p >= railAt[r]) idx = r;
-          if (idx !== railIdx) { railIdx = idx; rails.forEach(function (li) { li.classList.toggle('is-on', +li.getAttribute('data-rail') === idx); }); }
-          var mask = '';
-          stages.forEach(function (st, i) { mask += (p >= W[i][0] && p <= W[i][3]) ? '1' : '0'; });
-          if (mask !== activeMask) { activeMask = mask; stages.forEach(function (st, i) { st.classList.toggle('is-active', mask[i] === '1'); }); }
-          if (cue) cue.style.opacity = String(Math.max(0, 1 - p * 30));
-        }
-      }
-    });
+    // text timeline: positions are walk progress; driven by tick(), transform + opacity only
+    var tl = gsap.timeline({ paused: true, defaults: { ease: 'none' } });
     tl.to({}, { duration: 1 }, 0);
-
-    stages.forEach(function (st, i) {
+    walk.stages.forEach(function (st, i) {
       var w = W[i], inner = inners[i];
       var lines = $$('.ln > span', st);
       var rest = $$('.lede, .chips, .stage__actions', st);
@@ -260,6 +279,8 @@
       }
       if (w[2] < 1) tl.to(inner, { autoAlpha: 0, y: -36, duration: w[3] - w[2], ease: 'power1.in' }, w[2]);
     });
+    walk.tl = tl;
+    gsap.ticker.add(function (time, deltaTime) { tick(time, deltaTime); });
 
     gsap.from($$('.stage[data-stage="0"] .ln > span'), { yPercent: 110, duration: 1.3, ease: 'expo.out', stagger: 0.09, delay: 0.2 });
     gsap.from($$('.stage[data-stage="0"] .lede, .stage[data-stage="0"] .stage__actions, .scroll-cue, .rail'), { autoAlpha: 0, y: 16, duration: 1, ease: 'expo.out', stagger: 0.08, delay: 0.6 });
@@ -267,14 +288,12 @@
     ScrollTrigger.create({ trigger: '.journey', start: 'bottom 72px', end: 'max', onToggle: function (self) { $('.site-header').classList.toggle('is-solid', self.isActive); } });
     ScrollTrigger.create({ trigger: '#contact', start: 'top 80%', end: 'bottom 20%', onToggle: function (self) { var b = $('.mbar'); if (b) b.classList.toggle('is-hidden', self.isActive); } });
 
-    // heading mask reveals (transform only)
     $$('[data-lines]').forEach(function (h) {
       var spans = $$('.ln > span', h);
       gsap.set(spans, { yPercent: 110 });
       ScrollTrigger.create({ trigger: h, start: 'top 88%', once: true, onEnter: function () { gsap.to(spans, { yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: 0.08 }); } });
     });
 
-    // process line draws with scroll
     var tlEl = $('#timeline');
     if (tlEl) ScrollTrigger.create({ trigger: tlEl, start: 'top 70%', end: 'bottom 60%', scrub: true, onUpdate: function (self) { tlEl.style.setProperty('--tl', self.progress.toFixed(3)); } });
 
@@ -289,16 +308,23 @@
       lenis.scrollTo(t, { offset: id === '#contact' ? -60 : 0 });
     });
 
+    // only a WIDTH change (rotation, desktop resize) re-lays out; the iOS URL bar only changes height
     var lastW = window.innerWidth, rT = 0;
-    window.addEventListener('resize', function () {
+    function onWidth() {
+      if (window.innerWidth === lastW) return;
+      lastW = window.innerWidth;
       clearTimeout(rT);
       rT = setTimeout(function () {
-        sizeCanvas(); measureJourney();
-        if (window.innerWidth !== lastW) { lastW = window.innerWidth; ScrollTrigger.refresh(); measureJourney(); }
-      }, 120);
-    });
-    ScrollTrigger.addEventListener('refresh', measureJourney);
-    if (mqMobile.addEventListener) mqMobile.addEventListener('change', function () { startSequence(); });
+        ScrollTrigger.refresh();
+        measureJourney();
+        if (seq.crop) { seq.set = null; startSequence(); } // re-decode at the new canvas size
+        else if (sizeCanvas()) { var j = nearestDecoded(seq.want); if (j >= 0) paint(j); }
+      }, 160);
+    }
+    window.addEventListener('resize', onWidth);
+    window.addEventListener('orientationchange', onWidth);
+    window.addEventListener('load', measureJourney);
+    if (mqMobile.addEventListener) mqMobile.addEventListener('change', function () { measureJourney(); startSequence(); });
   }
 
   /* ================================================================== */
