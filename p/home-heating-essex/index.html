@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Home Heating (Essex) Ltd | Boilers, Bathrooms &amp; Plumbing, Holland-on-Sea</title>
+<meta name="description" content="Family run plumbing, heating and bathroom company in Holland-on-Sea. Boiler installs, servicing and repairs, bathrooms and general plumbing across Clacton, Colchester and Ipswich. Call 01255 433 709.">
+<meta name="theme-color" content="#f5efe6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Public+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("pre");setTimeout(function(){document.documentElement.classList.remove("pre")},4000)}</script>
+<link rel="preload" as="image" href="img/boiler.webp" fetchpriority="high">
+<style>
+:root{
+  --paper:#f5efe6; --paper2:#ebe2d4; --ink:#17145a; --ink2:#2a2775; --text:#1f1d3d; --mute:#5c5872;
+  --heat:#ff6a00; --heat-d:#e05500; --line:rgba(23,20,90,.16); --err:#b3261e;
+  --d:"Bricolage Grotesque",system-ui,sans-serif; --b:"Public Sans",system-ui,-apple-system,sans-serif;
+  --wrap:1280px; --g:clamp(16px,4vw,48px); --hdr:78px; --e:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--hdr) + 8px);scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--text);font:18px/1.6 var(--b);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit;text-underline-offset:.2em}
+button,input,select,textarea{font:inherit;color:inherit}
+::selection{background:var(--heat);color:var(--ink)}
+:focus-visible{outline:3px solid var(--heat);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--g)}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-60px;z-index:300;background:var(--ink);color:#fff;padding:10px 16px}
+.skip:focus{top:12px}
+h1,h2,h3{font-family:var(--d);color:var(--ink);margin:0;line-height:.98;letter-spacing:-.03em;text-wrap:balance}
+h2{font-size:clamp(38px,6vw,84px);font-weight:750}
+p{margin:0}
+.num{font-variant-numeric:tabular-nums}
+a[href^="tel:"]{font-variant-numeric:tabular-nums}
+
+/* buttons: squared, heavy */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border:0;border-radius:4px;background:var(--heat);color:var(--ink);font:700 17px/1 var(--d);text-decoration:none;cursor:pointer;transition:background .2s,transform .15s var(--e),box-shadow .3s var(--e);white-space:nowrap}
+.btn:hover{background:#ff7d22;box-shadow:0 10px 24px -12px rgba(224,85,0,.8)}
+.btn:active{transform:translateY(1px) scale(.98)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.ink{background:var(--ink);color:#fff}.btn.ink:hover{background:var(--ink2);box-shadow:0 10px 24px -12px rgba(23,20,90,.7)}
+.btn.out{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.btn.out:hover{background:var(--ink);color:#fff}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:60;background:rgba(245,239,230,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+.hdr.lined{border-color:var(--line)}
+.hdr .wrap{display:flex;align-items:center;gap:28px;height:var(--hdr)}
+.logo img{height:40px;width:auto}
+.nav{display:flex;gap:26px;margin-left:auto;font-weight:700;font-size:16px}
+.nav a{text-decoration:none;color:var(--ink);padding:6px 0;background:linear-gradient(var(--heat),var(--heat)) 0 100%/0 3px no-repeat;transition:background-size .35s var(--e)}
+.nav a:hover{background-size:100% 3px}
+.tel-h{display:flex;flex-direction:column;align-items:flex-end;text-decoration:none;line-height:1.1}
+.tel-h small{font-size:13px;color:var(--mute);font-weight:700}
+.tel-h b{font:800 24px/1.05 var(--d);color:var(--ink);letter-spacing:-.02em}
+.hdr .btn{min-height:48px;padding:0 20px;font-size:16px}
+.mcall,.mmenu{display:none}
+@media (max-width:1040px){.nav{display:none}.tel-h{margin-left:auto}}
+@media (max-width:720px){
+  :root{--hdr:64px}
+  .logo img{height:28px}
+  .tel-h,.hdr .btn.q{display:none}
+  .mcall{display:inline-flex;margin-left:auto;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:4px;background:var(--heat);color:var(--ink);font:800 16px/1 var(--d);text-decoration:none}
+  .mcall svg{width:18px;height:18px}
+  .mmenu{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:4px;background:var(--ink);color:#fff;cursor:pointer}
+  .mmenu svg{width:22px;height:22px}
+  .hdr .wrap{gap:10px}
+}
+.sheet{position:fixed;inset:auto 0 0 0;z-index:90;background:var(--ink);color:#fff;padding:22px var(--g) calc(22px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0;transform:translateY(105%);transition:transform .45s var(--e);visibility:hidden}
+.sheet.open{transform:none;visibility:visible}
+.sheet a{display:block;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12);font:700 26px/1.1 var(--d);text-decoration:none}
+.sheet .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.sheet .row a{display:flex;align-items:center;justify-content:center;border:0;padding:0 12px;min-height:56px;font-size:17px}
+.sheet .x{position:absolute;right:var(--g);top:18px;width:44px;height:44px;border-radius:4px;border:0;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;display:grid;place-items:center}
+.scrim{position:fixed;inset:0;z-index:85;background:rgba(10,8,40,.5);opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.on{opacity:1;pointer-events:auto}
+
+/* hero */
+.hero{position:relative;padding:clamp(28px,5vw,64px) 0 clamp(56px,7vw,96px);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,4vw,64px);align-items:end}
+.hero h1{font-size:clamp(48px,7.8vw,120px);font-weight:800;font-variation-settings:"wdth" 92;letter-spacing:-.035em;line-height:.9}
+.hero h1 .warm{display:block;color:var(--heat-d)}
+.hero .lead{margin-top:28px;font-size:clamp(18px,1.6vw,21px);max-width:44ch;color:var(--text)}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.proof{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;margin-top:34px;padding-top:24px;border-top:2px solid var(--ink)}
+.g{display:flex;align-items:center;gap:12px;text-decoration:none}
+.g b{font:800 44px/1 var(--d);color:var(--ink);letter-spacing:-.03em}
+.g span{font-size:15px;line-height:1.3;color:var(--mute)}
+.g .st{display:flex;gap:2px;color:#f4a300}.g .st svg{width:15px;height:15px}
+.badges{display:flex;align-items:center;gap:14px}
+.badges img{height:54px;width:auto}
+.ts{display:none}
+.offers{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:6px;font-weight:700;color:var(--ink);font-size:16px}
+.offers li{display:flex;gap:10px;align-items:center}
+.offers li::before{content:"";width:18px;height:3px;background:var(--heat);flex:none}
+
+.stage{position:relative;justify-self:end;width:100%;max-width:460px;aspect-ratio:3/4.1}
+.rad{position:absolute;inset:50% -12% 0 -12%;display:flex;gap:1.6%;align-items:stretch;z-index:0;padding:0 3%}
+.rad::before,.rad::after{content:"";position:absolute;left:0;right:0;height:5%;background:#d9cdb8;border-radius:99px;z-index:-1}
+.rad::before{top:5%}.rad::after{bottom:5%}
+.rad i{position:relative;flex:1;border-radius:999px;background:#e3d8c5;overflow:hidden}
+.rad i::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#ffa25a,var(--heat) 45%,var(--heat-d));transform-origin:top;transform:scaleY(var(--h,1));border-radius:inherit}
+.pre .rad i{--h:0}
+.house{position:absolute;inset:0 9% 14% 9%;z-index:1;clip-path:polygon(50% 0,100% 21%,100% 100%,0 100%,0 21%);background:var(--paper2)}
+.house img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.chim{position:absolute;z-index:0;right:22%;top:3%;width:10%;height:12%;background:var(--ink)}
+.cap{position:absolute;z-index:2;left:-4px;bottom:calc(14% - 20px);background:var(--ink);color:#fff;padding:12px 16px;font:700 15px/1.25 var(--d);max-width:230px}
+.cap small{display:block;font:400 13px/1.3 var(--b);color:#c9c6e8;margin-top:3px}
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr}
+  .stage{justify-self:center;max-width:360px;margin-top:10px}
+  .rad{inset:50% -6% 0 -6%}
+}
+@media (max-width:520px){
+  .hero h1{font-size:clamp(40px,12.6vw,56px)}
+  .hero .lead{margin-top:18px;font-size:17.5px}
+  .hero .ctas{margin-top:22px;display:grid;grid-template-columns:1fr 1fr}
+  .hero .ctas .btn{padding:0 14px}
+  .tl{display:none}.ts{display:inline!important}
+  .proof{margin-top:26px;gap:16px}
+  .g b{font-size:38px}
+  .badges img{height:46px}
+  .cap{left:0}
+}
+
+/* services switcher */
+.svc{padding:clamp(72px,10vw,140px) 0;background:#fff}
+.svc-top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 40px}
+.svc-top p{max-width:44ch;color:var(--mute)}
+.tabs{display:flex;gap:clamp(18px,3vw,44px);margin:clamp(32px,5vw,56px) 0 0;border-bottom:2px solid var(--ink);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{position:relative;border:0;background:none;padding:0 0 14px;font:750 clamp(28px,4.4vw,60px)/1 var(--d);letter-spacing:-.035em;color:#b9b3c9;cursor:pointer;transition:color .25s;white-space:nowrap}
+.tabs button::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:6px;background:var(--heat);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--e)}
+.tabs button[aria-selected=true]{color:var(--ink)}
+.tabs button[aria-selected=true]::after{transform:none}
+.tabs button:hover{color:var(--ink)}
+.panel{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,80px);padding-top:clamp(32px,4vw,56px);align-items:start}
+.panel[hidden]{display:none}
+.panel .ph{aspect-ratio:4/4.4;overflow:hidden;background:var(--paper2)}
+.panel .ph img{width:100%;height:100%;object-fit:cover}
+.panel h3{font-size:clamp(26px,2.6vw,36px);font-weight:700;letter-spacing:-.02em;line-height:1.08}
+.panel .intro{margin-top:16px;color:var(--mute);max-width:52ch}
+.ticks{list-style:none;margin:28px 0 0;padding:0;columns:2;column-gap:36px}
+.ticks li{break-inside:avoid;padding:12px 0 12px 30px;border-top:1px solid var(--line);position:relative;font-size:16.5px;line-height:1.4}
+.ticks li::before{content:"";position:absolute;left:0;top:17px;width:16px;height:9px;border-left:3px solid var(--heat-d);border-bottom:3px solid var(--heat-d);transform:rotate(-45deg)}
+.panel .btn{margin-top:30px}
+.panel .aside{margin-top:20px;font-size:15px;color:var(--mute)}
+@media (max-width:520px){.tabs{gap:16px}.tabs button{font-size:clamp(22px,6.6vw,28px)}}
+@media (max-width:860px){.panel{grid-template-columns:1fr}.panel .ph{aspect-ratio:16/11}.ticks{columns:1}}
+
+/* warranty */
+.warr{background:var(--ink);color:#e4e2f5;padding:clamp(72px,10vw,140px) 0;position:relative;overflow:hidden}
+.warr .wrap{display:grid;grid-template-columns:1.3fr .7fr;gap:clamp(32px,6vw,96px);align-items:center}
+.warr h2{color:#fff;font-size:clamp(40px,6.6vw,96px)}
+.warr h2 span{color:var(--heat)}
+.warr .txt{margin-top:28px;max-width:52ch;font-size:clamp(17px,1.5vw,20px)}
+.warr .txt b{color:#fff}
+.warr .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.warr .btn.out{color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}.warr .btn.out:hover{background:#fff;color:var(--ink)}
+.facts{margin:0;display:grid;gap:0;border-top:1px solid rgba(255,255,255,.2)}
+.facts div{padding:20px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+.facts dt{font:750 26px/1.1 var(--d);color:#fff;letter-spacing:-.02em}
+.facts dd{margin:6px 0 0;font-size:15.5px;color:#c9c6e8}
+.warr .logos{display:flex;gap:16px;align-items:center;margin-top:26px}
+.warr .logos img{height:64px;width:auto}
+@media (max-width:860px){.warr .wrap{grid-template-columns:1fr}}
+
+/* bathrooms strip */
+.baths{padding:clamp(72px,10vw,140px) 0 clamp(56px,8vw,110px)}
+.baths-head{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end}
+.baths-head p{margin-top:20px;max-width:50ch;color:var(--mute)}
+.arrows{display:flex;gap:8px}
+.arrows button{width:54px;height:54px;border-radius:4px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
+.arrows button:hover{background:var(--ink);color:#fff}
+.arrows svg{width:22px;height:22px}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:36px var(--g) 8px;scroll-padding:0 var(--g);scrollbar-width:thin;scrollbar-color:var(--ink) transparent;overscroll-behavior-x:contain}
+@media (min-width:1280px){.strip{padding-left:calc((100vw - var(--wrap))/2 + var(--g));scroll-padding-left:calc((100vw - var(--wrap))/2 + var(--g))}}
+.strip figure{flex:0 0 auto;width:clamp(240px,26vw,340px);margin:0;scroll-snap-align:start}
+.strip figure.tall{width:clamp(260px,30vw,400px)}
+.strip .im{aspect-ratio:3/4;overflow:hidden;background:var(--paper2)}
+.strip img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--e)}
+.strip figure:hover img{transform:scale(1.04)}
+.strip figcaption{margin-top:10px;font-size:15px;color:var(--mute)}
+.strip figcaption b{color:var(--ink);font-family:var(--d);font-size:17px}
+@media (max-width:620px){.baths-head{grid-template-columns:1fr}.arrows{display:none}.strip figure,.strip figure.tall{width:76vw}}
+
+/* family + reviews */
+.fam{padding:clamp(72px,10vw,140px) 0;background:var(--paper2)}
+.fam .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,100px)}
+.fam .txt p{margin-top:20px;max-width:50ch;font-size:clamp(17px,1.4vw,19px)}
+.fam .txt p:first-of-type{margin-top:28px}
+.score{display:flex;align-items:flex-end;gap:16px;padding-bottom:22px;border-bottom:2px solid var(--ink)}
+.score b{font:800 clamp(80px,10vw,128px)/.8 var(--d);color:var(--ink);letter-spacing:-.05em}
+.score div{padding-bottom:6px;color:var(--mute);font-size:15.5px;line-height:1.35}
+.score .st{display:flex;gap:3px;color:#f4a300;margin-bottom:6px}.score .st svg{width:20px;height:20px}
+.rv{margin:0;padding:26px 0;border-bottom:1px solid var(--line)}
+.rv blockquote{margin:0;font:500 clamp(19px,1.7vw,23px)/1.4 var(--d);color:var(--ink);letter-spacing:-.01em}
+.rv figcaption{margin-top:12px;font-size:15px;color:var(--mute)}
+.rv figcaption b{color:var(--text)}
+.fam .more{display:inline-block;margin-top:22px;font-weight:700;color:var(--ink)}
+@media (max-width:860px){.fam .wrap{grid-template-columns:1fr}}
+
+/* call boards */
+.calls{padding:clamp(72px,10vw,140px) 0}
+.calls h2{max-width:14ch}
+.calls .sub{margin-top:20px;max-width:56ch;color:var(--mute)}
+.boards{list-style:none;margin:clamp(36px,5vw,60px) 0 0;padding:0;border-top:2px solid var(--ink)}
+.boards a{display:grid;grid-template-columns:220px 1fr auto;align-items:center;gap:12px 32px;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .35s var(--e),background .35s}
+.boards a:hover{background:#fff;padding-left:18px;padding-right:18px}
+.boards .town{font:700 22px/1.1 var(--d);color:var(--ink)}
+.boards .town small{display:block;font:400 14.5px/1.3 var(--b);color:var(--mute);margin-top:4px}
+.boards .no{font:800 clamp(34px,5.6vw,76px)/1 var(--d);letter-spacing:-.04em;color:var(--ink)}
+.boards .go{display:grid;place-items:center;width:56px;height:56px;border-radius:4px;background:var(--heat);color:var(--ink)}
+.boards .go svg{width:22px;height:22px}
+@media (max-width:720px){.boards a{grid-template-columns:1fr auto;gap:4px 16px}.boards .town{grid-column:1/-1}.boards .no{font-size:clamp(30px,9.4vw,44px)}.boards .go{width:48px;height:48px}}
+
+/* quote: job sheet */
+.quote{background:var(--ink);padding:clamp(72px,10vw,140px) 0}
+.sheet-card{background:var(--paper);max-width:980px;margin:0 auto;padding:clamp(24px,5vw,64px);position:relative;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.sheet-card::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(90deg,var(--heat) 0 40px,var(--ink) 40px 48px)}
+.sheet-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;align-items:flex-end;padding-bottom:22px;border-bottom:2px solid var(--ink)}
+.sheet-top h2{font-size:clamp(36px,5vw,64px)}
+.sheet-top p{color:var(--mute);font-size:16px;max-width:34ch}
+fieldset{border:0;margin:28px 0 0;padding:0;min-width:0}
+legend{font:700 15px/1 var(--b);color:var(--ink);margin-bottom:12px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{display:block;padding:12px 16px;border:2px solid var(--ink);border-radius:4px;font-weight:700;font-size:15.5px;color:var(--ink);transition:background .2s,color .2s}
+.chips label:hover span{background:#fff}
+.chips input:checked+span{background:var(--ink);color:#fff}
+.chips input:focus-visible+span{outline:3px solid var(--heat);outline-offset:2px}
+.lines{display:grid;grid-template-columns:1fr 1fr;gap:6px 32px;margin-top:20px}
+.f{display:flex;flex-direction:column;padding-top:16px}
+.f.full{grid-column:1/-1}
+.f label{font-weight:700;font-size:15px;color:var(--ink)}
+.f input,.f textarea{border:0;border-bottom:2px solid var(--ink);background:transparent;padding:10px 2px;font-size:18px;border-radius:0;transition:border-color .2s,background .2s}
+.f textarea{min-height:110px;resize:vertical;background:repeating-linear-gradient(transparent 0 37px,var(--line) 37px 38px);line-height:38px;padding-top:0}
+.f input:focus,.f textarea:focus{outline:0;border-color:var(--heat-d);background-color:#fff}
+.f .err,.chip-err{display:none;color:var(--err);font-size:14px;font-weight:700;margin-top:6px}
+.f.bad input,.f.bad textarea{border-color:var(--err)}
+.f.bad .err,.chip-err.show{display:block}
+.sheet-foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:30px}
+.consent{margin-top:18px;font-size:14px;color:var(--mute)}
+.consent a{color:var(--ink)}
+.done{display:none;margin-top:22px;padding:18px 20px;background:#fff;border-left:0;outline:2px solid var(--ink);font-weight:700;color:var(--ink)}
+.done.show{display:block}
+.beat{margin-top:22px;font:700 16px/1.3 var(--d);color:var(--ink)}
+@media (max-width:620px){.lines{grid-template-columns:1fr}.sheet-foot .btn{width:100%}}
+
+/* visit */
+.visit{padding:clamp(64px,8vw,110px) 0}
+.visit .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,5vw,80px);align-items:start}
+.visit h2{font-size:clamp(36px,4.6vw,60px)}
+.visit dl{margin:28px 0 0}
+.visit dt{font-weight:700;color:var(--ink);font-size:15px;margin-top:18px}
+.visit dd{margin:4px 0 0}
+.map{position:relative;aspect-ratio:16/11;background:var(--paper2);display:grid;place-items:center;text-align:center;overflow:hidden}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.map p{max-width:34ch;color:var(--mute);font-size:15px;margin-top:12px}
+@media (max-width:860px){.visit .wrap{grid-template-columns:1fr}}
+
+/* footer */
+.ftr{background:#0f0d3f;color:#bcb8dc;padding:64px 0 120px;font-size:15px}
+.ftr .top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,.12)}
+.ftr .logo-w{display:inline-block;background:#fff;padding:10px 14px}
+.ftr .logo-w img{height:30px;width:auto}
+.ftr p{margin-top:14px;max-width:40ch}
+.ftr h3{font:700 16px/1 var(--d);color:#fff;letter-spacing:0;margin-bottom:12px}
+.ftr ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ftr a{color:#fff;text-decoration:none}.ftr a:hover{text-decoration:underline}
+.legal{margin-top:26px;font-size:13.5px;display:grid;gap:8px;color:#9d99c4}
+.legal details summary{cursor:pointer;color:#fff;font-weight:700}
+.legal details p{max-width:80ch;margin-top:8px}
+.pv{margin-top:22px;padding:16px 18px;border:1px solid rgba(255,106,0,.45);color:#e4e2f5;font-size:14px;display:grid;gap:4px}
+.pv a{color:var(--heat);font-weight:700}
+@media (max-width:860px){.ftr .top{grid-template-columns:1fr}}
+
+/* sticky phone bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(23,20,90,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transform:translateY(110%);transition:transform .4s var(--e)}
+.bar.show{transform:none}
+.bar .btn{min-height:52px;font-size:16.5px;padding:0 10px}
+.bar .btn.ink{background:#fff;color:var(--ink)}
+@media (max-width:720px){.bar{display:grid}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.001ms!important;animation-duration:.001ms!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-ph" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></symbol>
+  <symbol id="i-st" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></symbol>
+  <symbol id="i-ar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-al" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M20 12H5m6-6-6 6 6 6"/></symbol>
+</svg>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Home Heating (Essex) Limited, back to top"><img src="img/logo.webp" alt="Home Heating (Essex) Limited" width="720" height="121"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#services">Boilers</a><a href="#services" data-tab="t-bath">Bathrooms</a><a href="#services" data-tab="t-plumb">Plumbing</a><a href="#reviews">Reviews</a><a href="#visit">Contact</a>
+    </nav>
+    <a class="tel-h" href="tel:+441255433709"><small>Call Clacton</small><b class="num">01255 433 709</b></a>
+    <a class="btn q" href="#quote">Get a quote</a>
+    <a class="mcall" href="tel:+441255433709" aria-label="Call Home Heating on 01255 433 709"><svg aria-hidden="true"><use href="#i-ph"/></svg>Call</a>
+    <button class="mmenu" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  </div>
+</header>
+<div class="scrim" id="scrim"></div>
+<nav class="sheet" id="sheet" aria-label="Mobile menu">
+  <button class="x" type="button" aria-label="Close menu"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <a href="#services">Boilers</a><a href="#services" data-tab="t-bath">Bathrooms</a><a href="#services" data-tab="t-plumb">Plumbing</a><a href="#reviews">Reviews</a><a href="#calls">Call an office</a>
+  <div class="row"><a class="btn" href="#quote">Get a quote</a><a class="btn ink" href="tel:+441255433709" style="background:#fff;color:var(--ink)">Call now</a></div>
+</nav>
+
+<main id="main">
+<section class="hero" id="top" aria-labelledby="h1">
+  <div class="wrap">
+    <div>
+      <h1 id="h1">Boilers, bathrooms &amp; plumbing. <span class="warm">No job too small.</span></h1>
+      <p class="lead">Home Heating is a local, family run business based in Holland-on-Sea, covering Clacton, Colchester, Ipswich and the areas around them.</p>
+      <div class="ctas">
+        <a class="btn" href="#quote">Get a free quote <svg aria-hidden="true"><use href="#i-ar"/></svg></a>
+        <a class="btn out" href="tel:+441255433709" aria-label="Call 01255 433 709"><svg aria-hidden="true"><use href="#i-ph"/></svg><span class="num tl">01255 433 709</span><span class="ts">Call us</span></a>
+      </div>
+      <div class="proof">
+        <a class="g" href="https://www.google.com/maps/search/?api=1&amp;query=Home+Heating+(Essex)+Ltd+Clacton-on-Sea" target="_blank" rel="noopener" aria-label="Rated 4.7 out of 5 from 22 Google reviews (opens Google Maps)">
+          <b aria-hidden="true">4.7</b>
+          <span aria-hidden="true"><span class="st"><svg><use href="#i-st"/></svg><svg><use href="#i-st"/></svg><svg><use href="#i-st"/></svg><svg><use href="#i-st"/></svg><svg><use href="#i-st"/></svg></span>22 Google reviews</span>
+        </a>
+        <div class="badges"><img src="img/gas-safe.svg" alt="Gas Safe Register" width="48" height="54"><img src="img/ideal-accredited.webp" alt="Ideal Accredited Installer" width="52" height="54"></div>
+      </div>
+      <ul class="offers">
+        <li>OAP discount on boiler servicing</li>
+        <li>Free, no-obligation quotes</li>
+        <li>We'll beat any genuine British Gas quote</li>
+      </ul>
+    </div>
+    <div class="stage" aria-hidden="false">
+      <div class="rad" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="chim" aria-hidden="true"></div>
+      <div class="house"><img src="img/boiler.webp" alt="A new Ideal boiler fitted with copper pipework" width="1100" height="1467" fetchpriority="high"></div>
+      <p class="cap">Ideal Accredited Installers<small>Gas Safe registered company</small></p>
+    </div>
+  </div>
+</section>
+
+<section class="svc" id="services" aria-labelledby="h-svc">
+  <div class="wrap">
+    <div class="svc-top">
+      <h2 id="h-svc">What can we sort out for you?</h2>
+      <p>Specialists in plumbing, boilers and bathroom installations. From plumbing in your washing machine or replacing a set of taps, to a complete new heating system.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Services">
+      <button role="tab" id="t-boil" aria-controls="p-boil" aria-selected="true">Boilers</button>
+      <button role="tab" id="t-bath" aria-controls="p-bath" aria-selected="false" tabindex="-1">Bathrooms</button>
+      <button role="tab" id="t-plumb" aria-controls="p-plumb" aria-selected="false" tabindex="-1">Plumbing</button>
+    </div>
+    <div class="panel" id="p-boil" role="tabpanel" aria-labelledby="t-boil">
+      <div class="ph"><img src="img/boiler.webp" alt="Ideal boiler installed with copper pipework" loading="lazy" width="1100" height="1467" style="object-position:50% 30%"></div>
+      <div>
+        <h3>Boiler installation &amp; repairs</h3>
+        <p class="intro">Home Heating are a Gas Safe registered company. If you have any questions about your current heating system, or you're thinking of upgrading, give the office a call. A new, high-efficiency boiler can cost less than you might think.</p>
+        <ul class="ticks">
+          <li>Boiler installations</li><li>Boiler fault diagnosis &amp; repairs</li><li>Boiler servicing</li><li>Full central heating systems</li><li>Landlord safety checks</li><li>Central heating power flushing</li><li>Radiator &amp; valve installation</li><li>Replacement gas pipework</li><li>Energy efficiency upgrades &amp; advice</li><li>A* energy efficiency rated boilers</li>
+        </ul>
+        <a class="btn" href="#quote" data-job="New boiler">Get a boiler quote <svg aria-hidden="true"><use href="#i-ar"/></svg></a>
+      </div>
+    </div>
+    <div class="panel" id="p-bath" role="tabpanel" aria-labelledby="t-bath" hidden>
+      <div class="ph"><img src="img/loft-bath.webp" alt="Roll-top bath under a roof window" loading="lazy" width="768" height="1024" style="object-position:50% 60%"></div>
+      <div>
+        <h3>Bespoke bathrooms: design, supply, fit</h3>
+        <p class="intro">We can help source, design and install your new bathroom to meet your requirements and your budget, taking on every part of the project including the building work, electrics and tiling.</p>
+        <ul class="ticks">
+          <li>Bathroom design &amp; supply</li><li>Full bathroom installations</li><li>Building work</li><li>Electrical installation</li><li>Tiling &amp; flooring</li><li>Basins, WCs &amp; taps</li>
+        </ul>
+        <a class="btn" href="#quote" data-job="Bathroom">Get a bathroom quote <svg aria-hidden="true"><use href="#i-ar"/></svg></a>
+        <p class="aside">Your dream bathroom could be just around the corner. <a href="#bathrooms">See bathrooms we've installed</a></p>
+      </div>
+    </div>
+    <div class="panel" id="p-plumb" role="tabpanel" aria-labelledby="t-plumb" hidden>
+      <div class="ph"><img src="img/manifold.webp" alt="Gloved hands tightening a brass manifold" loading="lazy" width="854" height="854"></div>
+      <div>
+        <h3>General plumbing, no job too small</h3>
+        <p class="intro">From tap repairs to full bathroom installations, we make sure you get a prompt, first-class service. Call us today to talk through what you need.</p>
+        <ul class="ticks">
+          <li>Kitchen sinks &amp; dishwashers</li><li>Washing machine plumbing</li><li>Outdoor taps</li><li>Tap upgrades &amp; dripping taps</li><li>Leaks &amp; burst pipes</li><li>Blockages</li><li>Water tanks &amp; overflows</li><li>Pipework replacement</li>
+        </ul>
+        <a class="btn" href="#quote" data-job="Plumbing">Book a plumber <svg aria-hidden="true"><use href="#i-ar"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="warr" aria-labelledby="h-warr">
+  <div class="wrap">
+    <div>
+      <h2 id="h-warr">10 &amp; 12 year warranties <span>on new boilers.</span></h2>
+      <p class="txt">For the warranty to stay valid, the boiler needs a service by us each year. We'd recommend the yearly service anyway: it keeps your boiler running efficiently. <b>And there's an OAP discount on boiler servicing.</b></p>
+      <div class="ctas">
+        <a class="btn" href="#quote" data-job="Boiler service">Book your yearly service</a>
+        <a class="btn out" href="tel:+441255433709">Call 01255 433 709</a>
+      </div>
+    </div>
+    <div>
+      <dl class="facts">
+        <div><dt>A* rated</dt><dd>Energy efficiency rated boilers</dd></div>
+        <div><dt>10 &amp; 12 years</dt><dd>Warranties available</dd></div>
+        <div><dt>Every year</dt><dd>Service by us keeps the warranty valid</dd></div>
+      </dl>
+      <div class="logos"><img src="img/gas-safe.svg" alt="Gas Safe Register" width="57" height="64" loading="lazy"><img src="img/ideal-accredited.webp" alt="Ideal Accredited Installer" width="62" height="64" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="baths" id="bathrooms" aria-labelledby="h-baths">
+  <div class="wrap baths-head">
+    <div>
+      <h2 id="h-baths">Bathrooms we've installed.</h2>
+      <p>The complete service, from stripping out the old room to the last tile. Swipe through some of our recent work.</p>
+    </div>
+    <div class="arrows"><button type="button" data-dir="-1" aria-label="Previous photos"><svg aria-hidden="true"><use href="#i-al"/></svg></button><button type="button" data-dir="1" aria-label="Next photos"><svg aria-hidden="true"><use href="#i-ar"/></svg></button></div>
+  </div>
+  <div class="strip" id="strip" tabindex="0" aria-label="Bathroom photos, scroll sideways">
+    <figure><div class="im"><img src="img/strip-out.webp" alt="Old bathroom stripped back to brick" loading="lazy" width="768" height="1024"></div><figcaption><b>Strip-out</b><br>Back to the brick</figcaption></figure>
+    <figure><div class="im"><img src="img/plastered.webp" alt="Bathroom freshly plastered with new pipework in place" loading="lazy" width="768" height="1024"></div><figcaption><b>First fix</b><br>New pipework and fresh plaster</figcaption></figure>
+    <figure class="tall"><div class="im"><img src="img/window-vanity.webp" alt="Finished bathroom with grey tiles, bath screen and white vanity" loading="lazy" width="768" height="1024"></div><figcaption><b>Finished</b><br>Tiled, fitted and ready to use</figcaption></figure>
+    <figure><div class="im"><img src="img/rolltop.webp" alt="Freestanding roll-top bath with a high-level cistern toilet" loading="lazy" width="900" height="940"></div><figcaption><b>Roll-top bath</b><br>With a high-level cistern WC</figcaption></figure>
+    <figure><div class="im"><img src="img/freestanding-bath.webp" alt="Freestanding bath beside a quadrant shower" loading="lazy" width="900" height="1206"></div><figcaption><b>Bath and shower</b><br>Freestanding bath, quadrant shower</figcaption></figure>
+    <figure><div class="im"><img src="img/led-mirror.webp" alt="Bathroom with an illuminated mirror and white vanity unit" loading="lazy" width="768" height="1024"></div><figcaption><b>Illuminated mirror</b><br>Vanity unit and close-coupled WC</figcaption></figure>
+    <figure><div class="im"><img src="img/green-rail.webp" alt="Chrome towel rail on metro tiles with green walls" loading="lazy" width="768" height="1024"></div><figcaption><b>Metro tiles</b><br>Chrome ladder towel rail</figcaption></figure>
+    <figure><div class="im"><img src="img/grey-vanity.webp" alt="Grey vanity unit with wall-hung style WC" loading="lazy" width="768" height="1024"></div><figcaption><b>Fitted furniture</b><br>Grey vanity run with WC</figcaption></figure>
+    <figure><div class="im"><img src="img/basin-stand.webp" alt="Vessel basin on a dark wood stand beside a shower" loading="lazy" width="768" height="1024"></div><figcaption><b>Vessel basin</b><br>On a wooden stand</figcaption></figure>
+    <figure><div class="im"><img src="img/sloped-suite.webp" alt="Bathroom under a sloping ceiling with bath, WC and vanity" loading="lazy" width="768" height="1024"></div><figcaption><b>Under the eaves</b><br>Full suite in a sloped room</figcaption></figure>
+  </div>
+</section>
+
+<section class="fam" id="reviews" aria-labelledby="h-fam">
+  <div class="wrap">
+    <div class="txt">
+      <h2 id="h-fam">A local family business.</h2>
+      <p>Home Heating is a local, family run business based in Holland-on-Sea, with over 25 years of industry experience. We offer complete plumbing and heating services throughout Clacton, Colchester, Ipswich and surrounding areas.</p>
+      <p>We pride ourselves on customer service and quality workmanship, and we make sure every customer gets a high standard of service, whether we're plumbing in your washing machine, replacing a set of taps or installing a complete new heating system.</p>
+      <p>Home Heating (Essex) Limited has been a registered company since 2006.</p>
+    </div>
+    <div>
+      <div class="score">
+        <b class="num">4.7</b>
+        <div><span class="st" aria-hidden="true"><svg><use href="#i-st"/></svg><svg><use href="#i-st"/></svg><svg><use href="#i-st"/></svg><svg><use href="#i-st"/></svg><svg><use href="#i-st"/></svg></span>out of 5 from 22 reviews<br>on Google</div>
+      </div>
+      <figure class="rv"><blockquote><p>“Called this company out to urgently fix heating at my very elderly and infirm parents house. Lady on the phone pulled out all the stops and rearranged the engineers schedule resulting in the issue being tracked down and fixed mid afternoon. They certainly look after their customers.”</p></blockquote><figcaption><b>Beverley Dunn</b>, Google review</figcaption></figure>
+      <figure class="rv"><blockquote><p>“We have used home heating on many occasions, from servicing our boiler to replacing our bathroom. We have always found them to be very reliable and respectful of our Home.”</p></blockquote><figcaption><b>Sarah Hunter</b>, Google review</figcaption></figure>
+      <figure class="rv"><blockquote><p>“Absolutely first class service from Home Heating Essex Ltd this week with an emergency cylinder repair to my Dad's home in Suffolk. Dean and Gemma were super efficient in preventing a catastrophe.”</p></blockquote><figcaption><b>Jacqui Beard</b>, Google review</figcaption></figure>
+      <a class="more" href="https://www.google.com/maps/search/?api=1&amp;query=Home+Heating+(Essex)+Ltd+Clacton-on-Sea" target="_blank" rel="noopener">Read all our Google reviews</a>
+    </div>
+  </div>
+</section>
+
+<section class="calls" id="calls" aria-labelledby="h-calls">
+  <div class="wrap">
+    <h2 id="h-calls">Call your nearest number.</h2>
+    <p class="sub">Three local lines, one family team. The office is open Monday to Friday, 9am to 5pm.</p>
+    <ul class="boards">
+      <li><a href="tel:+441255433709"><span class="town">Clacton &amp; Holland<small>Main office line</small></span><span class="no num">01255 433 709</span><span class="go" aria-hidden="true"><svg><use href="#i-ph"/></svg></span></a></li>
+      <li><a href="tel:+441206364363"><span class="town">Colchester<small>Local line</small></span><span class="no num">01206 364 363</span><span class="go" aria-hidden="true"><svg><use href="#i-ph"/></svg></span></a></li>
+      <li><a href="tel:+441473212525"><span class="town">Ipswich<small>Local line</small></span><span class="no num">01473 212 525</span><span class="go" aria-hidden="true"><svg><use href="#i-ph"/></svg></span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="quote" id="quote" aria-labelledby="h-quote">
+  <div class="wrap">
+    <div class="sheet-card">
+      <div class="sheet-top">
+        <h2 id="h-quote">Free, no-obligation quote.</h2>
+        <p>Tell us what you need and we'll call you back. We'll beat any genuine British Gas quote.</p>
+      </div>
+      <form id="qform" novalidate>
+        <fieldset>
+          <legend>What's the job?</legend>
+          <div class="chips">
+            <label><input type="radio" name="job" value="New boiler"><span>New boiler</span></label>
+            <label><input type="radio" name="job" value="Boiler repair"><span>Boiler repair</span></label>
+            <label><input type="radio" name="job" value="Boiler service"><span>Boiler service</span></label>
+            <label><input type="radio" name="job" value="Bathroom"><span>Bathroom</span></label>
+            <label><input type="radio" name="job" value="Plumbing"><span>Plumbing</span></label>
+            <label><input type="radio" name="job" value="Landlord check"><span>Landlord check</span></label>
+          </div>
+          <p class="chip-err" id="chip-err" role="alert">Pick the type of job so we can get the right person to call you.</p>
+        </fieldset>
+        <div class="lines">
+          <div class="f"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><span class="err" id="e-name">Please enter your name.</span></div>
+          <div class="f"><label for="f-phone">Phone number</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="e-phone"><span class="err" id="e-phone">Please enter a UK phone number.</span></div>
+          <div class="f full"><label for="f-pc">Postcode</label><input id="f-pc" name="postcode" autocomplete="postal-code" autocapitalize="characters" required aria-describedby="e-pc"><span class="err" id="e-pc">Please enter a full postcode, e.g. CO15 5UH.</span></div>
+          <div class="f full"><label for="f-msg">About the job</label><textarea id="f-msg" name="message" required aria-describedby="e-msg"></textarea><span class="err" id="e-msg">Add a few words about the job.</span></div>
+        </div>
+        <div class="sheet-foot">
+          <button class="btn ink" type="submit">Send my enquiry <svg aria-hidden="true"><use href="#i-ar"/></svg></button>
+          <span>or call <a href="tel:+441255433709"><b class="num">01255 433 709</b></a></span>
+        </div>
+        <p class="consent">We'll only use your details to reply to this enquiry. See our <a href="#privacy">privacy policy</a>.</p>
+        <div class="done" id="done" role="status" aria-live="polite">This is a preview — on your live site, enquiries like this land straight in your inbox.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit" aria-labelledby="h-visit">
+  <div class="wrap">
+    <div>
+      <h2 id="h-visit">Find us in Holland-on-Sea.</h2>
+      <dl>
+        <dt>Address</dt><dd>33 Frinton Road, Holland-on-Sea<br>Clacton-on-Sea CO15 5UH</dd>
+        <dt>Office hours</dt><dd>Monday to Friday, 9am to 5pm</dd>
+        <dt>Email</dt><dd><a href="mailto:homeheatingessexltd@gmail.com">homeheatingessexltd@gmail.com</a></dd>
+        <dt>Phone</dt><dd><a href="tel:+441255433709">01255 433 709</a></dd>
+      </dl>
+    </div>
+    <div class="map" id="map">
+      <div><button class="btn out" type="button" id="loadmap">Tap to load map</button><p>The map is provided by Google, who may set cookies once it loads.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="top">
+      <div><span class="logo-w"><img src="img/logo.webp" alt="Home Heating (Essex) Limited" width="720" height="121" loading="lazy"></span><p>Plumbing, heating and bathrooms from a family run business in Holland-on-Sea. Gas Safe registered. Ideal Accredited Installers.</p></div>
+      <div><h3>Services</h3><ul><li><a href="#services">Boilers</a></li><li><a href="#services" data-tab="t-bath">Bathrooms</a></li><li><a href="#services" data-tab="t-plumb">Plumbing</a></li><li><a href="#quote">Get a quote</a></li></ul></div>
+      <div><h3>Call us</h3><ul><li>Clacton <a href="tel:+441255433709">01255 433 709</a></li><li>Colchester <a href="tel:+441206364363">01206 364 363</a></li><li>Ipswich <a href="tel:+441473212525">01473 212 525</a></li><li><a href="mailto:homeheatingessexltd@gmail.com">homeheatingessexltd@gmail.com</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <span>Home Heating (Essex) Limited. Registered in England and Wales, company number 05995568. Registered office: 33 Frinton Road, Holland-on-Sea, Clacton-on-Sea, Essex CO15 5UH.</span>
+      <details id="privacy"><summary>Privacy policy</summary><p>When you send an enquiry we use your name, phone number, postcode and message only to reply to you about that job. We don't sell or share your details, and we keep them only as long as we need to deal with your enquiry. To see, change or delete what we hold, call 01255 433 709 or email homeheatingessexltd@gmail.com. This site sets no tracking cookies; the Google map only loads if you tap it.</p></details>
+      <span>© Home Heating (Essex) Limited</span>
+    </div>
+    <div class="pv">
+      <span>Preview design made for Home Heating (Essex) Ltd by Dylan Wylie · Wylie's Websites · <a href="tel:+447546978449">07546 978449</a></span>
+      <span>This is a preview, not the official Home Heating (Essex) Ltd website.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="bar" id="bar">
+  <a class="btn ink" href="tel:+441255433709"><svg aria-hidden="true"><use href="#i-ph"/></svg>Call now</a>
+  <a class="btn" href="#quote">Free quote</a>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var root=document.documentElement, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hdr=document.getElementById('hdr'), bar=document.getElementById('bar'), hero=document.querySelector('.hero');
+  function onScroll(){var y=scrollY;hdr.classList.toggle('lined',y>10);bar.classList.toggle('show',y>hero.offsetHeight*.6)}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  /* bottom-sheet menu */
+  var mb=document.querySelector('.mmenu'), sh=document.getElementById('sheet'), sc=document.getElementById('scrim');
+  function menu(o){sh.classList.toggle('open',o);sc.classList.toggle('on',o);mb.setAttribute('aria-expanded',o);if(o)sh.querySelector('a').focus()}
+  mb.addEventListener('click',function(){menu(true)});
+  sh.querySelector('.x').addEventListener('click',function(){menu(false);mb.focus()});
+  sc.addEventListener('click',function(){menu(false)});
+  sh.addEventListener('click',function(e){if(e.target.closest('a'))menu(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sh.classList.contains('open')){menu(false);mb.focus()}});
+
+  /* tabs */
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  function sel(t,focus){tabs.forEach(function(b){var on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on});if(focus)t.focus()}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(t)});t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();sel(tabs[(i+d+tabs.length)%tabs.length],true)}})});
+  document.querySelectorAll('[data-tab]').forEach(function(a){a.addEventListener('click',function(){sel(document.getElementById(a.dataset.tab))})});
+  document.querySelectorAll('a[href="#services"]:not([data-tab])').forEach(function(a){a.addEventListener('click',function(){sel(tabs[0])})});
+
+  /* bathroom strip arrows */
+  var strip=document.getElementById('strip');
+  document.querySelectorAll('.arrows button').forEach(function(b){b.addEventListener('click',function(){strip.scrollBy({left:+b.dataset.dir*strip.clientWidth*.7,behavior:reduce?'auto':'smooth'})})});
+
+  /* map loads on tap only */
+  document.getElementById('loadmap').addEventListener('click',function(){
+    var m=document.getElementById('map'), f=document.createElement('iframe');
+    f.title='Map: Home Heating, 33 Frinton Road, Holland-on-Sea';f.loading='lazy';f.referrerPolicy='no-referrer-when-downgrade';
+    f.src='https://www.google.com/maps?output=embed&q=33+Frinton+Road,+Holland-on-Sea,+Clacton-on-Sea+CO15+5UH';m.innerHTML='';m.appendChild(f)});
+
+  /* quote form (preview: nothing is sent) */
+  var f=document.getElementById('qform'), done=document.getElementById('done'), cerr=document.getElementById('chip-err');
+  document.querySelectorAll('[data-job]').forEach(function(a){a.addEventListener('click',function(){var r=f.querySelector('input[value="'+a.dataset.job+'"]');if(r){r.checked=true;cerr.classList.remove('show')}})});
+  var rules={name:function(v){return v.trim().length>=2},phone:function(v){return /^(\+44|0044|0)\d{9,10}$/.test(v.replace(/[\s().-]/g,''))},postcode:function(v){return /^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i.test(v.trim())},message:function(v){return v.trim().length>=5}};
+  function check(el){var ok=rules[el.name](el.value);el.closest('.f').classList.toggle('bad',!ok);el.setAttribute('aria-invalid',String(!ok));return ok}
+  Object.keys(rules).forEach(function(n){var el=f.elements[n];el.addEventListener('blur',function(){if(el.value)check(el)});el.addEventListener('input',function(){if(el.closest('.f').classList.contains('bad'))check(el)})});
+  f.addEventListener('change',function(e){if(e.target.name==='job')cerr.classList.remove('show')});
+  f.addEventListener('submit',function(e){e.preventDefault();var first=null,j=!!f.querySelector('input[name=job]:checked');cerr.classList.toggle('show',!j);if(!j)first=f.querySelector('input[name=job]');
+    Object.keys(rules).forEach(function(n){if(!check(f.elements[n])&&!first)first=f.elements[n]});
+    if(first){first.focus();done.classList.remove('show');return}
+    f.elements.postcode.value=f.elements.postcode.value.trim().toUpperCase();done.classList.add('show')});
+
+  /* the one living moment: the radiator behind the house warms up */
+  if(reduce||!window.gsap||!window.ScrollTrigger)return;
+  root.classList.add('motion');gsap.registerPlugin(ScrollTrigger);
+  var bars=gsap.utils.toArray('.rad i');
+  var n=bars.length, st={v:0}, sp=0;
+  function paint(){bars.forEach(function(b,i){var t=Math.max(0,Math.min(1,st.v*1.7-i/n*.7));b.style.setProperty('--h',t.toFixed(3))})}
+  paint();root.classList.remove('pre');
+  gsap.to(st,{v:1,duration:2.6,ease:'power1.inOut',delay:.4,onUpdate:paint});
+  gsap.from('.house',{clipPath:'polygon(50% 100%,100% 100%,100% 100%,0 100%,0 100%)',duration:1.4,ease:'expo.out',delay:.1});
+  gsap.to('.house img',{yPercent:6,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true}});
+});
+</script>
+</body>
+</html>
