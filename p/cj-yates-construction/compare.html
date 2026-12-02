@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Current Site vs Preview | CJ Yates Construction Ltd</title>
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<style>
+@font-face{font-family:"Anybody";src:url(assets/fonts/Anybody-var.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+:root{--ink:#0b2a2f;--white:#fbfbf8;--acc:#ffb81c;--line:rgba(11,42,47,.16)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--white);color:var(--ink);font:400 17px/1.6 "Anybody",system-ui,sans-serif;font-stretch:96%;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,44px)}
+header{background:var(--ink);color:var(--white);padding:60px 0 50px}
+h1{margin:0;font-weight:900;font-stretch:56%;font-size:clamp(52px,9vw,130px);line-height:.85;text-transform:uppercase}
+header p{max-width:62ch;margin:20px 0 0;opacity:.88}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;background:var(--acc);color:var(--ink);font-weight:750;text-decoration:none;margin-top:24px}
+h2{font-weight:850;font-stretch:62%;font-size:clamp(34px,4vw,56px);line-height:.95;text-transform:uppercase;margin:0 0 22px}
+section{padding:56px 0 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pair.m{grid-template-columns:repeat(2,minmax(0,390px));gap:28px}
+figure{margin:0}
+figcaption{font-weight:700;margin-bottom:10px}
+figcaption span{display:inline-block;padding:2px 10px;margin-right:8px;background:var(--line)}
+.after figcaption span{background:var(--acc)}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.facts{margin:56px 0 0;border-top:3px solid var(--ink)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{text-align:left;padding:13px 12px 13px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;opacity:.7;font-weight:600}
+td:first-child{font-weight:700;width:34%}
+.note{font-size:14px;opacity:.75;margin-top:16px}
+footer{padding:48px 0 64px;font-size:14px;opacity:.8}
+@media (max-width:760px){.pair,.pair.m{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Then and now.</h1>
+  <p>The current homepage of cjyatesconstruction.co.uk next to the preview, captured in the same browser at the same sizes on 2 December 2026: desktop at 1,280 × 800 and an iPhone 13. Each screenshot is the first screen a visitor sees.</p>
+  <a class="btn" href="index.html">Open the preview</a>
+</div></header>
+<main class="wrap">
+  <section>
+    <h2>Desktop</h2>
+    <div class="pair">
+      <figure><figcaption><span>Now</span>cjyatesconstruction.co.uk</figcaption><img src="img/compare/before-desktop.webp" alt="Current CJ Yates homepage at desktop width, with the logo showing as a broken image" width="1280" height="800"></figure>
+      <figure class="after"><figcaption><span>Preview</span>new site</figcaption><img src="img/compare/after-desktop.webp" alt="Preview homepage at desktop width" width="1280" height="800"></figure>
+    </div>
+  </section>
+  <section>
+    <h2>iPhone 13</h2>
+    <div class="pair m">
+      <figure><figcaption><span>Now</span></figcaption><img src="img/compare/before-mobile.webp" alt="Current CJ Yates homepage on an iPhone 13" width="780" height="1328" loading="lazy"></figure>
+      <figure class="after"><figcaption><span>Preview</span></figcaption><img src="img/compare/after-mobile.webp" alt="Preview homepage on an iPhone 13" width="780" height="1328" loading="lazy"></figure>
+    </div>
+  </section>
+  <div class="facts">
+    <h2 style="margin-top:28px">What we measured</h2>
+    <div class="tw"><table>
+      <thead><tr><th>Check</th><th>Current homepage</th><th>Preview</th></tr></thead>
+      <tbody>
+        <tr><td>Images that fail to load</td><td>9, including your logo and your 2025 project photos. They are linked over http:// on an https page, so Chrome blocks them</td><td>0</td></tr>
+        <tr><td>Tap-to-call links</td><td>0 (the number is plain text)</td><td>4, plus a call button in the header on every screen</td></tr>
+        <tr><td>Main heading (H1) for Google</td><td>None</td><td>“Conception to completion”, with Braintree and your services in the page title</td></tr>
+        <tr><td>Spelling on the first screens</td><td>“Alll Projects big or small” and “B raintree, Essex based…”</td><td>Checked</td></tr>
+        <tr><td>Your testimonials and project towns</td><td>On separate pages</td><td>On the homepage, quoted word for word</td></tr>
+        <tr><td>Enquiry form</td><td>Name, last name, phone, email and message, all required</td><td>Three taps and a phone number</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Measured with Playwright (Chromium) on 2 December 2026. Results can vary between visits.</p>
+  </div>
+</main>
+<footer class="wrap">Concept preview by Wylie's Websites for C J Yates Construction Ltd (company 07384921). Not affiliated with or published by the company.</footer>
+</body>
+</html>

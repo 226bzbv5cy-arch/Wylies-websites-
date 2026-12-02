@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Before &amp; after | Roman River Trees Ltd preview</title>
+<style>
+@font-face{font-family:'Zilla Slab';font-weight:700;font-display:swap;src:url(assets/fonts/ZillaSlab-700.woff2) format('woff2')}
+@font-face{font-family:'Public Sans';font-weight:400 700;font-display:swap;src:url(assets/fonts/PublicSans-400-700.woff2) format('woff2')}
+:root{--teal:#0b5446;--deep:#0b2a22;--lichen:#e4ece6;--vis:#ff7a1a;--ink2:#4a5f57}
+*{box-sizing:border-box}
+body{margin:0;background:var(--lichen);color:#12261f;font:18px/1.6 "Public Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,44px)}
+header{padding:56px 0 40px}
+h1{font:700 clamp(48px,7vw,100px)/.92 "Zilla Slab",Georgia,serif;color:var(--teal);margin:0}
+header p{max-width:62ch;margin:20px 0 0;color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 24px;border-radius:4px;background:var(--vis);color:#1d0d00;font:700 18px/1 "Zilla Slab",serif;text-decoration:none;margin-top:24px}
+h2{font:700 clamp(30px,3.6vw,46px)/1 "Zilla Slab",serif;color:var(--teal);margin:0 0 22px}
+section{padding:48px 0 8px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pair.m{grid-template-columns:repeat(2,minmax(0,390px));justify-content:center;gap:28px}
+figure{margin:0}
+figcaption{font-weight:700;margin-bottom:10px}
+figure img{width:100%;height:auto;display:block;border-radius:4px;border:1px solid rgba(11,84,70,.2)}
+.facts{background:#fff;border-radius:6px;padding:clamp(20px,4vw,44px);margin:48px 0 0}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:16px;min-width:560px}
+th,td{text-align:left;padding:13px 12px;border-bottom:1px solid rgba(11,84,70,.15);vertical-align:top}
+th{color:var(--ink2)}
+td:first-child{font-weight:700;width:32%}
+.note{color:var(--ink2);font-size:15px;margin-top:16px}
+footer{padding:44px 0 64px;color:var(--ink2);font-size:15px}
+footer a{color:#12261f;font-weight:700}
+@media (max-width:760px){.pair,.pair.m{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Before and after.</h1>
+  <p>The current homepage of romanrivertrees.co.uk next to the preview redesign, captured in the same browser at the same sizes on 2 December 2026: desktop at 1,280 × 800 and an iPhone 13. Each screenshot is the first screen a visitor sees.</p>
+  <a class="btn" href="index.html">Open the preview</a>
+</div></header>
+<main class="wrap">
+  <section><h2>Desktop, 1280px</h2>
+    <div class="pair">
+      <figure><figcaption>Before: romanrivertrees.co.uk</figcaption><img src="img/compare/before-desktop.webp" alt="Current Roman River Trees homepage at desktop width" width="1280" height="800"></figure>
+      <figure><figcaption>After: preview</figcaption><img src="img/compare/after-desktop.webp" alt="Preview redesign at desktop width" width="1280" height="800"></figure>
+    </div></section>
+  <section><h2>Phone, iPhone 13</h2>
+    <div class="pair m">
+      <figure><figcaption>Before</figcaption><img src="img/compare/before-mobile.webp" alt="Current Roman River Trees homepage on an iPhone 13" width="390" height="664" loading="lazy"></figure>
+      <figure><figcaption>After</figcaption><img src="img/compare/after-mobile.webp" alt="Preview redesign on an iPhone 13" width="390" height="664" loading="lazy"></figure>
+    </div></section>
+  <div class="facts">
+    <h2>What we measured</h2>
+    <div class="tw"><table>
+      <thead><tr><th>Check</th><th>Current site</th><th>Preview</th></tr></thead>
+      <tbody>
+        <tr><td>First screen</td><td>Your tree film with no headline or button over it. On a phone: the logo, a blurry close-up of leaves and the cookie banner</td><td>Your name, what you do and where, Get a Free Quote and Call, over your own film</td></tr>
+        <tr><td>Your helmet-camera film</td><td>One 2½-minute video at the top of the page</td><td>Cut into 5 short chapters telling one job start to finish, each playing only when it's on screen</td></tr>
+        <tr><td>Data downloaded in the first 4 seconds</td><td>≈ 9.6 MB on desktop and iPhone (84 requests)</td><td>≈ 0.9 MB desktop, ≈ 1.9 MB iPhone</td></tr>
+        <tr><td>Address in the footer</td><td>6 Valley View, Stanstead CO10 9AR, and “©2021”</td><td>Registered office from Companies House: Unit 3 Upp Hall Farm, Salmons Lane, Colchester CO6 1RY</td></tr>
+        <tr><td>Tap-to-call links on the homepage</td><td>6</td><td>14, plus a Call Gordon button on phones</td></tr>
+        <tr><td>Newest news post</td><td>All posts dated 17 June 2021</td><td>Recent jobs pulled forward onto the homepage</td></tr>
+        <tr><td>Sideways scrolling on iPhone 13</td><td>None</td><td>None</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Measured with Playwright (Chromium) on 2 December 2026. Load figures vary between visits.</p>
+  </div>
+</main>
+<footer class="wrap">
+  <p>Preview design made for Roman River Trees Ltd by Dylan Wylie · Wylie's Websites · <a href="tel:+447546978449">07546 978449</a></p>
+  <p>This is a preview, not the official Roman River Trees Ltd website.</p>
+</footer>
+</body>
+</html>
