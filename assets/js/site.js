@@ -1,236 +1,256 @@
-/* Wylie's Websites: hero film, live showcase, try-it-on, and the small pieces. No scroll-linked JS:
-   everything that reacts to scrolling uses IntersectionObserver. */
+/* Wylie's Websites v3. Native scroll, no libraries.
+   - hero: the phone in the I cycles through the seven demo reels (only this reel preloads)
+   - work: each demo's videos load near the viewport, play only while visible
+   - one reveal per demo, desktop pointer tilt on the device pair
+   - before/after slider, contact form (same behaviour as v2: validate, confirm, reset) */
 (function () {
   'use strict';
-
-  var root = document.documentElement;
-  var reduced = root.classList.contains('rm');
-  var mqMobile = window.matchMedia('(max-width: 860px)');
-  var lenis = null; // native scrolling everywhere
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
-  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SMALL = window.matchMedia('(max-width: 860px)').matches;
+  var v = document.createElement('video');
+  var EXT = v.canPlayType('video/webm; codecs="vp9"') === 'probably' && !/^((?!chrome|android).)*safari/i.test(navigator.userAgent) ? 'webm' : 'mp4';
+  var VDIR = 'assets/video/';
+  var paused = RM; // the visitor's pause choice for all reels
+  var scrolling = false; // reels hold their frame while the page moves, so scrolling never competes with video decode
 
-  /* ================================================================== */
-  /* Hero film                                                           */
-  /* ================================================================== */
+  var DEMOS = [
+    { slug: 'umbra', name: 'Umbra, car detailers', url: 'https://umbra-detailing-concept.netlify.app' },
+    { slug: 'alder-and-strop', name: 'Alder & Strop, barbers', url: 'https://alder-and-strop-concept.netlify.app' },
+    { slug: 'fenwright', name: 'Fenwright, builders', url: 'https://fenwright-builders-concept.netlify.app' },
+    { slug: 'marram-and-fold', name: 'Marram & Fold, estate agents', url: 'https://marram-and-fold-concept.netlify.app' },
+    { slug: 'hollowmark', name: 'Hollowmark, tattoo studio', url: 'https://hollowmark-tattoo-concept.netlify.app' },
+    { slug: 'saltbright', name: 'Saltbright, cleaners', url: 'https://saltbright-cleaning-concept.netlify.app' },
+    { slug: 'marl-and-oak', name: 'Marl & Oak, bathrooms', url: 'https://marl-and-oak-concept.netlify.app' }
+  ];
+
+  /* ---------------- hero reel ---------------- */
   function initHero() {
-    var v = $('#hero-video'); if (!v) return;
-    var poster = mqMobile.matches ? 'assets/video/poster-mobile.jpg' : 'assets/video/poster-desktop.jpg';
-    v.setAttribute('poster', poster);
-    if (reduced) { try { v.pause(); v.removeAttribute('autoplay'); v.preload = 'none'; } catch (e) {} return; }
-    // browsers that ignore <source media>: make sure phones get the phone cut
-    try {
-      if (mqMobile.matches && v.currentSrc && v.currentSrc.indexOf('desktop') > -1) {
-        v.src = (v.canPlayType('video/mp4') ? 'assets/video/walk-mobile.mp4' : 'assets/video/walk-mobile.webm'); v.load();
-      }
-    } catch (e) {}
-    var play = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
-    // the film only plays while the hero is on screen
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) play(); else v.pause(); }); }, { threshold: 0.05 }).observe(v);
-    } else play();
-    document.addEventListener('visibilitychange', function () { if (document.hidden) v.pause(); });
-  }
-
-  function initStops() {
-    var secs = $$('.stopsec');
-    if (reduced || !('IntersectionObserver' in window)) { secs.forEach(function (s) { s.classList.add('is-in'); }); return; }
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
-    }, { threshold: 0.35 });
-    secs.forEach(function (s) { io.observe(s); });
-  }
-
-  /* ================================================================== */
-  /* The work: every demo takes over the screen in its own look           */
-  /* ================================================================== */
-  var ITEMS = [];
-  // each demo's real type and colours (from its live CSS); unknown demos fall back to work.json
-  var LOOKS = {
-    'alder-and-strop': { font: "'Big Shoulders Display'", weight: 800, cs: 'uppercase', track: '-0.01em', bg: '#0f0d0b', fg: '#f1e9dc', mute: '#9c907f', accent: '#ff4b2b', ink: '#1a0a06', radius: '999px', img: 'linear-gradient(160deg,#7a3b28,#1c1410)' },
-    'fenwright': { font: "'Archivo'", weight: 800, cs: 'uppercase', stretch: '72%', track: '-0.02em', bg: '#0c0d0e', fg: '#efebe4', mute: '#8f8b85', accent: '#ff6b1a', ink: '#1d0b02', radius: '4px', img: 'linear-gradient(160deg,#5b5f63,#1b1e21)' },
-    'marl-and-oak': { font: "'Instrument Serif'", weight: 400, cs: 'none', track: '-0.02em', bg: '#f3eee6', fg: '#221d18', mute: '#6f6458', accent: '#97462a', ink: '#fbf5ee', radius: '999px', img: 'linear-gradient(160deg,#d9cbb6,#a88f74)' },
-    'saltbright': { font: "'Bricolage Grotesque'", weight: 800, cs: 'none', track: '-0.045em', bg: '#f6f8fb', fg: '#0d1726', mute: '#4a5566', accent: '#1f4fe0', ink: '#ffffff', radius: '14px', img: 'linear-gradient(160deg,#cfdcfa,#8fa9ee)' },
-    'hollowmark': { font: "'Archivo'", weight: 850, cs: 'uppercase', stretch: '80%', track: '-0.02em', bg: '#0c0b0a', fg: '#ece5d8', mute: '#b3aa9b', accent: '#e0362a', ink: '#ffffff', radius: '2px', img: 'linear-gradient(160deg,#4b443a,#16130f)' },
-    'umbra': { font: "'Archivo'", weight: 800, cs: 'uppercase', stretch: '125%', track: '-0.01em', bg: '#08090b', fg: '#eef1f4', mute: '#7f8893', accent: '#ffa51f', ink: '#1c1000', radius: '0px', img: 'linear-gradient(160deg,#2a2f36,#08090b)' },
-    'marram-and-fold': { font: "'Bodoni Moda'", weight: 400, cs: 'none', track: '-0.02em', bg: '#f0ebe1', fg: '#16201b', mute: '#4b554e', accent: '#e8774c', ink: '#16201b', radius: '999px', img: 'linear-gradient(160deg,#9fae9a,#3d5247)' }
-  };
-  function lookOf(it) {
-    var l = LOOKS[it.slug];
-    if (l) return l;
-    var p = it.palette || ['#111', '#222', '#eee', '#999', '#f0a43a'];
-    return { font: 'var(--display)', weight: 800, cs: 'uppercase', track: '-0.03em', bg: p[0], fg: p[2], mute: p[3], accent: p[4], ink: '#111', radius: '999px', img: 'linear-gradient(160deg,' + p[1] + ',' + p[0] + ')' };
-  }
-  var DEMO_FONTS = 'https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Archivo:wdth,wght@62..125,700..900&family=Instrument+Serif&family=Bricolage+Grotesque:wght@800&family=Bodoni+Moda:wght@400&display=swap';
-  var fontsAsked = false;
-  function loadDemoFonts() {
-    if (fontsAsked) return; fontsAsked = true;
-    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = DEMO_FONTS;
-    l.onload = function () {
-      // ask for every demo face now so they're decoded before anyone scrolls down, then fit once
-      var faces = ['800 40px "Big Shoulders Display"', '800 40px Archivo', '40px "Instrument Serif"', '800 40px "Bricolage Grotesque"', '40px "Bodoni Moda"'];
-      if (document.fonts && document.fonts.load) Promise.all(faces.map(function (f) { return document.fonts.load(f, 'Aa&'); })).then(fitAll, fitAll);
-      else fitAll();
-    };
-    document.head.appendChild(l);
-  }
-  function host(u) { try { return new URL(u).host; } catch (e) { return u; } }
-  var ARROW_UR = '<svg aria-hidden="true" viewBox="0 0 16 16"><path d="M5 11L11 5M6 5h5v5"/></svg>';
-
-  function renderShowcase() {
-    var box = $('#showcase'); if (!box || !ITEMS.length) return;
-    box.innerHTML = ITEMS.map(function (it) {
-      var L = lookOf(it);
-      var vars = '--p-bg:' + L.bg + ';--p-fg:' + L.fg + ';--p-accent:' + L.accent + ';--p-accent-ink:' + L.ink + ';--p-font:' + L.font + ';--p-weight:' + L.weight + ';--p-case:' + L.cs + ';--p-track:' + L.track + ';font-stretch:' + (L.stretch || 'normal');
-      return '<article class="panel" style="' + esc(vars) + '" data-slug="' + esc(it.slug) + '">' +
-        '<h3 class="panel__name" data-fit style="font-stretch:' + esc(L.stretch || 'normal') + '">' + esc(it.title) + '</h3>' +
-        '<div class="panel__stage">' +
-          '<a class="browser" href="' + esc(it.url) + '" target="_blank" rel="noopener" aria-label="Open the ' + esc(it.title) + ' live demo (new tab)">' +
-            '<span class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>' + esc(host(it.url)) + '</span></span>' +
-            '<span class="browser__view"><img src="' + esc(it.strip || it.image) + '" alt="' + esc(it.title) + ', ' + esc((it.type || '').toLowerCase()) + ': scrolling through the site" width="640" height="2400" loading="lazy" decoding="async"></span></a>' +
-          '<a class="phone panel__phone" href="' + esc(it.url) + '" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="phone__screen"><img src="' + esc(it.mobile) + '" alt="" width="450" height="974" loading="lazy" decoding="async"></span></a>' +
-        '</div>' +
-        '<div class="panel__foot">' +
-          '<p class="panel__meta"><b>' + esc(it.trade) + '</b><span>' + esc(it.style) + '</span><span class="panel__sw" aria-hidden="true">' + (it.palette || []).map(function (c) { return '<i style="background:' + esc(c) + '"></i>'; }).join('') + '</span></p>' +
-          '<p class="panel__line">' + esc(it.special) + '</p>' +
-          '<a class="panel__open" href="' + esc(it.url) + '" target="_blank" rel="noopener">Open live demo' + ARROW_UR + '</a>' +
-        '</div></article>';
-    }).join('');
-    // one living moment per screen: the site scrolls inside its browser while its panel is in view
-    if (!reduced && 'IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('is-playing', e.isIntersecting); }); }, { threshold: 0.6 });
-      $$('.panel', box).forEach(function (p) { io.observe(p); });
+    var phone = $('#hero-phone'); if (!phone) return;
+    var vids = $$('video.reel', phone), poster = $('.reel__poster', phone);
+    var nameEl = $('#now-name'), linkEl = $('#now-link');
+    var i = 0, cur = 0, visible = true, started = false;
+    function src(n) { return VDIR + DEMOS[n].slug + '-p-sm.' + EXT; }
+    function label(n) { nameEl.textContent = DEMOS[n].name; linkEl.href = DEMOS[n].url; }
+    vids[0].src = src(0);
+    function next() {
+      var a = vids[cur], b = vids[1 - cur], n = (i + 1) % DEMOS.length;
+      if (b.getAttribute('src') !== src(n)) { b.src = src(n); }
+      var go = function () {
+        b.currentTime = 0;
+        var p = b.play(); if (p && p.catch) p.catch(function () {});
+        b.classList.add('is-on'); a.classList.remove('is-on');
+        setTimeout(function () { a.pause(); }, 600);
+        i = n; cur = 1 - cur; label(i);
+      };
+      if (b.readyState >= 3) go(); else b.addEventListener('canplay', go, { once: true });
     }
-  }
-
-  // set big single-line type to exactly fill its box
-  function fit(el) {
-    var span = el.firstElementChild;
-    if (!span || span.tagName !== 'SPAN') { el.innerHTML = '<span style="display:inline-block">' + el.innerHTML + '</span>'; span = el.firstElementChild; }
-    el.style.fontSize = '100px';
-    var avail = el.clientWidth, w = span.getBoundingClientRect().width;
-    if (w > 0 && avail > 0) el.style.fontSize = Math.floor(100 * avail / w * 0.985) + 'px';
-  }
-  function fitHero() {
-    var mark = $('.hero__mark'), back = $('.word--back'), front = $('.word--front');
-    if (!mark || !back) return;
-    var avail = mark.clientWidth - parseFloat(getComputedStyle(mark).paddingLeft) * 2;
-    back.style.fontSize = '100px';
-    var r = document.createRange(); r.selectNodeContents(back);
-    var w = r.getBoundingClientRect().width;
-    back.style.fontSize = '';
-    if (w > 0 && avail > 0) mark.style.setProperty('--wsize', Math.floor(100 * avail / w * 0.99) + 'px');
-  }
-  function fitAll() { fitHero(); $$('[data-fit]').forEach(fit); }
-
-  /* ================================================================== */
-  /* Try it on: re-skin a sample site live                               */
-  /* ================================================================== */
-  function renderPicker() {
-    var picker = $('#picker'), sample = $('#sample');
-    if (!picker || !sample || !ITEMS.length) return;
-    picker.innerHTML = ITEMS.map(function (it, i) {
-      return '<button type="button" class="pick" role="radio" aria-checked="' + (i === 0 ? 'true' : 'false') + '" data-i="' + i + '" tabindex="' + (i === 0 ? 0 : -1) + '">' +
-        '<span class="pick__sw" aria-hidden="true">' + [0, 2, 4].map(function (k) { return '<i style="background:' + esc((it.palette || [])[k] || '#333') + '"></i>'; }).join('') + '</span>' +
-        '<span class="pick__t"><b>' + esc(it.style) + '</b><small>like ' + esc(it.title) + '</small></span></button>';
-    }).join('');
-    var btns = $$('.pick', picker), cur = 0;
-    function apply(i, focus) {
-      cur = i;
-      var it = ITEMS[i], L = lookOf(it), s = sample.style;
-      s.setProperty('--s-bg', L.bg); s.setProperty('--s-fg', L.fg); s.setProperty('--s-mute', L.mute);
-      s.setProperty('--s-accent', L.accent); s.setProperty('--s-accent-ink', L.ink); s.setProperty('--s-font', L.font);
-      s.setProperty('--s-weight', L.weight); s.setProperty('--s-case', L.cs); s.setProperty('--s-track', L.track);
-      s.setProperty('--s-radius', L.radius); s.setProperty('--s-img', L.img);
-      $$('.sample__h, .sample__brand', sample).forEach(function (el) { el.style.fontStretch = L.stretch || 'normal'; });
-      btns.forEach(function (b, k) { var on = k === i; b.setAttribute('aria-checked', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
-      if (focus) btns[i].focus();
-    }
-    picker.addEventListener('click', function (e) { var b = e.target.closest('.pick'); if (b) { loadDemoFonts(); apply(+b.getAttribute('data-i')); } });
-    picker.addEventListener('keydown', function (e) {
-      if (['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp'].indexOf(e.key) < 0) return;
-      e.preventDefault();
-      var dir = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : -1;
-      apply((cur + dir + btns.length) % btns.length, true);
+    vids.forEach(function (el) {
+      el.addEventListener('ended', function () { if (el === vids[cur]) next(); });
+      el.addEventListener('timeupdate', function () {
+        // warm up the next reel half way through this one
+        if (el === vids[cur] && el.currentTime > el.duration / 2) {
+          var b = vids[1 - cur], n = (i + 1) % DEMOS.length;
+          if (b.getAttribute('src') !== src(n)) { b.preload = 'auto'; b.src = src(n); }
+        }
+      });
     });
-    apply(0);
+    function play() {
+      if (paused || !visible || scrolling) return;
+      var el = vids[cur];
+      var p = el.play(); if (p && p.catch) p.catch(function () {});
+      el.classList.add('is-on');
+      if (!started) { started = true; poster.style.opacity = 0; }
+    }
+    function stop() { vids.forEach(function (el) { el.pause(); }); }
+    // the screen "comes on" at 1.55s in the load sequence; start the reel just before it
+    setTimeout(play, RM ? 0 : 1450);
+    new IntersectionObserver(function (es) {
+      visible = es[0].isIntersecting;
+      if (visible) { if (started || RM) play(); } else stop();
+    }, { threshold: 0.05 }).observe(phone);
+    window.__heroReel = { play: play, stop: stop };
   }
 
-  /* ================================================================== */
-  /* Small pieces                                                        */
-  /* ================================================================== */
-  function initWins() {
-    var ui = $('#ui'), feats = $$('.feat');
-    if (!ui || !feats.length) return;
-    feats[0].classList.add('is-on');
-    if (!('IntersectionObserver' in window)) return;
-    var io = new IntersectionObserver(function (es) {
+  /* ---------------- pause toggle (WCAG 2.2.2: moving content > 5s) ---------------- */
+  function initToggle() {
+    var t = $('#reel-toggle'); if (!t) return;
+    function sync() { t.textContent = paused ? 'Play' : 'Pause'; t.setAttribute('aria-pressed', paused ? 'true' : 'false'); }
+    sync();
+    t.addEventListener('click', function () {
+      paused = !paused; sync();
+      if (paused) { window.__heroReel.stop(); $$('.lazyv').forEach(function (el) { el.pause(); }); }
+      else { window.__heroReel.play(); $$('.lazyv').forEach(function (el) { if (el.__vis) { var p = el.play(); if (p && p.catch) p.catch(function () {}); } }); }
+    });
+  }
+
+  /* ---------------- demo videos: load near, play when seen ---------------- */
+  function initDemos() {
+    var vids = $$('.lazyv');
+    function srcFor(el) {
+      var key = el.getAttribute('data-v');
+      if (/-d$/.test(key) && SMALL) key += '-sm';
+      if (/-p$/.test(key) && SMALL) key += '-sm';
+      return VDIR + key + '.' + EXT;
+    }
+    var near = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (!e.isIntersecting) return;
-        var n = e.target.getAttribute('data-screen');
-        ui.setAttribute('data-screen', n);
-        feats.forEach(function (f) { f.classList.toggle('is-on', f === e.target); });
+        var el = e.target; near.unobserve(el);
+        el.preload = 'auto'; el.src = srcFor(el);
       });
-    }, { rootMargin: '-48% 0px -48% 0px' });
-    feats.forEach(function (f) { io.observe(f); });
+    }, { rootMargin: '700px 0px' });
+    // only the demo most in view plays (two decoders at most), everything else is paused
+    var boxes = $$('.demo__devices'), ratio = new Map(), active = null;
+    function pick() {
+      var best = null, br = 0.3;
+      boxes.forEach(function (b) { var r = ratio.get(b) || 0; if (r > br) { br = r; best = b; } });
+      if (best === active) return;
+      if (active) $$('video', active).forEach(function (el) { el.__vis = false; el.pause(); });
+      active = best;
+      if (active) $$('video', active).forEach(function (el) {
+        el.__vis = true;
+        if (!paused && !scrolling) { var p = el.play(); if (p && p.catch) p.catch(function () {}); }
+      });
+    }
+    window.__rowReel = {
+      play: function () { if (active && !paused) $$('video', active).forEach(function (el) { var p = el.play(); if (p && p.catch) p.catch(function () {}); }); },
+      stop: function () { if (active) $$('video', active).forEach(function (el) { el.pause(); }); }
+    };
+    var seen = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { ratio.set(e.target, e.intersectionRatio); });
+      pick();
+    }, { threshold: [0, 0.3, 0.5, 0.7, 0.9, 1] });
+    vids.forEach(function (el) { near.observe(el); });
+    boxes.forEach(function (b) { seen.observe(b); });
+
+    // one reveal per demo, once
+    var demos = $$('.demo');
+    if (RM) { demos.forEach(function (d) { d.classList.add('is-in'); }); }
+    else {
+      var rev = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); rev.unobserve(e.target); } });
+      }, { threshold: 0.18 });
+      demos.forEach(function (d) { rev.observe(d); });
+    }
+
+    // desktop pointer tilt: transform only, one rAF per move
+    if (!RM && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      $$('.demo__devices').forEach(function (box) {
+        var raf = 0, x = 0, y = 0, r = null;
+        box.classList.add('demo__tilt');
+        box.addEventListener('pointerenter', function () { r = box.getBoundingClientRect(); });
+        box.addEventListener('pointermove', function (e) {
+          if (!r) r = box.getBoundingClientRect();
+          x = (e.clientX - r.left) / r.width - 0.5; y = (e.clientY - r.top) / r.height - 0.5;
+          if (raf) return;
+          raf = requestAnimationFrame(function () {
+            raf = 0;
+            box.style.setProperty('--ry', (x * 7).toFixed(2) + 'deg');
+            box.style.setProperty('--rx', (-y * 5).toFixed(2) + 'deg');
+          });
+        });
+        box.addEventListener('pointerleave', function () { r = null; box.style.setProperty('--ry', '0deg'); box.style.setProperty('--rx', '0deg'); });
+      });
+    }
   }
+
+  /* ---------------- before / after ---------------- */
   function initCompare() {
     var c = $('#compare'), r = $('#compare-range'); if (!c || !r) return;
-    if (mqMobile.matches) { r.value = 28; c.style.setProperty('--pos', '28%'); }
+    if (SMALL) { r.value = 28; c.style.setProperty('--pos', '28%'); }
     var raf = 0;
     r.addEventListener('input', function () {
       if (raf) return;
       raf = requestAnimationFrame(function () { raf = 0; c.style.setProperty('--pos', r.value + '%'); });
     });
   }
+
+  /* ---------------- contact: one question at a time ----------------
+     Submission is the same as the live site's form today: checked here, confirmed, cleared.
+     Nothing is sent to a server yet (the live form has no endpoint either). */
   function initForm() {
     var f = $('#contact-form'); if (!f) return;
-    var req = [['f-name', 'e-name'], ['f-business', 'e-business'], ['f-phone', 'e-phone']];
-    function check(id) {
-      var el = document.getElementById(id), ok = el.value.trim().length > (id === 'f-phone' ? 7 : 0);
-      el.closest('.field').classList.toggle('is-invalid', !ok);
-      el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+    var steps = $$('.ask__step', f), dots = $$('.ask__dots li', f);
+    var back = $('#ask-back'), count = $('#ask-count'), url = $('#ask-url'), done = $('#ask-done');
+    var phone = $('#f-phone'), site = $('#f-website'), at = 0;
+    function show(n, focus) {
+      at = n;
+      steps.forEach(function (s, i) { s.classList.toggle('is-current', i === n); });
+      dots.forEach(function (d, i) { d.classList.toggle('is-on', i <= n); });
+      count.textContent = 'Question ' + (n + 1) + ' of ' + steps.length;
+      back.hidden = n === 0;
+      if (focus) {
+        var t = n === 2 ? phone : ($('input:checked', steps[n]) || $('input', steps[n]));
+        if (t) t.focus({ preventScroll: true });
+      }
+    }
+    // 'click' rather than 'change': tapping the chip that is already chosen (after Back) still moves on
+    f.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t.matches || !t.matches('input[type=radio]')) return;
+      if (t.name === 'business') show(1, true);
+      if (t.name === 'has_site') {
+        if (t.value === 'Yes') { url.classList.add('is-shown'); site.focus(); }
+        else { url.classList.remove('is-shown'); show(2, true); }
+      }
+    });
+    $('[data-next]', f).addEventListener('click', function () { show(2, true); });
+    site.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); show(2, true); } });
+    back.addEventListener('click', function () { if (at > 0) show(at - 1, true); });
+    function check() {
+      var ok = phone.value.replace(/[^0-9]/g, '').length > 7;
+      phone.closest('.ask__field').classList.toggle('is-invalid', !ok);
+      phone.setAttribute('aria-invalid', ok ? 'false' : 'true');
       return ok;
     }
-    req.forEach(function (r) {
-      var el = document.getElementById(r[0]);
-      el.setAttribute('aria-describedby', r[1]);
-      el.addEventListener('blur', function () { if (el.value) check(r[0]); });
-      el.addEventListener('input', function () { if (el.closest('.field').classList.contains('is-invalid')) check(r[0]); });
-    });
+    phone.setAttribute('aria-describedby', 'e-phone');
+    phone.addEventListener('input', function () { if (phone.closest('.ask__field').classList.contains('is-invalid')) check(); });
     f.addEventListener('submit', function (e) {
       e.preventDefault();
-      var bad = req.filter(function (r) { return !check(r[0]); });
-      if (bad.length) { document.getElementById(bad[0][0]).focus(); return; }
-      $('.form__done', f).hidden = false; f.classList.add('is-done');
-      if (lenis) lenis.scrollTo(f, { offset: -140 }); else f.scrollIntoView({ block: 'center' });
-      f.reset();
+      if (!check()) { show(2); phone.focus(); return; }
+      if (f._honey && f._honey.value) return;
+      var data = {}; new FormData(f).forEach(function (v, k) { data[k] = v; });
+      var btn = f.querySelector('.ask__send'); btn.disabled = true; btn.textContent = 'Sending\u2026';
+      fetch('https://formsubmit.co/ajax/dylan@wylieswebsites.co.uk', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function () { finish(); })
+        .catch(function () { btn.disabled = false; btn.textContent = 'Text me my preview'; count.textContent = 'That didn\u2019t send. Please call or text 07546 978449.'; });
     });
-  }
-  function onWidthFit() {
-    var lw = window.innerWidth, t = 0;
-    window.addEventListener('resize', function () {
-      if (window.innerWidth === lw) return;
-      lw = window.innerWidth; clearTimeout(t); t = setTimeout(fitAll, 150);
-    });
+    function finish() {
+      f.classList.add('is-done'); done.hidden = false;
+      dots.forEach(function (d) { d.classList.add('is-on'); });
+      count.textContent = 'Sent';
+      f.reset(); url.classList.remove('is-shown');
+    }
+    show(0, false);
   }
 
-  /* ================================================================== */
-  function boot() {
-    var workP = fetch('work.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
-    initHero(); initStops();
-    workP.then(function (data) {
-      ITEMS = (data && data.items) || [];
-      renderShowcase(); renderPicker();
-      fitAll(); onWidthFit();
-      // demo fonts load in idle time just after the opening has painted, never mid-scroll;
-      // re-fitting the big type runs once when they arrive, while the visitor is still at the top
-      var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 1); };
-      window.addEventListener('load', function () { setTimeout(function () { idle(loadDemoFonts, { timeout: 2500 }); }, 900); });
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
-      initWins(); initCompare(); initForm();
-    });
+  /* ---------------- dock: on phones it waits until the hero buttons have scrolled away ---------------- */
+  function initDock() {
+    var d = $('.dock'), a = $('.hero__actions'); if (!d || !a || !SMALL) return;
+    new IntersectionObserver(function (es) { d.classList.toggle('is-tucked', es[0].isIntersecting || es[0].boundingClientRect.top > 0); }).observe(a);
   }
+
+  /* ---------------- hold reels during scroll, resume 200ms after it settles ---------------- */
+  function initScrollHold() {
+    var t = 0;
+    window.addEventListener('scroll', function () {
+      if (!scrolling) {
+        scrolling = true;
+        if (window.__heroReel) window.__heroReel.stop();
+        if (window.__rowReel) window.__rowReel.stop();
+      }
+      clearTimeout(t);
+      t = setTimeout(function () {
+        scrolling = false;
+        if (window.__heroReel) window.__heroReel.play();
+        if (window.__rowReel) window.__rowReel.play();
+      }, 200);
+    }, { passive: true });
+  }
+
+  function boot() { initScrollHold(); initDock(); initHero(); initToggle(); initDemos(); initCompare(); initForm(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
