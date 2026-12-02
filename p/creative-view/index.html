@@ -11,7 +11,7 @@
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preload" href="assets/fonts/Urbanist-200-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="assets/img/hero-sky.webp" media="(min-width: 821px)">
-<link rel="preload" as="image" href="assets/img/hero-sky-m.webp" media="(max-width: 820px)">
+<link rel="preload" as="image" href="assets/img/f-finished.webp" media="(max-width: 820px)">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
@@ -38,6 +38,12 @@
 
 <!-- HERO: one word edge to edge, the sky set into it -->
 <section class="hero" id="top" aria-labelledby="h1">
+  <!-- phone first screen: their three best real photos, one slow Ken Burns crossfade (transform/opacity only) -->
+  <div class="kb" aria-hidden="true">
+    <img src="assets/img/f-finished.webp" alt="" width="1400" height="1400" fetchpriority="high" decoding="async" style="--n:0;--x:44%">
+    <img src="assets/img/f-sky.webp" alt="" width="1400" height="1400" loading="lazy" decoding="async" style="--n:1;--x:56%">
+    <img src="assets/img/p-bifolds.webp" alt="" width="1399" height="1400" loading="lazy" decoding="async" style="--n:2;--x:40%">
+  </div>
   <div class="hero__word">
     <h1 id="h1" class="hero__h" translate="no"><span class="hero__a">Creative</span> <span class="hero__v">View</span></h1>
     <figure class="hero__ph"><img src="assets/img/f-finished.webp" srcset="assets/img/f-finished-m.webp 1000w, assets/img/f-finished.webp 1400w" sizes="(max-width:820px) 92vw, 40vw" alt="A finished Creative View garden room: rendered walls, anthracite bifold doors and lights in the soffit, at dusk" width="1400" height="1400" fetchpriority="high" decoding="async"></figure>

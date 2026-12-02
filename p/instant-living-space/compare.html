@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Current Site vs Preview | Instant Living Space</title>
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<style>
+@font-face{font-family:"Hedvig Serif";src:url(assets/fonts/HedvigLettersSerif-var.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Hedvig Sans";src:url(assets/fonts/HedvigLettersSans-400.woff2) format("woff2");font-display:swap}
+:root{--paper:#f5f6f3;--char:#22282a;--red:#d4291f;--line:rgba(34,40,42,.14)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--char);font:400 17px/1.6 "Hedvig Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,44px)}
+header{padding:64px 0 40px}
+h1,h2{font-family:"Hedvig Serif",Georgia,serif;font-weight:400;letter-spacing:-.03em;margin:0}
+h1{font-size:clamp(50px,8vw,112px);line-height:.95}
+h2{font-size:clamp(32px,3.6vw,50px);line-height:1;margin-bottom:20px}
+header p{max-width:62ch;color:rgba(34,40,42,.75)}
+.pill{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:99px;background:var(--red);color:#fff;text-decoration:none}
+section{padding:48px 0 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pair.m{grid-template-columns:repeat(2,minmax(0,390px));gap:28px}
+figure{margin:0}
+figcaption{margin-bottom:10px}
+figcaption span{display:inline-block;border-radius:99px;padding:2px 12px;margin-right:8px;background:var(--line)}
+.after figcaption span{background:var(--red);color:#fff}
+figure img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}
+.facts{margin-top:56px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{text-align:left;padding:13px 12px 13px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:rgba(34,40,42,.7);font-weight:400}
+td:first-child{width:32%}
+.note{font-size:14px;color:rgba(34,40,42,.7)}
+footer{padding:48px 0 64px;font-size:14px;color:rgba(34,40,42,.7)}
+@media (max-width:760px){.pair,.pair.m{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>Then and now.</h1>
+  <p>The current homepage of instantlivingspace.co.uk next to the preview, captured in the same browser at the same sizes on 2 December 2026: desktop at 1,280 × 800 and an iPhone 13. Each screenshot is the first screen a visitor sees.</p>
+  <a class="pill" href="index.html">Open the preview</a>
+</header>
+<main class="wrap">
+  <section><h2>Desktop</h2>
+    <div class="pair">
+      <figure><figcaption><span>Now</span>instantlivingspace.co.uk</figcaption><img src="img/compare/before-desktop.webp" alt="Current Instant Living Space homepage at desktop width; the menu runs off the right edge" width="1280" height="800"></figure>
+      <figure class="after"><figcaption><span>Preview</span>new site</figcaption><img src="img/compare/after-desktop.webp" alt="Preview homepage at desktop width" width="1280" height="800"></figure>
+    </div>
+  </section>
+  <section><h2>iPhone 13</h2>
+    <div class="pair m">
+      <figure><figcaption><span>Now</span></figcaption><img src="img/compare/before-mobile.webp" alt="Current Instant Living Space homepage on an iPhone 13, opening on an empty dark box" width="780" height="1328" loading="lazy"></figure>
+      <figure class="after"><figcaption><span>Preview</span></figcaption><img src="img/compare/after-mobile.webp" alt="Preview homepage on an iPhone 13" width="780" height="1328" loading="lazy"></figure>
+    </div>
+  </section>
+  <div class="facts">
+    <h2>What we measured</h2>
+    <div class="tw"><table>
+      <thead><tr><th>Check</th><th>Current homepage</th><th>Preview</th></tr></thead>
+      <tbody>
+        <tr><td>Desktop menu</td><td>Runs off the right edge of the screen (“CLADDI…”) and the red slogan is cut off on the left (“OCALLY BASED…”)</td><td>Fits, with a call button and “Free survey” always on screen</td></tr>
+        <tr><td>First phone screen</td><td>An empty dark-grey box (about a third of the screen), then the logo and the red slogan</td><td>Your cedar garden room, full screen, with your £900 per m² starting price</td></tr>
+        <tr><td>Tap-to-call links</td><td>0</td><td>6</td></tr>
+        <tr><td>Garden room price</td><td>“From just £900 per Square Metre!” only on the Garden Rooms page</td><td>On the first screen, and a planner that works out the “from” price by size</td></tr>
+        <tr><td>Spelling</td><td>“fimishing” and “extensons” on the homepage; “GAREDN ROOMS”, “permision” and “referals” on other pages</td><td>Checked</td></tr>
+        <tr><td>Main heading (H1) for Google</td><td>None</td><td>“Living space, in a matter of weeks.”</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Measured with Playwright (Chromium) on 2 December 2026. Results can vary between visits.</p>
+  </div>
+</main>
+<footer class="wrap">Concept preview by Wylie's Websites for Instant Living Space Ltd (company 08321479). Not affiliated with or published by the company.</footer>
+</body>
+</html>
