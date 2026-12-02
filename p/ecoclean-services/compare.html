@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Before &amp; after | EcoClean Services Ltd preview</title>
+<style>
+@font-face{font-family:'Rubik';font-weight:300 900;font-display:swap;src:url(assets/fonts/Rubik-300-900.woff2) format('woff2')}
+:root{--fresh:#f3f7f4;--moss:#16301f;--spray:#1b9fd6;--ink2:#4b5d52}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fresh);color:var(--moss);font:18px/1.6 "Rubik",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,44px)}
+header{padding:56px 0 40px}
+h1{font:900 clamp(44px,7vw,96px)/.92 "Rubik",sans-serif;letter-spacing:-.04em;margin:0}
+header p{max-width:62ch;margin:20px 0 0;color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 26px;border-radius:999px;background:var(--spray);color:#04273a;font-weight:600;text-decoration:none;margin-top:24px}
+h2{font:800 clamp(28px,3.4vw,42px)/1 "Rubik",sans-serif;letter-spacing:-.03em;margin:0 0 22px}
+section{padding:48px 0 8px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pair.m{grid-template-columns:repeat(2,minmax(0,390px));justify-content:center;gap:28px}
+figure{margin:0}
+figcaption{font-weight:600;margin-bottom:10px}
+figure img{width:100%;height:auto;display:block;border-radius:18px;border:2px solid rgba(22,48,31,.15)}
+.facts{background:#fff;border-radius:26px;padding:clamp(20px,4vw,44px);margin:48px 0 0}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:16px;min-width:560px}
+th,td{text-align:left;padding:13px 12px;border-bottom:2px solid var(--fresh);vertical-align:top}
+th{font-weight:600;color:var(--ink2)}
+td:first-child{font-weight:700;width:32%}
+.note{color:var(--ink2);font-size:15px;margin-top:16px}
+footer{padding:44px 0 64px;color:var(--ink2);font-size:15px}
+footer a{color:var(--moss);font-weight:700}
+@media (max-width:760px){.pair,.pair.m{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Before and after.</h1>
+  <p>The current homepage of ecocleanonline.co.uk next to the preview redesign, captured in the same browser at the same sizes on 2 December 2026: desktop at 1,280 × 800 and an iPhone 13. Each screenshot is the first screen a visitor sees.</p>
+  <a class="btn" href="index.html">Open the preview</a>
+</div></header>
+<main class="wrap">
+  <section><h2>Desktop, 1280px</h2>
+    <div class="pair">
+      <figure><figcaption>Before: ecocleanonline.co.uk</figcaption><img src="img/compare/before-desktop.webp" alt="Current EcoClean homepage at desktop width: an empty dark block" width="1280" height="800"></figure>
+      <figure><figcaption>After: preview</figcaption><img src="img/compare/after-desktop.webp" alt="Preview redesign at desktop width" width="1280" height="800"></figure>
+    </div></section>
+  <section><h2>Phone, iPhone 13</h2>
+    <div class="pair m">
+      <figure><figcaption>Before</figcaption><img src="img/compare/before-mobile.webp" alt="Current EcoClean homepage on an iPhone 13" width="390" height="664" loading="lazy"></figure>
+      <figure><figcaption>After</figcaption><img src="img/compare/after-mobile.webp" alt="Preview redesign on an iPhone 13" width="390" height="664" loading="lazy"></figure>
+    </div></section>
+  <div class="facts">
+    <h2>What we measured</h2>
+    <div class="tw"><table>
+      <thead><tr><th>Check</th><th>Current site</th><th>Preview</th></tr></thead>
+      <tbody>
+        <tr><td>First desktop screen</td><td>An empty dark-grey block with Call Now and Request A Call Back buttons; your headline starts below it</td><td>Your own cleaned patio, washed clean stripe by stripe as you scroll, beside your headline</td></tr>
+        <tr><td>Banner image</td><td>The theme's banner image (hero.jpg) returned 404 Not Found on our phone load</td><td>Every image loads (0 broken)</td></tr>
+        <tr><td>Logo in the desktop header</td><td>None visible, only a small house icon</td><td>Your logo, top left, on every screen</td></tr>
+        <tr><td>Main headings (H1) on the homepage</td><td>2: “Home” and your headline</td><td>1: your headline</td></tr>
+        <tr><td>Data downloaded in the first 4 seconds on iPhone</td><td>≈ 6.2 MB (90 requests)</td><td>≈ 0.4 MB (9 requests)</td></tr>
+        <tr><td>Bin plan prices</td><td>On a separate Braintree page as 7 plan cards</td><td>Tap your bins and the matching plan and price appear</td></tr>
+        <tr><td>Quote request</td><td>Long forms, split by service</td><td>One question at a time: what, where, then a phone number</td></tr>
+        <tr><td>Sideways scrolling on iPhone 13</td><td>None</td><td>None</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Measured with Playwright (Chromium) on 2 December 2026. Load figures vary between visits.</p>
+  </div>
+</main>
+<footer class="wrap">
+  <p>Preview design made for EcoClean Services Ltd by Dylan Wylie · Wylie's Websites · <a href="tel:+447546978449">07546 978449</a></p>
+  <p>This is a preview, not the official EcoClean Services Ltd website.</p>
+</footer>
+</body>
+</html>

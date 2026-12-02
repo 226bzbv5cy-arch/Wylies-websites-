@@ -13,6 +13,36 @@
   sheet.addEventListener('click', function (e) { if (e.target.tagName === 'A') setMenu(false); });
   d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheet.hidden) { setMenu(false); btn.focus(); } });
 
+
+  /* From frame to daylight: a pinned strip that moves on one pane per scroll step.
+     Discrete steps with eased transform transitions (no scroll-scrubbing). Without JS,
+     or with reduced motion, it stays a native swipe strip. */
+  var light = d.getElementById('light');
+  var rm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (light && 'IntersectionObserver' in window && !rm.matches) {
+    var track = light.querySelector('.light__track'), panes = light.querySelectorAll('.pane'),
+        day = light.querySelector('.light__day'), bars = light.querySelectorAll('.light__bars i'),
+        last = panes.length - 1, step = 0, xs = [];
+    light.classList.add('is-live');
+    function measure() {
+      var max = Math.max(0, track.scrollWidth - d.documentElement.clientWidth), g = panes[0].offsetLeft;
+      xs = [].map.call(panes, function (p) { return Math.min(max, Math.max(0, p.offsetLeft - g)); });
+      apply();
+    }
+    function apply() {
+      track.style.transform = 'translate3d(' + (-xs[step] || 0) + 'px,0,0)';
+      day.style.transform = 'translate3d(0,' + (-100 + 100 * step / last) + '%,0)';
+      for (var i = 0; i < panes.length; i++) panes[i].classList.toggle('is-dim', i > 0 && i < step);
+      for (var j = 0; j < bars.length; j++) bars[j].classList.toggle('is-on', j <= step);
+    }
+    var lio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { step = +e.target.getAttribute('data-step'); apply(); } });
+    }, { rootMargin: '-50% 0px -50% 0px' });
+    light.querySelectorAll('.light__steps i').forEach(function (s) { lio.observe(s); });
+    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(measure, 150); });
+    measure();
+  }
+
   /* conservatory styles in plan view (house wall at the top) */
   var S = {
     victorian: { t: 'Victorian', p: 'One of the most popular styles: a bay front, a pitched roof and an ornate ridge. The faceted corners give it soft lines, and it suits most homes.',

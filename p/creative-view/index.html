@@ -10,7 +10,8 @@
 <link rel="icon" href="assets/img/favicon.png">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preload" href="assets/fonts/Urbanist-200-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="assets/img/hero-sky.webp" imagesrcset="assets/img/hero-sky-m.webp 900w, assets/img/hero-sky.webp 2000w" imagesizes="100vw">
+<link rel="preload" as="image" href="assets/img/hero-sky.webp" media="(min-width: 821px)">
+<link rel="preload" as="image" href="assets/img/hero-sky-m.webp" media="(max-width: 820px)">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
@@ -37,17 +38,23 @@
 
 <!-- HERO: one word edge to edge, the sky set into it -->
 <section class="hero" id="top" aria-labelledby="h1">
-  <h1 id="h1" class="hero__h" translate="no"><span class="hero__a">Creative</span> <span class="hero__v">View</span></h1>
+  <div class="hero__word">
+    <h1 id="h1" class="hero__h" translate="no"><span class="hero__a">Creative</span> <span class="hero__v">View</span></h1>
+    <figure class="hero__ph"><img src="assets/img/f-finished.webp" srcset="assets/img/f-finished-m.webp 1000w, assets/img/f-finished.webp 1400w" sizes="(max-width:820px) 92vw, 40vw" alt="A finished Creative View garden room: rendered walls, anthracite bifold doors and lights in the soffit, at dusk" width="1400" height="1400" fetchpriority="high" decoding="async"></figure>
+  </div>
   <p class="hero__c hero__c--tl">Conservatories, orangeries, windows and doors</p>
   <p class="hero__c hero__c--tr">Showroom on Gorse Lane, Clacton</p>
-  <p class="hero__c hero__c--bl">Family run, over 30 years in home improvements</p>
-  <p class="hero__c hero__c--br">HIP approved: your deposit and work protected</p>
+  <div class="hero__low">
+    <p class="hero__c hero__c--bl">Family run, over 30 years in home improvements</p>
+    <p class="hero__c hero__c--br">HIP approved: your deposit and work protected</p>
+  </div>
 </section>
 
 <!-- FROM FRAME TO DAYLIGHT: pinned horizontal strip, the room fills with light -->
 <section class="light" id="light" aria-labelledby="light-h">
   <div class="light__stick">
     <div class="light__day" aria-hidden="true"></div>
+    <p class="light__where" aria-hidden="true"><span>From frame to daylight</span><b class="light__bars"><i class="is-on"></i><i></i><i></i><i></i><i></i><i></i><i></i></b></p>
     <ol class="light__track">
       <li class="pane pane--txt">
         <h2 id="light-h">From frame to daylight.</h2>
@@ -62,6 +69,7 @@
       <li class="pane"><img src="assets/img/f-sky.webp" srcset="assets/img/f-sky-m.webp 1000w, assets/img/f-sky.webp 1400w" sizes="(max-width:760px) 84vw, 46vw" alt="Looking up through a roof lantern at blue sky and clouds" width="1400" height="1400" loading="lazy" decoding="async"><p>And the sky overhead.</p></li>
     </ol>
   </div>
+  <div class="light__steps" aria-hidden="true"><i data-step="0"></i><i data-step="1"></i><i data-step="2"></i><i data-step="3"></i><i data-step="4"></i><i data-step="5"></i><i data-step="6"></i></div>
 </section>
 
 <!-- STYLES: plan-view picker -->
@@ -145,9 +153,9 @@
 <!-- REVIEWS -->
 <section class="rev" aria-labelledby="rev-h">
   <h2 id="rev-h" class="rev__h">What customers wrote</h2>
-  <blockquote class="rev__a"><p>“Had a new roof fitted just a month ago on our conservatory really pleased. … Already we have noticed the difference in respect of light and warmth we can now use it as another room.”</p><footer>Conservatory roof customer, from their testimonials page</footer></blockquote>
-  <blockquote class="rev__b"><p>“From our visit to the showroom to the work being completed we have been impressed. … The two fitters were efficient, tidy and very polite.”</p><footer>Replacement windows customer</footer></blockquote>
-  <blockquote class="rev__c"><p>“Friendly and professional service, finished to a really high standard. Really pleased with everything.”</p><footer>Customer review</footer></blockquote>
+  <blockquote class="rev__a"><p>“Had a new roof fitted just a month ago on our conservatory really pleased. … Already we have noticed the difference in respect of light and warmth we can now use it as another room.”</p><footer>Conservatory roof customer, creativeviewclacton.co.uk testimonials</footer></blockquote>
+  <blockquote class="rev__b"><p>“From our visit to the showroom to the work being completed we have been impressed. … The two fitters were efficient, tidy and very polite.”</p><footer>Replacement windows customer, creativeviewclacton.co.uk testimonials</footer></blockquote>
+  <blockquote class="rev__c"><p>“Friendly and professional service, finished to a really high standard. Really pleased with everything.”</p><footer>Customer, creativeviewclacton.co.uk testimonials</footer></blockquote>
 </section>
 
 <!-- SHOWROOM + QUOTE -->

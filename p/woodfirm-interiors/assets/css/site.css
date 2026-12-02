@@ -31,14 +31,15 @@ svg{width:1em;height:1em}
 
 /* ---------- rail (desktop) / bar (phone) ---------- */
 .rail{position:fixed;z-index:40;left:0;top:0;bottom:0;width:var(--rail);background:var(--paper);border-right:1px solid var(--line2);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 0}
-.rail__logo{display:block;flex:none;width:40px;height:206px;position:relative}
-.rail__logo img{position:absolute;width:206px;max-width:none;height:auto;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-90deg)}
+.rail__logo{display:flex;flex:none;align-items:baseline;gap:10px;writing-mode:vertical-rl;transform:rotate(180deg);text-decoration:none;color:var(--ink);padding:0 10px}
+.rail__logo b{font:900 26px/1 var(--d);letter-spacing:-.045em}
+.rail__logo span{font:500 11px/1 var(--m);letter-spacing:.04em;color:var(--acc)}
 .rail__nav{display:flex;flex-direction:column;align-items:center;gap:26px}
-.rail__nav a{writing-mode:vertical-rl;transform:rotate(180deg);font:500 13px/1 var(--m);letter-spacing:.06em;text-decoration:none;color:var(--ink2);padding:6px 4px;position:relative}
-.rail__nav a::after{content:"";position:absolute;left:-6px;top:0;bottom:0;width:2px;background:var(--acc);transform:scaleY(0);transform-origin:bottom;transition:transform .3s var(--ease)}
+.rail__nav a{writing-mode:vertical-rl;transform:rotate(180deg);font:500 13px/1 var(--m);letter-spacing:.06em;text-decoration:none;color:var(--ink2);padding:6px 16px;position:relative}
+.rail__nav a::after{content:"";position:absolute;left:6px;top:0;bottom:0;width:2px;background:var(--acc);transform:scaleY(0);transform-origin:bottom;transition:transform .3s var(--ease)}
 .rail__nav a:hover,.rail__nav a.is-on{color:var(--ink)}
 .rail__nav a:hover::after,.rail__nav a.is-on::after{transform:scaleY(1)}
-.rail__tel{display:flex;flex-direction:column;align-items:center;gap:12px;text-decoration:none;font:600 13px/1 var(--m)}
+.rail__tel{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:44px;min-height:44px;justify-content:center;text-decoration:none;font:600 13px/1 var(--m)}
 .rail__tel span{writing-mode:vertical-rl;transform:rotate(180deg)}
 .rail__tel svg{width:22px;height:22px;color:var(--acc)}
 .rail__menu{display:none}
@@ -55,7 +56,7 @@ main,.ftr{margin-left:var(--rail)}
 .rise__in img{width:100%;height:100%;object-fit:cover;object-position:58% 50%;animation:drift 18s 1.4s ease-in-out infinite alternate;will-change:transform}
 @keyframes riseIn{from{transform:translateY(100%)}to{transform:none}}
 @keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.1) translate(-1.5%,1%)}}
-.hero__draw{position:absolute;width:52%;height:auto;left:-34%;bottom:4%;color:var(--ink);opacity:.6;z-index:-1;animation:fadeIn 1.4s .8s both}
+.hero__draw{position:absolute;width:44%;height:auto;left:-30%;top:9%;color:var(--ink);opacity:.6;z-index:-1;animation:fadeIn 1.4s .8s both}
 @keyframes fadeIn{from{opacity:0}}
 .hero__ph figcaption{margin-top:10px;color:var(--ink2);padding-right:var(--g)}
 .hero__foot{grid-column:1/13;grid-row:3;display:grid;grid-template-columns:1.1fr auto auto;align-items:end;gap:28px;position:relative;z-index:3;padding-top:20px;border-top:1px solid var(--line2)}
@@ -64,7 +65,7 @@ main,.ftr{margin-left:var(--rail)}
 .dim::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid var(--acc)}
 .hero__cta{display:flex;gap:10px;flex-wrap:wrap}
 .badges{list-style:none;margin:0;padding:0;display:flex;gap:16px;align-items:center}
-.badges img{height:46px;width:auto;mix-blend-mode:multiply}
+.badges img{height:46px;width:auto}
 
 /* ---------- build (sticky story) ---------- */
 .build{position:relative;height:500vh;background:var(--ink);color:var(--paper)}
@@ -172,7 +173,7 @@ main,.ftr{margin-left:var(--rail)}
 .visit h2{font:900 clamp(48px,6.8vw,116px)/.86 var(--d);letter-spacing:-.05em;margin-bottom:20px}
 .visit__l>p{color:var(--ink2);max-width:40ch}
 .visit__tel{display:flex;flex-direction:column;margin:28px 0 18px!important}
-.visit__tel a{font:800 clamp(30px,3.4vw,52px)/1.08 var(--d);letter-spacing:-.035em;text-decoration:none;color:var(--ink)}
+.visit__tel a{padding:6px 0;font:800 clamp(30px,3.4vw,52px)/1.08 var(--d);letter-spacing:-.035em;text-decoration:none;color:var(--ink)}
 .visit__tel a:hover{color:var(--acc)}
 .visit__addr{color:var(--ink2);margin-bottom:28px!important}
 .towns{list-style:none;margin:0 0 28px;padding:0;display:flex;flex-wrap:wrap;gap:0 14px;font:700 19px/1.6 var(--d)}
@@ -251,7 +252,7 @@ main,.ftr{margin-left:var(--rail)}
 .ftr__tb p{font-size:15px;color:rgba(239,236,228,.82)}
 .ftr__tb a{color:var(--paper)}
 .ftr__priv{padding:18px var(--g);border-bottom:1px solid rgba(239,236,228,.22);font-size:14px}
-.ftr__priv summary{cursor:pointer;font-weight:600;min-height:32px}
+.ftr__priv summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 .ftr__priv p{margin-top:8px;color:rgba(239,236,228,.8);max-width:80ch}
 .ftr__pv{padding:22px var(--g) 0;font-size:14px;color:rgba(239,236,228,.75)}
 .ftr__pv a{color:var(--paper);font-weight:600}
@@ -261,8 +262,9 @@ main,.ftr{margin-left:var(--rail)}
 @media (max-width:1000px){
   :root{--rail:0px}
   .rail{right:0;bottom:auto;width:auto;height:60px;flex-direction:row;padding:0 12px 0 16px;border-right:0;border-bottom:1px solid var(--line2)}
-  .rail__logo{width:150px;height:auto}
-  .rail__logo img{position:static;width:150px;transform:none}
+  .rail__logo{writing-mode:horizontal-tb;transform:none;padding:0;min-height:44px;align-items:center}
+  .rail__logo b{font-size:23px}
+  .rail__logo span{font-size:10.5px;padding-top:4px}
   .rail__tel{display:none}
   .rail__menu{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;font:500 13px/1 var(--m);color:var(--ink);background:transparent;border:1.5px solid var(--ink);cursor:pointer}
   .rail__nav{position:fixed;top:60px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--paper);border-bottom:1.5px solid var(--ink);transform:translateY(-110%);visibility:hidden;transition:transform .35s var(--ease),visibility 0s .35s;z-index:-1}
@@ -325,9 +327,14 @@ main,.ftr{margin-left:var(--rail)}
   .build__caps li{opacity:1;transform:none;margin-bottom:28px}
   .ruler,.build__steps{display:none}
 }
-@media (min-width:1001px) and (max-height:860px){.rail__nav{gap:16px}.rail__nav a{font-size:12px}.rail__tel span{display:none}}
+@media (min-width:1001px) and (max-height:980px){.rail__nav{gap:10px}.rail__nav a{font-size:12px}.rail__tel span{display:none}}
+@media (min-width:1001px) and (max-height:760px){.rail__logo span{display:none}}
 
 html{-webkit-tap-highlight-color:rgba(169,86,29,.18)}
 a,button,label{touch-action:manipulation}
 h1,h2,h3{text-wrap:balance}
 section[id]{scroll-margin-top:70px}
+
+/* review fixes: 44px hit areas on inline contact links without moving the layout */
+.visit__addr a,.ftr__tb p a,.ftr__pv a{display:inline-block;padding:14px 0;margin:-14px 0}
+.mono.visit__addr{line-height:1.6}
