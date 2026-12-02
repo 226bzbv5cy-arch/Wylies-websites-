@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Before &amp; after | Woodfirm Interiors Ltd preview</title>
+<style>
+@font-face{font-family:'Epilogue';font-weight:400 900;font-display:swap;src:url(assets/fonts/Epilogue-400-900.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:400;font-display:swap;src:url(assets/fonts/IBMPlexMono-400.woff2) format('woff2')}
+:root{--paper:#efece4;--ink:#0d1747;--ink2:#454c68;--acc:#a9561d;--line:rgba(13,23,71,.18)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Epilogue",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,44px)}
+header{padding:56px 0 40px;border-bottom:2px solid var(--ink)}
+h1{font:900 clamp(44px,7vw,96px)/.88 "Epilogue",sans-serif;letter-spacing:-.05em;margin:0}
+header p{max-width:62ch;margin:20px 0 0;color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;background:var(--ink);color:var(--paper);font-weight:700;text-decoration:none;margin-top:24px}
+h2{font:900 clamp(28px,3.6vw,44px)/1 "Epilogue",sans-serif;letter-spacing:-.04em;margin:0 0 22px}
+section{padding:56px 0 8px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pair.m{grid-template-columns:repeat(2,minmax(0,390px));justify-content:center;gap:28px}
+figure{margin:0}
+figcaption{font:400 14px/1.2 "IBM Plex Mono",monospace;margin-bottom:10px;display:flex;gap:10px;align-items:center}
+figcaption b{padding:6px 10px;background:var(--line);font-weight:400}
+.after figcaption b{background:var(--acc);color:#fff}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.facts{border:1.5px solid var(--ink);padding:clamp(20px,4vw,44px);margin:48px 0 0}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:16px;min-width:560px}
+th,td{text-align:left;padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:400 13px/1.2 "IBM Plex Mono",monospace;color:var(--ink2)}
+td:first-child{font-weight:700;width:34%}
+.note{color:var(--ink2);font-size:14px;margin-top:16px}
+footer{padding:44px 0 64px;color:var(--ink2);font-size:14px}
+footer a{color:var(--ink);font-weight:700}
+@media (max-width:760px){.pair,.pair.m{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Before and after.</h1>
+    <p>The current homepage of woodfirminteriors.co.uk next to the preview redesign, captured in the same browser at the same sizes on 2 December 2026: desktop at 1,280 × 800 and an iPhone 13. Each screenshot is the first screen a visitor sees.</p>
+    <a class="btn" href="index.html">Open the preview</a>
+  </div>
+</header>
+<main class="wrap">
+  <section>
+    <h2>Desktop, 1280px</h2>
+    <div class="pair">
+      <figure><figcaption><b>Before</b> woodfirminteriors.co.uk</figcaption><img src="img/compare/before-desktop.webp" alt="Current Woodfirm Interiors homepage at desktop width" width="1280" height="800"></figure>
+      <figure class="after"><figcaption><b>After</b> preview</figcaption><img src="img/compare/after-desktop.webp" alt="Preview redesign at desktop width" width="1280" height="800"></figure>
+    </div>
+  </section>
+  <section>
+    <h2>Phone, iPhone 13</h2>
+    <div class="pair m">
+      <figure><figcaption><b>Before</b></figcaption><img src="img/compare/before-mobile.webp" alt="Current Woodfirm Interiors homepage on an iPhone 13" width="390" height="664" loading="lazy"></figure>
+      <figure class="after"><figcaption><b>After</b></figcaption><img src="img/compare/after-mobile.webp" alt="Preview redesign on an iPhone 13" width="390" height="664" loading="lazy"></figure>
+    </div>
+  </section>
+  <div class="facts">
+    <h2>What we measured</h2>
+    <div class="tw"><table>
+      <thead><tr><th>Check</th><th>Current site</th><th>Preview</th></tr></thead>
+      <tbody>
+        <tr><td>Page width on an iPhone 13 (390px screen)</td><td>449px, so the page slides sideways</td><td>390px, no sideways scrolling</td></tr>
+        <tr><td>JavaScript errors on load</td><td>1 on every load, desktop and phone (“$ is not defined”)</td><td>0</td></tr>
+        <tr><td>Logo and FMB badge</td><td>Both showed as broken images in our 1 December check; both loaded on 2 December</td><td>Served with the page</td></tr>
+        <tr><td>Photos on the first screen</td><td>Slider images of rooms that don't appear anywhere in your own gallery</td><td>Your own rear extension with bifolds, full height</td></tr>
+        <tr><td>First phone screen</td><td>About a third covered by the cookie banner</td><td>No banner needed: no tracking cookies, map loads only on tap</td></tr>
+        <tr><td>Tap-to-call links on the whole homepage</td><td>4</td><td>8, plus a Call button that stays on screen on phones</td></tr>
+        <tr><td>Data downloaded in the first 4 seconds</td><td>≈ 6.8 MB desktop, ≈ 7.0 MB iPhone (68 requests)</td><td>≈ 0.5 MB desktop, ≈ 1.1 MB iPhone (15 requests)</td></tr>
+        <tr><td>Years of experience quoted</td><td>“40 years” on the homepage, “36 years” on the kitchens, bathrooms, extensions and building services pages</td><td>40 years, as on your homepage (worth confirming)</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Measured with Playwright (Chromium) on 2 December 2026, plus our earlier check on 1 December. Load figures vary between visits.</p>
+  </div>
+</main>
+<footer class="wrap">
+  <p>Preview design made for Woodfirm Interiors Ltd by Dylan Wylie · Wylie's Websites · <a href="tel:+447546978449">07546 978449</a></p>
+  <p>This is a preview, not the official Woodfirm Interiors Ltd website.</p>
+</footer>
+</body>
+</html>
