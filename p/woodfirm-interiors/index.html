@@ -196,28 +196,45 @@
       <button class="map__btn" type="button" id="map-btn">Tap to load the map<span class="mono">Loads Google Maps, which may set cookies</span></button>
     </div>
   </div>
-  <form class="qf" id="qf" novalidate>
-    <fieldset class="qf__job">
-      <legend>What's the job?</legend>
-      <div class="chips">
-        <label><input type="radio" name="job" value="Kitchen" checked><span>Kitchen</span></label>
+  <form class="qx" id="qf" data-qflow novalidate>
+    <div class="qx__top"><div class="qx__dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i></div><p class="qx__count" aria-live="polite">Step 1 of 3</p></div>
+    <fieldset class="qx__step is-on" data-step="0">
+      <legend class="qx__q" tabindex="-1">What do you need done?</legend>
+      <div class="qx__chips">
+        <label><input type="radio" name="job" value="Kitchen"><span>Kitchen</span></label>
         <label><input type="radio" name="job" value="Bathroom"><span>Bathroom</span></label>
         <label><input type="radio" name="job" value="Extension"><span>Extension</span></label>
         <label><input type="radio" name="job" value="Renovation"><span>Renovation</span></label>
         <label><input type="radio" name="job" value="Loft or garage conversion"><span>Loft or garage</span></label>
-        <label><input type="radio" name="job" value="Building work"><span>Other building work</span></label>
+        <label><input type="radio" name="job" value="Other building work"><span>Other building work</span></label>
       </div>
     </fieldset>
-    <div class="qf__f"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required><small>Please add your name.</small></div>
-    <div class="qf__f"><label for="f-tel">Phone</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required><small>Please add a phone number we can call.</small></div>
-    <div class="qf__f"><label for="f-pc">Postcode</label><input id="f-pc" name="postcode" autocomplete="postal-code" required><small>Please add a UK postcode, e.g. CO14 8RA.</small></div>
-    <div class="qf__f"><label for="f-msg">Tell us a little <i>(optional)</i></label><textarea id="f-msg" name="msg" rows="3"></textarea></div>
-    <button class="btn btn--full" type="submit">Request a home visit <svg aria-hidden="true"><use href="#i-ar"/></svg></button>
-    <p class="qf__c">We'll only use your details to reply to this enquiry. See our <a href="#privacy">privacy policy</a>.</p>
-    <div class="qf__done" id="qf-done" hidden tabindex="-1">
-      <p><b>Thanks, that's with Woodfirm.</b></p>
-      <p>This is a preview — on your live site, enquiries like this land straight in your inbox.</p>
+    <fieldset class="qx__step" data-step="1">
+      <legend class="qx__q" tabindex="-1">Where's the house?</legend>
+      <div class="qx__chips">
+        <label><input type="radio" name="town" value="Walton-on-the-Naze"><span>Walton</span></label>
+        <label><input type="radio" name="town" value="Frinton-on-Sea"><span>Frinton</span></label>
+        <label><input type="radio" name="town" value="Clacton-on-Sea"><span>Clacton</span></label>
+        <label><input type="radio" name="town" value="Great Bentley"><span>Great Bentley</span></label>
+        <label><input type="radio" name="town" value="Harwich"><span>Harwich</span></label>
+        <label><input type="radio" name="town" value="Colchester"><span>Colchester</span></label>
+        <label><input type="radio" name="town" value="Elsewhere in North Essex"><span>Somewhere else</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="qx__step" data-step="2">
+      <legend class="qx__q" tabindex="-1">Where do we text you to book the visit?</legend>
+      <div class="qx__f"><label for="f-tel">Mobile number</label><input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 07700 900123" required><small>Enter a UK phone number, e.g. 07700 900123.</small></div>
+      <div class="qx__f"><label for="f-name">Your name <i>(optional)</i></label><input id="f-name" name="name" autocomplete="name" placeholder="e.g. Sam"></div>
+      <button class="btn btn--full" type="submit">Text Me About a Visit <svg aria-hidden="true"><use href="#i-ar"/></svg></button>
+      <p class="qf__c">We'll only use your details to reply to this enquiry. See our <a href="#privacy">privacy policy</a>.</p>
+    </fieldset>
+    <div class="qx__step qx__done" data-step="3" hidden>
+      <svg class="qx__tick" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 25l7 7 13-15" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="square"/></svg>
+      <p class="qx__q" tabindex="-1">Done. That's with Woodfirm.</p>
+      <p>Next, Woodfirm text you back to arrange a home visit, measure up, then send a detailed, no-obligation quote.</p>
+      <p class="qx__pv">This is a preview — on your live site, enquiries like this land straight in your inbox.</p>
     </div>
+    <div class="qx__nav"><button class="qx__back" type="button" hidden>Back</button><a class="qx__call" href="tel:+441255852172"><svg aria-hidden="true"><use href="#i-ph"/></svg>Call 01255 852 172</a></div>
   </form>
 </section>
 </main>
@@ -244,5 +261,6 @@
 </nav>
 
 <script src="assets/js/site.js" defer></script>
+<script src="assets/js/qflow.js" defer></script>
 </body>
 </html>

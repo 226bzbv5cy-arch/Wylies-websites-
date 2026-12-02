@@ -106,23 +106,4 @@
     mbtn.replaceWith(f);
   });
 
-  /* quote form: client-side only */
-  var form = d.getElementById('qf'), done = d.getElementById('qf-done');
-  var rules = {
-    'f-name': function (v) { return v.trim().length > 1; },
-    'f-tel': function (v) { return v.replace(/[^\d]/g, '').length >= 10; },
-    'f-pc': function (v) { return /^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i.test(v.trim()); }
-  };
-  function check(id) { var el = d.getElementById(id), ok = rules[id](el.value); el.parentNode.classList.toggle('bad', !ok); el.setAttribute('aria-invalid', !ok); return ok; }
-  Object.keys(rules).forEach(function (id) {
-    var el = d.getElementById(id);
-    el.addEventListener('input', function () { if (el.parentNode.classList.contains('bad')) check(id); });
-  });
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var bad = Object.keys(rules).filter(function (id) { return !check(id); });
-    if (bad.length) { d.getElementById(bad[0]).focus(); return; }
-    done.hidden = false; done.focus();
-    form.querySelector('button[type=submit]').disabled = true;
-  });
 })();
