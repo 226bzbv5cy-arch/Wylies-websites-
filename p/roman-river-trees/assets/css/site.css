@@ -227,3 +227,4 @@ body:not(.in-job) .index{opacity:0;pointer-events:none}
 .real__v{width:100%;aspect-ratio:16/9;background:#000;border-radius:4px;object-fit:cover}
 @media (max-width:760px){.real{grid-template-columns:1fr}.real__v{aspect-ratio:3/4}}
 .index{display:none!important}
+@media (max-width:760px){.real__v{aspect-ratio:auto;object-fit:contain}}
