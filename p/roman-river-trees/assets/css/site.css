@@ -219,3 +219,5 @@ body:not(.in-job) .index{opacity:0;pointer-events:none}
 .ch h2{font:700 clamp(36px,5vw,76px)/.95 var(--d);color:#fff;margin:0 0 10px}
 .ch__t>p:last-child{color:rgba(255,255,255,.85);margin:0}
 .chs__note{position:relative;z-index:2;margin:0;padding:10px var(--g);font-size:11px;color:rgba(255,255,255,.6);background:#050d0a}
+.ch h1{font:700 clamp(44px,6.4vw,104px)/.92 var(--d);color:#fff;margin:0 0 12px}
+.ch .sc__cta{margin-top:18px}
