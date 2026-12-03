@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Before &amp; after | J &amp; H Scaffolding Services Ltd preview</title>
+<style>
+@font-face{font-family:'Barlow Condensed';font-weight:800;font-display:swap;src:url(assets/fonts/BarlowCondensed-800.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url(assets/fonts/Barlow-400.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-weight:600;font-display:swap;src:url(assets/fonts/Barlow-600.woff2) format('woff2')}
+:root{--galv:#e9ecef;--navy:#1c2470;--blue:#2b3590;--steel2:#c3c9ce;--tag:#ffd23f;--ink2:#4d5666}
+*{box-sizing:border-box}
+body{margin:0;background:var(--galv);color:var(--navy);font:18px/1.6 "Barlow",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,44px)}
+header{padding:56px 0 40px;border-bottom:6px solid var(--steel2)}
+h1{font:800 clamp(48px,7vw,100px)/.9 "Barlow Condensed",sans-serif;margin:0}
+header p{max-width:62ch;margin:20px 0 0;color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 24px;background:var(--tag);color:var(--navy);font:800 20px/1 "Barlow Condensed",sans-serif;text-decoration:none;margin-top:24px}
+h2{font:800 clamp(30px,3.6vw,46px)/1 "Barlow Condensed",sans-serif;margin:0 0 22px}
+section{padding:48px 0 8px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pair.m{grid-template-columns:repeat(2,minmax(0,390px));justify-content:center;gap:28px}
+figure{margin:0}
+figcaption{font-weight:600;margin-bottom:10px}
+figure img{width:100%;height:auto;display:block;border:6px solid var(--steel2)}
+.facts{background:#fff;border:6px solid var(--steel2);padding:clamp(20px,4vw,44px);margin:48px 0 0}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:16px;min-width:560px}
+th,td{text-align:left;padding:13px 12px;border-bottom:2px solid var(--galv);vertical-align:top}
+th{color:var(--ink2)}
+td:first-child{font-weight:600;width:32%}
+td{font-variant-numeric:tabular-nums}
+.note{color:var(--ink2);font-size:15px;margin-top:16px}
+footer{padding:44px 0 64px;color:var(--ink2);font-size:15px}
+footer a{color:var(--navy);font-weight:600}
+@media (max-width:760px){.pair,.pair.m{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Before and after.</h1>
+  <p>The current homepage of jhscaffoldingservices.co.uk next to the preview redesign, captured in the same browser at the same sizes on 2 December 2026: desktop at 1,280 × 800 and an iPhone 13. Each screenshot is the first screen a visitor sees.</p>
+  <a class="btn" href="index.html">Open the preview</a>
+</div></header>
+<main class="wrap">
+  <section><h2>Desktop, 1280px</h2>
+    <div class="pair">
+      <figure><figcaption>Before: jhscaffoldingservices.co.uk</figcaption><img src="img/compare/before-desktop.webp" alt="Current J&amp;H Scaffolding homepage at desktop width" width="1280" height="800"></figure>
+      <figure><figcaption>After: preview</figcaption><img src="img/compare/after-desktop.webp" alt="Preview redesign at desktop width" width="1280" height="800"></figure>
+    </div></section>
+  <section><h2>Phone, iPhone 13</h2>
+    <div class="pair m">
+      <figure><figcaption>Before</figcaption><img src="img/compare/before-mobile.webp" alt="Current J&amp;H Scaffolding homepage on an iPhone 13" width="390" height="664" loading="lazy"></figure>
+      <figure><figcaption>After</figcaption><img src="img/compare/after-mobile.webp" alt="Preview redesign on an iPhone 13" width="390" height="664" loading="lazy"></figure>
+    </div></section>
+  <div class="facts">
+    <h2>What we measured</h2>
+    <div class="tw"><table>
+      <thead><tr><th>Check</th><th>Current site</th><th>Preview</th></tr></thead>
+      <tbody>
+        <tr><td>Time to finish loading (desktop)</td><td>≈ 7.3 s</td><td>≈ 0.5 s</td></tr>
+        <tr><td>Data downloaded in the first 4 seconds</td><td>≈ 10.5 MB desktop (89 requests), ≈ 10 MB iPhone (88 requests)</td><td>≈ 6.7 MB desktop, ≈ 4.0 MB iPhone (mostly the scaffold film, which streams while the page is already usable)</td></tr>
+        <tr><td>Opening visual</td><td>A background clip of a scaffolded tower that doesn't appear to be one of your jobs</td><td>A 3D film of a house being scaffolded lift by lift (clearly labelled as an illustration), then your own job photos, big</td></tr>
+        <tr><td>Your own job photos</td><td>Small thumbnails, no gallery page</td><td>9 photos, up to 1600px, in a swipe strip near the top</td></tr>
+        <tr><td>Tap-to-call links on the homepage</td><td>4</td><td>7, plus a Call bar fixed to the bottom of the phone screen</td></tr>
+        <tr><td>Quote request</td><td>A 6-field form on the Contact page</td><td>On the homepage, one question at a time: what, how long, then a phone number</td></tr>
+        <tr><td>Sideways scrolling on iPhone 13</td><td>None</td><td>None</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Measured with Playwright (Chromium) on 2 December 2026. Load figures vary between visits.</p>
+  </div>
+</main>
+<footer class="wrap">
+  <p>Preview design made for J &amp; H Scaffolding Services Ltd by Dylan Wylie · Wylie's Websites · <a href="tel:+447546978449">07546 978449</a></p>
+  <p>This is a preview, not the official J &amp; H Scaffolding Services Ltd website.</p>
+</footer>
+</body>
+</html>
