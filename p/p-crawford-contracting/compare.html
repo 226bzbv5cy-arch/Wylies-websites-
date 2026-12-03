@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Current Site vs Preview | P Crawford Contracting</title>
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<style>
+@font-face{font-family:"Saira Stencil";src:url(assets/fonts/SairaStencilOne.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Sofia Sans";src:url(assets/fonts/SofiaSans-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--blk:#123f8c;--or:#ffcc00;--line:rgba(18,63,140,.16)}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--blk);font:400 17px/1.6 "Sofia Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,44px)}
+header{padding:64px 0 40px}
+h1,h2{font-family:"Saira Stencil",sans-serif;font-weight:400;letter-spacing:0;margin:0;line-height:.92}
+h1{font-size:clamp(54px,9vw,124px)}
+h1 span,h2 span{color:var(--or)}
+h2{font-size:clamp(34px,4vw,56px);margin-bottom:20px}
+header p{max-width:62ch;color:rgba(22,22,22,.7)}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:26px 26px 4px 4px;background:var(--or);color:var(--blk);font-weight:650;text-decoration:none}
+section{padding:48px 0 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pair.m{grid-template-columns:repeat(2,minmax(0,390px));gap:28px}
+figure{margin:0}
+figcaption{margin-bottom:10px;font-weight:600}
+figcaption b{display:inline-block;padding:2px 12px;margin-right:8px;border-radius:12px 12px 2px 2px;background:#eee}
+.after figcaption b{background:var(--or)}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.facts{margin-top:56px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{text-align:left;padding:13px 12px 13px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:rgba(22,22,22,.6);font-weight:500}
+td:first-child{font-weight:650;width:30%}
+.note{font-size:14px;color:rgba(22,22,22,.6)}
+footer{padding:48px 0 64px;font-size:14px;color:rgba(22,22,22,.6)}
+@media (max-width:760px){.pair,.pair.m{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>Then and now<span>.</span></h1>
+  <p>The current homepage of pcrawfordltd.co.uk next to the preview, captured in the same browser at the same sizes on 2 December 2026: desktop at 1,280 × 800 and an iPhone 13. Each screenshot is the first screen a visitor sees.</p>
+  <a class="btn" href="index.html">Open the preview</a>
+</header>
+<main class="wrap">
+  <section><h2>Desktop<span>.</span></h2>
+    <div class="pair">
+      <figure><figcaption><b>Now</b>pcrawfordltd.co.uk</figcaption><img src="img/compare/before-desktop.webp" alt="Current P Crawford homepage at desktop width" width="1280" height="800"></figure>
+      <figure class="after"><figcaption><b>Preview</b>new site</figcaption><img src="img/compare/after-desktop.webp" alt="Preview homepage at desktop width" width="1280" height="800"></figure>
+    </div>
+  </section>
+  <section><h2>iPhone 13<span>.</span></h2>
+    <div class="pair m">
+      <figure><figcaption><b>Now</b></figcaption><img src="img/compare/before-mobile.webp" alt="Current P Crawford homepage on an iPhone 13, with the slogan cut off and a cookie banner" width="780" height="1328" loading="lazy"></figure>
+      <figure class="after"><figcaption><b>Preview</b></figcaption><img src="img/compare/after-mobile.webp" alt="Preview homepage on an iPhone 13" width="780" height="1328" loading="lazy"></figure>
+    </div>
+  </section>
+  <div class="facts">
+    <h2>What we measured<span>.</span></h2>
+    <div class="tw"><table>
+      <thead><tr><th>Check</th><th>Current site</th><th>Preview</th></tr></thead>
+      <tbody>
+        <tr><td>About Us page</td><td>Still the Wix template text in all five sections: “I’m a paragraph. Click here to add your own text and edit me…”</td><td>Your own words: Peter’s quote, the team, CHAS Premium Plus, the six counties</td></tr>
+        <tr><td>First phone screen</td><td>The slogan is part of an image and is cut off at both edges (“rom The Ground Up We Deliv…”); a cookie banner covers the lower half</td><td>Your excavator full screen, the slogan as real text, site visit and call buttons</td></tr>
+        <tr><td>Postcode</td><td>Contact block: CO10 9HQ. Companies House: CO10 8HQ</td><td>CO10 8HQ, as at Companies House (worth confirming)</td></tr>
+        <tr><td>Spelling</td><td>“OPEN SPACE MANANGEMENT” on the homepage</td><td>Checked</td></tr>
+        <tr><td>Main heading (H1) for Google</td><td>None</td><td>“From the ground up.”</td></tr>
+        <tr><td>Photos</td><td>Strong job photos, shown small in sliders</td><td>The same photos full screen, at full resolution on retina screens</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Measured with Playwright (Chromium) on 2 December 2026. Results can vary between visits.</p>
+  </div>
+</main>
+<footer class="wrap">Concept preview by Wylie's Websites for P Crawford Contracting Ltd (company 05371584). Not affiliated with or published by the company.</footer>
+</body>
+</html>
