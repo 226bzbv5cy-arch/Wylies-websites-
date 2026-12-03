@@ -3,21 +3,21 @@
  "sets": {
   "desktop": {
    "count": 114,
-   "width": 1000,
-   "height": 1120,
+   "width": 1120,
+   "height": 1254,
    "path": "assets/frames/desktop/f_",
    "pad": 3,
    "ext": ".webp",
-   "bytes": 4138686
+   "bytes": 4780874
   },
   "mobile": {
    "count": 114,
-   "width": 720,
-   "height": 1280,
+   "width": 900,
+   "height": 1060,
    "path": "assets/frames/mobile/f_",
    "pad": 3,
    "ext": ".webp",
-   "bytes": 3253448
+   "bytes": 3707262
   }
  },
  "chapters": [

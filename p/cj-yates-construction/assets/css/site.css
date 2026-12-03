@@ -46,8 +46,8 @@ button{font:inherit;color:inherit}
 .story__stage{position:sticky;top:0;height:100svh;overflow:hidden;contain:strict}
 .story__frame,.story__ext{position:absolute;inset:0;will-change:opacity,transform}
 .story__frame img{width:100%;height:100%;object-fit:cover}
-.story__frame[data-layer=crane] img{object-position:62% 60%}
-.story__frame[data-layer=roof] img{object-position:55% 62%}
+.story__frame[data-layer=crane] img{object-position:62% 50%}
+.story__frame[data-layer=roof] img{object-position:55% 50%}
 .story__frame[data-layer=roof],.story__ext{opacity:0}
 /* the extension photo is a square box that covers the stage, so the lights can be placed in % */
 .story__ext{inset:auto;left:50%;top:50%;width:max(100vw, 100svh * 1.0181);aspect-ratio:1179/1158;transform:translate(-50%,-50%)}
@@ -172,7 +172,7 @@ button{font:inherit;color:inherit}
 .strip{list-style:none;margin:0;padding:0 var(--gut);display:flex;gap:clamp(14px,1.6vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--gut);-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
 .strip::-webkit-scrollbar{display:none}
 .strip li{flex:0 0 clamp(270px,31vw,480px);scroll-snap-align:start}
-.strip img{width:100%;aspect-ratio:4/3.2;object-fit:cover;background:#dfe3e0}
+.strip img{width:100%;height:auto;aspect-ratio:4/3.2;object-fit:cover;background:#dfe3e0}
 .strip p{margin:12px 0 0;font-size:15.5px;line-height:1.4;max-width:40ch}
 .strip b{display:block;font-size:20px;font-stretch:62%;text-transform:uppercase;font-weight:850;line-height:1.1}
 @media (max-width:560px){.work__nav{display:none}.strip li{flex-basis:78vw}}

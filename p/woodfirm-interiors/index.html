@@ -10,7 +10,8 @@
 <link rel="icon" href="assets/img/favicon.png">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preload" href="assets/fonts/Epilogue-400-900.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="assets/img/build-bifolds.webp" imagesrcset="assets/img/build-bifolds-m.webp 820w, assets/img/build-bifolds.webp 1600w" imagesizes="(max-width: 1000px) 80vw, 1200px">
+<link rel="preload" as="image" href="assets/img/build-bathroom-p.webp" media="(max-width: 760px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/build-bifolds-d.webp" imagesrcset="assets/img/build-bifolds-d1000.webp 1000w, assets/img/build-bifolds-d.webp 1382w" imagesizes="42vw" media="(min-width: 1001px)">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
@@ -41,15 +42,15 @@
   <div class="hero__grid" aria-hidden="true"></div>
   <!-- phone first screen: their three best real photos, one slow Ken Burns crossfade (transform/opacity only) -->
   <div class="kb" aria-hidden="true">
-    <img src="assets/img/build-bathroom.webp" alt="" width="1600" height="1200" fetchpriority="high" decoding="async" style="--n:0;--x:38%">
-    <img src="assets/img/build-kitchen.webp" alt="" width="1400" height="1050" loading="lazy" decoding="async" style="--n:1;--x:62%">
+    <picture><source media="(min-width: 761px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="assets/img/build-bathroom-p.webp" alt="" width="1290" height="2150" fetchpriority="high" decoding="async" style="--n:0;--x:50%"></picture>
+    <picture><source media="(min-width: 761px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="assets/img/build-kitchen-p.webp" alt="" width="1290" height="2150" loading="lazy" decoding="async" style="--n:1;--x:50%"></picture>
     <span class="kb__cap mono"><i style="--n:0">Marble bathroom, brushed brass</i><i style="--n:1">Handleless kitchen, fitted by Woodfirm</i></span>
   </div>
   <p class="hero__where mono">Walton-on-the-Naze, Essex<br>Kitchens, bathrooms, extensions</p>
   <h1 id="h1" class="hero__h">Turning your house into your&nbsp;home.</h1>
   <figure class="hero__ph">
     <div class="rise"><div class="rise__in">
-      <img src="assets/img/build-bifolds.webp" srcset="assets/img/build-bifolds-m.webp 820w, assets/img/build-bifolds.webp 1600w" sizes="(max-width: 1000px) 80vw, 1200px" alt="A single-storey brick rear extension by Woodfirm with anthracite bifold doors onto a stone patio" width="1600" height="1200" fetchpriority="high" decoding="async">
+      <picture><source media="(max-width: 760px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><source media="(max-width: 1000px)" srcset="assets/img/build-bifolds.webp" width="1600" height="1200"><img src="assets/img/build-bifolds-d.webp" srcset="assets/img/build-bifolds-d1000.webp 1000w, assets/img/build-bifolds-d.webp 1382w" sizes="42vw" alt="A single-storey brick rear extension by Woodfirm with anthracite bifold doors onto a stone patio" width="1382" height="1536" fetchpriority="high" decoding="async"></picture>
     </div></div>
     <svg class="hero__draw" viewBox="0 0 400 300" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M20 70h360v12H20zM34 82v200M366 82v200M20 282h360"/><path d="M92 120h216v162H92zM146 120v162M200 120v162M254 120v162"/><path d="M60 110v20M340 110v20"/><path d="M20 30h360M20 24v12M380 24v12" stroke-dasharray="0"/></g><text x="200" y="22" text-anchor="middle" font-size="11" fill="currentColor" font-family="IBM Plex Mono, monospace">REAR ELEVATION</text></svg>
     <figcaption class="mono">A Woodfirm rear extension. Bifolds onto the patio.</figcaption>
@@ -84,11 +85,11 @@
       <p class="build__note mono">Five Woodfirm jobs, one story.</p>
     </div>
     <div class="build__stage">
-      <figure class="st is-on"><img src="assets/img/build-walls.webp" srcset="assets/img/build-walls-m.webp 820w, assets/img/build-walls.webp 1600w" sizes="(max-width: 760px) 100vw, 58vw" alt="A rear extension under construction, with a red steel frame and a stack of blocks on a pallet" width="1600" height="1200" loading="lazy" decoding="async"></figure>
-      <figure class="st"><img src="assets/img/build-bifolds.webp" srcset="assets/img/build-bifolds-m.webp 820w, assets/img/build-bifolds.webp 1600w" sizes="(max-width: 760px) 100vw, 58vw" alt="The finished brick extension with anthracite bifold doors" width="1600" height="1200" loading="lazy" decoding="async"></figure>
-      <figure class="st"><img src="assets/img/build-lantern.webp" srcset="assets/img/build-lantern-m.webp 820w, assets/img/build-lantern.webp 1600w" sizes="(max-width: 760px) 100vw, 58vw" alt="Inside a new open-plan extension with a roof lantern and glazed doors to the garden" width="1600" height="1200" loading="lazy" decoding="async"></figure>
-      <figure class="st"><img src="assets/img/build-kitchen.webp" srcset="assets/img/build-kitchen-m.webp 820w, assets/img/build-kitchen.webp 1400w" sizes="(max-width: 760px) 100vw, 58vw" alt="A fitted handleless kitchen in anthracite with built-in ovens and a white worktop" width="1400" height="1050" loading="lazy" decoding="async"></figure>
-      <figure class="st"><img src="assets/img/build-bathroom.webp" srcset="assets/img/build-bathroom-m.webp 820w, assets/img/build-bathroom.webp 1600w" sizes="(max-width: 760px) 100vw, 58vw" alt="A bathroom with marble-effect tiles, a freestanding fluted bath and brass taps" width="1600" height="1200" loading="lazy" decoding="async"></figure>
+      <figure class="st is-on"><picture><source media="(max-width: 1000px)" srcset="assets/img/build-walls-p.webp" width="921" height="1536"><img src="assets/img/build-walls-d.webp" srcset="assets/img/build-walls-d1000.webp 1000w, assets/img/build-walls-d.webp 1382w" sizes="58vw" alt="A rear extension under construction, with a red steel frame and a stack of blocks on a pallet" width="1382" height="1536" loading="lazy" decoding="async"></picture></figure>
+      <figure class="st"><picture><source media="(max-width: 1000px)" srcset="assets/img/build-bifolds-p.webp" width="922" height="1536"><img src="assets/img/build-bifolds-d.webp" srcset="assets/img/build-bifolds-d1000.webp 1000w, assets/img/build-bifolds-d.webp 1382w" sizes="58vw" alt="The finished brick extension with anthracite bifold doors" width="1382" height="1536" loading="lazy" decoding="async"></picture></figure>
+      <figure class="st"><picture><source media="(max-width: 1000px)" srcset="assets/img/build-lantern-p.webp" width="922" height="1536"><img src="assets/img/build-lantern-d.webp" srcset="assets/img/build-lantern-d1000.webp 1000w, assets/img/build-lantern-d.webp 1382w" sizes="58vw" alt="Inside a new open-plan extension with a roof lantern and glazed doors to the garden" width="1382" height="1536" loading="lazy" decoding="async"></picture></figure>
+      <figure class="st"><picture><source media="(max-width: 1000px)" srcset="assets/img/build-kitchen-p.webp" width="1290" height="2150"><img src="assets/img/build-kitchen-d.webp" srcset="assets/img/build-kitchen-d1000.webp 1000w, assets/img/build-kitchen-d.webp 1800w" sizes="58vw" alt="A fitted handleless kitchen in anthracite with built-in ovens and a white worktop" width="1800" height="2000" loading="lazy" decoding="async"></picture></figure>
+      <figure class="st"><picture><source media="(max-width: 1000px)" srcset="assets/img/build-bathroom-p.webp" width="1290" height="2150"><img src="assets/img/build-bathroom-d.webp" srcset="assets/img/build-bathroom-d1000.webp 1000w, assets/img/build-bathroom-d.webp 1350w" sizes="58vw" alt="A bathroom with marble-effect tiles, a freestanding fluted bath and brass taps" width="1350" height="1500" loading="lazy" decoding="async"></picture></figure>
     </div>
   </div>
   <div class="build__steps" aria-hidden="true"><i data-step="0"></i><i data-step="1"></i><i data-step="2"></i><i data-step="3"></i><i data-step="4"></i></div>
